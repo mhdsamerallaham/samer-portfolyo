@@ -1,7 +1,7 @@
-# DESIGN.md (v0) — samer.life UI Redesign
+# DESIGN.md (v1 — Pinterest Referansları ile Güncellendi) — samer.life UI Redesign
 
-> **Durum:** **Taslak v0 (Onay Beklemiyor)** — `/design-refs/` klasörüne Pinterest ("Cool buttons" + "Style guide") görselleri eklendiğinde buton, ikon, kart ve style guide dili bu referanslara göre yeniden yazılacak ve ardından onaya sunulacaktır.
-> **Branch:** `redesign/ui-v2` | **Aşama 4a Önizleme Rotası:** `/design-preview-c`, `/en/design-preview-c`, `/ar/design-preview-c` (`noindex, nofollow`)
+> **Durum:** **v1 (Aşama 4b-1 Öncesi Onay Bekliyor)** — Sohbette yüklenen 6 Pinterest görsel referansı + Pinterest pin bağlantısı analiz edilerek buton, ikon, kart, dock/nav ve hero katmanlama dili güncellendi. *(Not: Repo içindeki `/design-refs/` klasörü hâlâ boş; bu analiz doğrudan sohbette yüklenen 6 referans görsele dayanır.)*
+> **Branch:** `redesign/ui-v2` | **Önizleme Rotası:** `/design-preview-c`, `/en/design-preview-c`, `/ar/design-preview-c` (`noindex, nofollow`)
 
 ---
 
@@ -157,17 +157,35 @@ export const MOTION = {
 
 ---
 
-## 5. Buton & Bileşen Dili (Pinterest `/design-refs` Öncesi Çerçeve)
+## 5. Buton, İkon, Kart & Etkileşim Dili (6 Pinterest Referansından Türetilen v1 Sistemi)
 
-> **Not:** Samer `/design-refs` klasörüne Pinterest ("Cool buttons" + "Style guide") görsellerini eklediğinde bu bölüm Aşama 4 öncesinde güncellenip tekrar onaya sunulacaktır.
+Yüklenen 6 Pinterest görselinden çıkarılan somut ilkeler, klişe veya kopya olmadan Samer'in **Obsidiyen + İşlenmiş Bakır (`#D4843E`)** sistemine uyarlandı:
 
-* **Primary Signature CTA (Magnetic Copper Fill):**
-  * Varsayılan: `--accent` zemin, `--bg-obsidian` koyu yüksek kontrast metin, `1px` iç ışık çizgisi, ok ikonu.
-  * Hover: Alttan yukarıya (`clip-path` / sıvı dolgu) `--accent-hover` katmanı yükselir, metin 2px mikro-kayma ile ikiz katmandan değişir (slot-reel reveal), buton imlece doğru max `6px` manyetik çekilir.
-  * Press: `scale(0.97)` + `120ms`.
-  * Focus: `2px solid var(--accent)`, `outline-offset: 3px`.
-* **Secondary Architectural Button:** Şeffaf zemin, `1px solid var(--border-strong)`, köşelerde 4px bakır hizalama tırnakları hover'da belirir.
-* **Card Primitive:** Cam/bulanıklık yok; matte `--bg-surface`, `1px solid var(--border-hairline)`, hover'da üst kenarda 1px ince bakır ışık çizgisi ve hafif yüzey yükselmesi (`--bg-surface-elevated`).
+| Referans | Gözlemlenen İlke | `samer.life` v1 Uygulaması |
+|---|---|---|
+| **Ref 1** (`PORTFOLIO` solid + outline split) | Dev display tipografinin portre arkasında dolu, portre önünde `1px` kontur (`-webkit-text-stroke`) olarak katmanlanması | Hero sahnesinde dev display arka plan metni (`SAMER` / `SOFTINITY`) portre arkasında `#F4F0E8`, portre önünden geçen katmanda `1px` ince kontur olarak 3D derinlik yaratır. |
+| **Ref 2 & Ref 3** (`DANIEL LEE` / `ATELIER` dikey split-veil) | Rastgele cam kartlar yerine tek bir tam boy dikey optik bölünme: portrenin yarısı keskin, diğer yarısı yumuşak mat perde altında hairline metrik satırları ve alt indeks çizgisi (`01 — 02 — 03`) | Metrikler & Hakkımda sahnesinde tekil mimari split-veil düzeni: sol keskin portre, sağda ince hairline ayırıcılı `tabular-nums` metrik satırları (`50+`, `%98`, `4.9/5.0`, `5+ Yıl`). |
+| **Ref 4** (`Hello — Acree Design`) | Koyu mat antrasit zemin üzerinde chiaroscuro portre, köşe hizalı minimal meta etiketler ve alt ortada ince dikey kaydırma çizgisi | Samer'in gerçek ters ışıklı siyah boğazlı kazak estetiğini doğrudan kucaklar; alt ortada ince dikey bakır scroll göstergesi. |
+| **Ref 5** (Koyu yüzen pill dock + akan kontur çizgisi) | Koyu pill bar üzerinde aktif sekmeyi kesintisiz saran eğrisel vurgu konturu + ikon altında tekil parlak nokta | **4b-1 Projeler Sahnesi kategori seçicisi** (Restoran & Kahve · Konaklama · Moda · Kişisel Marka) ve bölüm göstergesi bu bakır konturlu (`#D4843E`) koyu pill dock diliyle kurulur. |
+| **Ref 6** (Dokunsal soft-recessed kontroller + sıcak turuncu/bakır vurgu) | Fiziksel donanım hissi veren ince üst ışık kenarı + gömülü gölge derinliği, aktif durumlarda tekil sıcak turuncu/bakır vurgu | Koyu temaya uyarlanmış **Dark Tactile Hardware Craft**: butonlar, `TR · EN · AR` dil seçici, filtre pill'leri ve form input'larında `1px` üst speküler kenar (`rgba(244,240,232,0.08)`) + kontrollü koyu derinlik gölgesi. |
+
+### Bileşen Kuralları (v1)
+* **Primary Signature CTA (Tactile Copper Fill):**
+  * Varsayılan: `--v2-accent` (`#D4843E`) zemin, `--v2-bg-obsidian` (`#0B0C0E`) metin, `inset 0 1px 0 rgba(255,255,255,0.28)` üst donanım kenarı, `0 10px 24px -10px rgba(212,132,62,0.4)`.
+  * Hover: Alttan yukarı sıvı bakır dolgu (`--v2-accent-hover`), max `6px` manyetik çekim.
+  * Press: `scale(0.97)` + `inset` basılı gölge (`120ms`).
+  * Focus: `2px solid var(--v2-accent-hover)`, `outline-offset: 3px`.
+* **Secondary Tactile Button:** Mat `--v2-bg-surface`, `1px solid var(--v2-border-strong)`, ince üst speküler ışık + alt derinlik gölgesi; hover'da bakır kenar çizgisi (`--v2-accent-border`).
+* **Contour Pill Dock (Kategori / Bölüm Seçici):** Koyu `#121417` pill gövde, aktif öğe üzerinde kesintisiz `#D4843E` SVG kontur kemeri ve altında `4px` bakır gösterge noktası.
+* **Card Primitive:** Cam/bulanıklık kart yığını yok; mat `--v2-bg-surface`, `1px` hairline border + `inset 0 1px 0 rgba(244,240,232,0.05)` ince üst kenar, proje kartlarında aktif projeye göre yumuşakça geçiş yapan `--v2-project-ambient` kenar ışığı.
+* **İkon Dili:** `lucide-react` `1.75px` stroke ağırlığı (tüm sitede tek ağırlık), yönlü oklar `[dir="rtl"]` altında `-scale-x-100` ile aynalanır.
+
+---
+
+## 8. Aşama 4b Uygulama Planı (3 Alt Aşama — Her Birinde Dur & Rapor Ver)
+* **4b-1:** `src/data/projects.js` (bilinmeyen platform alanları boş), `tr/en/ar.json` yalnızca ekleme, 8 canlı proje için Playwright desktop/mobil ekran görüntüsü + 4–6 sn WebM video toplama (`public/projects/<slug>/`), 3D Projeler sahnesi (marka rengi ortam geçişi + contour pill dock kategori filtresi) + mobil snap-carousel fallback.
+* **4b-2:** Kalan ana sayfa sahneleri — Geçiş 1 (Shopify & İKAS), Hizmetler, Metrikler (Ref 2/3 split-veil düzeni), GEO/Yorumlar/AI Demo, Final CTA.
+* **4b-3:** İç sayfaların (`ServicesOverview`, `ServiceDetail`, `CaseStudies`, `Blog`, `FAQ`, `FAQDetail`, `About`, `Contact`) v1 tasarım sistemine, yeni Navbar/Footer'a ve hafif GSAP hareketine geçirilmesi (mevcut SEO/URL/JSON-LD korunur).
 
 ---
 

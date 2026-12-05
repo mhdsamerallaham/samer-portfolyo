@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { ArrowRight, ArrowUpRight, Layers, Play, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import '../design/v2-tokens.css';
-import { getRtlSign, isWebGLAvailable, MOTION, prefersReducedMotion } from '../design/motion';
+import { evaluateWebGLCapability, getRtlSign, MOTION, prefersReducedMotion } from '../design/motion';
 import V2Navbar from '../components/v2/V2Navbar';
 import V2Footer from '../components/v2/V2Footer';
 import SignatureButton from '../components/v2/SignatureButton';
@@ -94,7 +94,9 @@ export default function DesignPreviewC() {
   );
   const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
   const [webglReady, setWebglReady] = useState(false);
-  const [webglSupported] = useState(() => isWebGLAvailable());
+  const [idleReady, setIdleReady] = useState(false);
+  const [capability, setCapability] = useState(() => evaluateWebGLCapability());
+  const [cssTilt, setCssTilt] = useState({ rx: 0, ry: 0 });
   const [activeBrand, setActiveBrand] = useState(PROJECT_BRAND_COLORS[0]);
   const [motionReplayKey, setMotionReplayKey] = useState(0);
 
@@ -117,7 +119,10 @@ export default function DesignPreviewC() {
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotionChange = () => setReducedMotion(mq.matches);
+    const onMotionChange = () => {
+      setReducedMotion(mq.matches);
+      setCapability(evaluateWebGLCapability());
+    };
     const onResize = () => setIsMobile(window.innerWidth < 768);
     mq.addEventListener?.('change', onMotionChange);
     window.addEventListener('resize', onResize, { passive: true });
@@ -126,6 +131,30 @@ export default function DesignPreviewC() {
       window.removeEventListener('resize', onResize);
     };
   }, []);
+
+  // Mount WebGL strictly AFTER LCP / first paint via requestIdleCallback
+  useEffect(() => {
+    if (!capability.enabled) return;
+    let cancelled = false;
+    let idleId;
+    let timerId;
+
+    const enableAfterPaint = () => {
+      if (!cancelled) setIdleReady(true);
+    };
+
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(enableAfterPaint, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(enableAfterPaint, 300);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId);
+      if (timerId) window.clearTimeout(timerId);
+    };
+  }, [capability.enabled]);
 
   // Kinetic Hero Headline Entrance (GSAP, cleanly bypassed on reduced motion)
   useEffect(() => {
@@ -173,20 +202,34 @@ export default function DesignPreviewC() {
     const rect = heroRef.current.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-    pointerRef.current.x = Math.max(-1, Math.min(1, nx));
-    pointerRef.current.y = Math.max(-1, Math.min(1, ny));
-  }, []);
+    const clampedX = Math.max(-1, Math.min(1, nx));
+    const clampedY = Math.max(-1, Math.min(1, ny));
+    pointerRef.current.x = clampedX;
+    pointerRef.current.y = clampedY;
+
+    // Lightweight CSS 3D tilt when in low-tier static poster fallback (and not reduced motion)
+    if (!capability.enabled && !reducedMotion) {
+      const rtlSign = getRtlSign(isRtl);
+      setCssTilt({
+        rx: -clampedY * 4.5,
+        ry: clampedX * 5.5 * rtlSign,
+      });
+    }
+  }, [capability.enabled, reducedMotion, isRtl]);
 
   const handleHeroPointerLeave = useCallback(() => {
     pointerRef.current.x = 0;
     pointerRef.current.y = 0;
-  }, []);
+    if (cssTilt.rx !== 0 || cssTilt.ry !== 0) {
+      setCssTilt({ rx: 0, ry: 0 });
+    }
+  }, [cssTilt.rx, cssTilt.ry]);
 
   const handleCanvasReady = useCallback(() => {
     setWebglReady(true);
   }, []);
 
-  const shouldMountWebGL = webglSupported && !reducedMotion;
+  const shouldMountWebGL = capability.enabled && idleReady;
   const posterSrc = isMobile
     ? '/samer/poses/hero-placeholder-mobile.webp'
     : '/samer/poses/hero-placeholder.webp';
@@ -315,7 +358,7 @@ export default function DesignPreviewC() {
               <span className="absolute bottom-3 start-3 w-3 h-3 border-b border-s border-[#D4843E]/60 pointer-events-none z-20" />
               <span className="absolute bottom-3 end-3 w-3 h-3 border-b border-e border-[#D4843E]/60 pointer-events-none z-20" />
 
-              {/* Instant LCP Static Cutout Poster (Zero CLS; stays visible if reduced-motion or no WebGL) */}
+              {/* Instant LCP Static Cutout Poster (Strict LCP element; CSS tilt fallback on low-tier) */}
               <img
                 src={posterSrc}
                 alt="Samer Allaham — E-Ticaret ve Yazılım Mühendisi"
@@ -323,6 +366,14 @@ export default function DesignPreviewC() {
                 height="1280"
                 fetchPriority="high"
                 decoding="async"
+                style={
+                  !capability.enabled && !reducedMotion
+                    ? {
+                        transform: `perspective(900px) rotateX(${cssTilt.rx}deg) rotateY(${cssTilt.ry}deg)`,
+                        transition: 'transform 220ms cubic-bezier(0.25, 1, 0.5, 1)',
+                      }
+                    : undefined
+                }
                 className={`absolute inset-0 w-full h-full object-contain object-bottom transition-opacity duration-500 ${
                   shouldMountWebGL && webglReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
                 }`}
@@ -351,11 +402,11 @@ export default function DesignPreviewC() {
                 <span>
                   {reducedMotion
                     ? 'MODE: REDUCED-MOTION (STATIC)'
-                    : webglSupported
+                    : capability.enabled
                     ? webglReady
-                      ? 'WEBGL: R3F DEPTH SHADER ACTIVE'
-                      : 'WEBGL: LOADING LAZY CHUNK...'
-                    : 'FALLBACK: STATIC POSTER'}
+                      ? 'WEBGL: R3F DEPTH SHADER (POST-LCP)'
+                      : 'LCP POSTER → IDLE WEBGL...'
+                    : `FALLBACK: CSS TILT (${capability.reason.toUpperCase()})`}
                 </span>
                 <span className="text-[#D4843E]">DPR ≤ {isMobile ? '1.5' : '2'}</span>
               </div>

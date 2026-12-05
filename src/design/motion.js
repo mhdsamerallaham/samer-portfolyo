@@ -59,6 +59,41 @@ export function isWebGLAvailable() {
   }
 }
 
+/**
+ * Smart WebGL capability gate (not width-only):
+ * Checks reduced motion, Save-Data, slow network, RAM, CPU cores, and WebGL support.
+ * Returns { enabled: boolean, reason: string } so low-tier devices never download vendor-three.
+ */
+export function evaluateWebGLCapability() {
+  if (typeof window === 'undefined') {
+    return { enabled: false, reason: 'ssr' };
+  }
+  if (prefersReducedMotion()) {
+    return { enabled: false, reason: 'reduced-motion' };
+  }
+  if (!isWebGLAvailable()) {
+    return { enabled: false, reason: 'no-webgl' };
+  }
+
+  const nav = window.navigator || {};
+  const conn = nav.connection || nav.mozConnection || nav.webkitConnection;
+
+  if (conn?.saveData) {
+    return { enabled: false, reason: 'save-data' };
+  }
+  if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType)) {
+    return { enabled: false, reason: `slow-network:${conn.effectiveType}` };
+  }
+  if (typeof nav.deviceMemory === 'number' && nav.deviceMemory < 4) {
+    return { enabled: false, reason: `low-memory:${nav.deviceMemory}gb` };
+  }
+  if (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency <= 2) {
+    return { enabled: false, reason: `low-cpu:${nav.hardwareConcurrency}` };
+  }
+
+  return { enabled: true, reason: 'capable' };
+}
+
 export function getRtlSign(isRtl) {
   return isRtl ? -1 : 1;
 }

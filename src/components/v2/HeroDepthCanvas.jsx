@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
+import { Color, LinearFilter, SRGBColorSpace, TextureLoader, Vector2 } from 'three';
 import { MOTION } from '../../design/motion';
 
 const VERTEX_SHADER = /* glsl */ `
@@ -44,12 +44,12 @@ const FRAGMENT_SHADER = /* glsl */ `
 function PortraitDepthPlane({ textureUrl, depthUrl, pointerRef, isRtl, onReady }) {
   const meshRef = useRef();
   const materialRef = useRef();
-  const smoothPointer = useRef(new THREE.Vector2(0, 0));
+  const smoothPointer = useRef(new Vector2(0, 0));
   const [textures, setTextures] = useState(null);
 
   useEffect(() => {
     let active = true;
-    const loader = new THREE.TextureLoader();
+    const loader = new TextureLoader();
 
     Promise.all([
       loader.loadAsync(textureUrl),
@@ -61,11 +61,11 @@ function PortraitDepthPlane({ textureUrl, depthUrl, pointerRef, isRtl, onReady }
           depthTex.dispose();
           return;
         }
-        colorTex.colorSpace = THREE.SRGBColorSpace;
-        colorTex.minFilter = THREE.LinearFilter;
-        colorTex.magFilter = THREE.LinearFilter;
-        depthTex.minFilter = THREE.LinearFilter;
-        depthTex.magFilter = THREE.LinearFilter;
+        colorTex.colorSpace = SRGBColorSpace;
+        colorTex.minFilter = LinearFilter;
+        colorTex.magFilter = LinearFilter;
+        depthTex.minFilter = LinearFilter;
+        depthTex.magFilter = LinearFilter;
         setTextures({ colorTex, depthTex });
         if (onReady) onReady();
       })
@@ -92,10 +92,10 @@ function PortraitDepthPlane({ textureUrl, depthUrl, pointerRef, isRtl, onReady }
     return {
       uTexture: { value: textures.colorTex },
       uDepthMap: { value: textures.depthTex },
-      uPointer: { value: new THREE.Vector2(0, 0) },
+      uPointer: { value: new Vector2(0, 0) },
       uStrength: { value: MOTION.parallax.heroDepthStrength },
       uTime: { value: 0 },
-      uRimColor: { value: new THREE.Color('#D4843E') },
+      uRimColor: { value: new Color('#D4843E') },
     };
   }, [textures]);
 
