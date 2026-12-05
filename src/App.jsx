@@ -52,11 +52,11 @@ function App() {
   const isAdmin = location.pathname.includes('admin') || location.pathname.includes('seo-dashboard');
   const isCustomLayout = isPreview || isAdmin;
 
-  // Setup Lenis smooth scrolling — DISABLED on mobile & admin pages to prevent jank
+  // Setup Lenis smooth scrolling — DISABLED on mobile, admin, and design-preview routes
+  // (design-preview-c manages its own single-RAF Lenis + GSAP ScrollTrigger loop)
   useEffect(() => {
-    // Skip Lenis on mobile/tablet devices or admin pages
     const isMobile = window.innerWidth < 1024 || 'ontouchstart' in window;
-    if (isMobile || isAdmin) return;
+    if (isMobile || isAdmin || isPreview) return;
 
     let lenis;
     let rafId;
@@ -83,7 +83,7 @@ function App() {
       if (lenis) lenis.destroy();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isAdmin, isPreview]);
 
   // Sync i18n language with URL prefix AND immediately update document attributes
   // (before react-helmet-async fires) to prevent a dir= flash on hard navigation.

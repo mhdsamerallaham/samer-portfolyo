@@ -213,27 +213,17 @@ export default function DesignPreviewC() {
 
     if (!isTouch) {
       lenis = new Lenis({
+        autoRaf: false,
         duration: 1.05,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: 'vertical',
         smoothWheel: true,
+        wheelMultiplier: 1,
       });
 
       lenis.on('scroll', (e) => {
         scrollStateRef.current.velocity = e?.velocity || 0;
         ScrollTrigger.update();
-      });
-
-      ScrollTrigger.scrollerProxy(document.documentElement, {
-        scrollTop(value) {
-          if (arguments.length && lenis) {
-            lenis.scrollTo(value, { immediate: true });
-          }
-          return lenis ? lenis.scroll : window.scrollY;
-        },
-        getBoundingClientRect() {
-          return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
-        },
       });
 
       tickerFn = (time) => {
