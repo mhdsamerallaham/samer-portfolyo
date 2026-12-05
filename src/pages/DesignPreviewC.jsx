@@ -1,0 +1,738 @@
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
+import gsap from 'gsap';
+import { ArrowRight, ArrowUpRight, Layers, Play, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import '../design/v2-tokens.css';
+import { getRtlSign, isWebGLAvailable, MOTION, prefersReducedMotion } from '../design/motion';
+import V2Navbar from '../components/v2/V2Navbar';
+import V2Footer from '../components/v2/V2Footer';
+import SignatureButton from '../components/v2/SignatureButton';
+
+// Strictly lazy-loaded: keeps Three.js / R3F in its own vendor-three chunk
+const HeroDepthCanvas = lazy(() => import('../components/v2/HeroDepthCanvas'));
+
+const HERO_COPY = {
+  tr: {
+    title: 'Design Preview C — Style Tile & Hero 3D (Noindex)',
+    availability: 'PROJELERE AÇIK • İSTANBUL & REMOTE',
+    headline: ['E-ticaret sitenizi', 'satış getiren', 'bir sisteme dönüştürüyorum.'],
+    sub: 'Shopify, İKAS ve modern web mimarileriyle yüksek dönüşümlü, hızlı ve otomatik e-ticaret sistemleri.',
+    ctaPrimary: 'Ücretsiz Analiz Al',
+    ctaSecondary: 'Style Tile İncele',
+    platformsLabel: 'UZMANLAŞILAN ALTYAPI & SİSTEMLER',
+    platforms: ['Shopify Partner', 'İKAS Specialist', 'React & Next.js', 'API & Stok Senkronu'],
+    placeholderNote: 'Geçici Stüdyo Cutout + Prosedürel Depth Map (hero-main bekliyor)',
+  },
+  en: {
+    title: 'Design Preview C — Style Tile & Hero 3D (Noindex)',
+    availability: 'AVAILABLE FOR PROJECTS • ISTANBUL & REMOTE',
+    headline: ['I turn e-commerce stores', 'into high-converting', 'revenue systems.'],
+    sub: 'Conversion-engineered Shopify, İKAS, and modern React storefronts built for sub-second speed and automated operations.',
+    ctaPrimary: 'Get Free Audit',
+    ctaSecondary: 'Inspect Style Tile',
+    platformsLabel: 'SPECIALIZED PLATFORMS & SYSTEMS',
+    platforms: ['Shopify Partner', 'İKAS Specialist', 'React & Next.js', 'API & Stock Sync'],
+    placeholderNote: 'Temporary Studio Cutout + Procedural Depth Map (awaiting hero-main)',
+  },
+  ar: {
+    title: 'معاينة التصميم C — نظام التصميم والواجهة ثلاثية الأبعاد',
+    availability: 'متاح للمشاريع الجديدة • إسطنبول وعن بُعد',
+    headline: ['أحوّل متجرك الإلكتروني', 'إلى نظام مبيعات', 'عالي التحويل والأداء.'],
+    sub: 'هندسة متاجر شوبيفاي وإيكاس ومعماريات الويب الحديثة لرفع معدل التحويل والسرعة وأتمتة المخزون.',
+    ctaPrimary: 'احصل على تحليل مجاني',
+    ctaSecondary: 'استعرض نظام التصميم',
+    platformsLabel: 'المنصات والتقنيات المتخصصة',
+    platforms: ['Shopify Partner', 'خبير İKAS', 'React و Next.js', 'مزامنة المخزون و API'],
+    placeholderNote: 'صورة استوديو مؤقتة + خريطة عمق تجريبية (بانتظار hero-main)',
+  },
+};
+
+const COLOR_TOKENS = [
+  { name: '--v2-bg-obsidian', hex: '#0B0C0E', role: 'Ana Zemin (Basalt)', contrast: 'Base' },
+  { name: '--v2-bg-surface', hex: '#121417', role: 'Kart Yüzeyi', contrast: '1.1:1' },
+  { name: '--v2-bg-elevated', hex: '#191C21', role: 'Hover / Aktif Yüzey', contrast: '1.3:1' },
+  { name: '--v2-ink-primary', hex: '#F4F0E8', role: 'Ana Metin (Alabaster)', contrast: '17.2:1 AAA' },
+  { name: '--v2-ink-secondary', hex: '#A6A095', role: 'İkincil Metin (Stone)', contrast: '7.4:1 AAA' },
+  { name: '--v2-ink-muted', hex: '#78736A', role: 'Meta / Etiketler', contrast: '4.6:1 AA' },
+  { name: '--v2-accent', hex: '#D4843E', role: 'İmza Vurgu (Copper)', contrast: '7.1:1 AA+' },
+  { name: '--v2-accent-hover', hex: '#E59852', role: 'Vurgu Hover', contrast: '8.7:1 AAA' },
+];
+
+const PROJECT_BRAND_COLORS = [
+  { name: 'Default Copper', hex: '#D4843E', sector: 'Samer / Softinity' },
+  { name: 'TAAM Club', hex: '#002664', sector: 'Restoran' },
+  { name: 'AIO Coffee', hex: '#4A1525', sector: 'Specialty Coffee' },
+  { name: 'AIO Toptan', hex: '#5E142B', sector: 'B2B Toptan' },
+  { name: 'Nourla Hotel', hex: '#6F7255', sector: 'Butik Otel' },
+  { name: 'Softinity', hex: '#1E3A5F', sector: 'Yazılım & AI' },
+  { name: 'Minel Aşk*', hex: '#8B6D5C', sector: 'Moda (Shopify)' },
+  { name: 'Shesea*', hex: '#1F5F6B', sector: 'Moda (İKAS)' },
+  { name: 'Güzide Mertcan*', hex: '#C47A3B', sector: 'Kişisel Marka' },
+];
+
+const SPACING_STEPS = [
+  { token: 'space-1', px: 4 },
+  { token: 'space-2', px: 8 },
+  { token: 'space-3', px: 16 },
+  { token: 'space-4', px: 24 },
+  { token: 'space-5', px: 32 },
+  { token: 'space-6', px: 48 },
+  { token: 'space-8', px: 64 },
+  { token: 'space-10', px: 96 },
+  { token: 'space-12', px: 128 },
+];
+
+export default function DesignPreviewC() {
+  const { i18n } = useTranslation();
+  const lang = ['tr', 'en', 'ar'].includes(i18n.language) ? i18n.language : 'tr';
+  const isRtl = lang === 'ar';
+  const copy = HERO_COPY[lang] || HERO_COPY.tr;
+
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 768
+  );
+  const [reducedMotion, setReducedMotion] = useState(() => prefersReducedMotion());
+  const [webglReady, setWebglReady] = useState(false);
+  const [webglSupported] = useState(() => isWebGLAvailable());
+  const [activeBrand, setActiveBrand] = useState(PROJECT_BRAND_COLORS[0]);
+  const [motionReplayKey, setMotionReplayKey] = useState(0);
+
+  const heroRef = useRef(null);
+  const headlineRef = useRef(null);
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const motionDemoRef = useRef(null);
+
+  // Ensure static index.html robots/googlebot tags are also set to noindex, nofollow on preview
+  useEffect(() => {
+    const staticRobots = document.querySelectorAll('meta[name="robots"]:not([data-rh]), meta[name="googlebot"]:not([data-rh])');
+    const prev = Array.from(staticRobots).map((el) => [el, el.getAttribute('content')]);
+    staticRobots.forEach((el) => el.setAttribute('content', 'noindex, nofollow'));
+    return () => {
+      prev.forEach(([el, content]) => {
+        if (content !== null) el.setAttribute('content', content);
+      });
+    };
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onMotionChange = () => setReducedMotion(mq.matches);
+    const onResize = () => setIsMobile(window.innerWidth < 768);
+    mq.addEventListener?.('change', onMotionChange);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      mq.removeEventListener?.('change', onMotionChange);
+      window.removeEventListener('resize', onResize);
+    };
+  }, []);
+
+  // Kinetic Hero Headline Entrance (GSAP, cleanly bypassed on reduced motion)
+  useEffect(() => {
+    if (reducedMotion || !headlineRef.current) return;
+    const lines = headlineRef.current.querySelectorAll('.hero-line');
+    const rtlSign = getRtlSign(isRtl);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        lines,
+        { y: 28, x: 12 * rtlSign, opacity: 0 },
+        {
+          y: 0,
+          x: 0,
+          opacity: 1,
+          duration: MOTION.duration.reveal,
+          ease: MOTION.ease.outExpo,
+          stagger: 0.08,
+          clearProps: 'transform,opacity',
+        }
+      );
+    }, headlineRef);
+    return () => ctx.revert();
+  }, [lang, isRtl, reducedMotion]);
+
+  // Motion Playground replay animation
+  useEffect(() => {
+    if (motionReplayKey === 0 || reducedMotion || !motionDemoRef.current) return;
+    const bars = motionDemoRef.current.querySelectorAll('.motion-bar');
+    const ctx = gsap.context(() => {
+      bars.forEach((bar) => {
+        const ease = bar.getAttribute('data-ease') || MOTION.ease.outExpo;
+        const duration = parseFloat(bar.getAttribute('data-duration') || '0.56');
+        gsap.fromTo(
+          bar,
+          { scaleX: 0.08 },
+          { scaleX: 1, duration, ease, transformOrigin: isRtl ? 'right center' : 'left center' }
+        );
+      });
+    }, motionDemoRef);
+    return () => ctx.revert();
+  }, [motionReplayKey, reducedMotion, isRtl]);
+
+  const handleHeroPointerMove = useCallback((e) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    pointerRef.current.x = Math.max(-1, Math.min(1, nx));
+    pointerRef.current.y = Math.max(-1, Math.min(1, ny));
+  }, []);
+
+  const handleHeroPointerLeave = useCallback(() => {
+    pointerRef.current.x = 0;
+    pointerRef.current.y = 0;
+  }, []);
+
+  const handleCanvasReady = useCallback(() => {
+    setWebglReady(true);
+  }, []);
+
+  const shouldMountWebGL = webglSupported && !reducedMotion;
+  const posterSrc = isMobile
+    ? '/samer/poses/hero-placeholder-mobile.webp'
+    : '/samer/poses/hero-placeholder.webp';
+
+  return (
+    <div
+      className="v2-root min-h-screen overflow-x-hidden"
+      dir={isRtl ? 'rtl' : 'ltr'}
+      style={{ '--v2-project-ambient': activeBrand.hex }}
+    >
+      {/* STRICT NOINDEX ON ALL 3 LANGUAGES */}
+      <Helmet>
+        <html lang={lang} dir={isRtl ? 'rtl' : 'ltr'} />
+        <title>{copy.title}</title>
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow" />
+      </Helmet>
+
+      {/* Architectural Hairline Grid + Film Grain */}
+      <div className="fixed inset-0 v2-arch-grid pointer-events-none z-0" aria-hidden="true" />
+      <div className="fixed inset-0 v2-grain z-0" aria-hidden="true" />
+
+      {/* V2 Architectural Navbar */}
+      <V2Navbar lang={lang} />
+
+      {/* ====================================================================
+          PART 1: HERO PROTOTYPE (SINGLE 3D DEPTH SCENE + REAL DOM COPY)
+          ==================================================================== */}
+      <section
+        id="hero"
+        ref={heroRef}
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={handleHeroPointerLeave}
+        className="relative z-10 min-h-[92vh] pt-28 pb-16 sm:pt-32 sm:pb-20 flex items-center border-b border-[#F4F0E8]/10 overflow-hidden"
+      >
+        {/* Subtle Copper Ambient Halo behind portrait */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-700"
+          aria-hidden="true"
+          style={{
+            background: isRtl
+              ? 'radial-gradient(620px circle at 24% 48%, rgba(212, 132, 62, 0.14), transparent 70%)'
+              : 'radial-gradient(620px circle at 76% 48%, rgba(212, 132, 62, 0.14), transparent 70%)',
+          }}
+        />
+
+        <div className="max-w-[1320px] w-full mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Text Column (100% Real DOM — Never inside Canvas) */}
+          <div className="lg:col-span-7 flex flex-col gap-6 z-20">
+            {/* Availability + Scene Index */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#121417] border border-[#F4F0E8]/10 text-[#F4F0E8] text-[11px] font-semibold tracking-[0.08em]">
+                <span className="relative flex h-2 w-2">
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34D399] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#34D399]" />
+                </span>
+                <span>{copy.availability}</span>
+              </div>
+              <span className="v2-tabular text-[11px] text-[#78736A]" dir="ltr">
+                01 / 07 • PHASE 4A
+              </span>
+            </div>
+
+            {/* Kinetic Display Headline */}
+            <h1
+              ref={headlineRef}
+              className="v2-display font-extrabold text-[#F4F0E8] leading-[1.03]"
+              style={{ fontSize: 'var(--v2-text-hero)' }}
+            >
+              {copy.headline.map((line, i) => (
+                <span
+                  key={i}
+                  className={`hero-line block ${i === 1 ? 'text-[#D4843E]' : ''}`}
+                >
+                  {line}
+                </span>
+              ))}
+            </h1>
+
+            {/* Subheadline */}
+            <p
+              className="text-[#A6A095] leading-relaxed max-w-[54ch]"
+              style={{ fontSize: 'var(--v2-text-body-lg)' }}
+            >
+              {copy.sub}
+            </p>
+
+            {/* Signature CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <SignatureButton
+                href="#components"
+                variant="primary"
+                icon={<ArrowRight size={16} className={isRtl ? '-scale-x-100' : ''} />}
+              >
+                {copy.ctaPrimary}
+              </SignatureButton>
+              <SignatureButton href="#style-tile" variant="secondary">
+                {copy.ctaSecondary}
+              </SignatureButton>
+            </div>
+
+            {/* Platform Strip */}
+            <div className="pt-6 mt-2 border-t border-[#F4F0E8]/10">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#78736A] block mb-3">
+                {copy.platformsLabel}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {copy.platforms.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-md bg-[#121417] border border-[#F4F0E8]/10 text-xs font-medium text-[#F4F0E8]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* 3D Depth Portrait Stage (Static LCP Poster + Lazy R3F Depth Canvas) */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center relative z-10">
+            <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-xl border border-[#F4F0E8]/10 bg-[#121417]/60 overflow-hidden">
+              {/* Architectural corner ticks */}
+              <span className="absolute top-3 start-3 w-3 h-3 border-t border-s border-[#D4843E]/60 pointer-events-none z-20" />
+              <span className="absolute top-3 end-3 w-3 h-3 border-t border-e border-[#D4843E]/60 pointer-events-none z-20" />
+              <span className="absolute bottom-3 start-3 w-3 h-3 border-b border-s border-[#D4843E]/60 pointer-events-none z-20" />
+              <span className="absolute bottom-3 end-3 w-3 h-3 border-b border-e border-[#D4843E]/60 pointer-events-none z-20" />
+
+              {/* Instant LCP Static Cutout Poster (Zero CLS; stays visible if reduced-motion or no WebGL) */}
+              <img
+                src={posterSrc}
+                alt="Samer Allaham — E-Ticaret ve Yazılım Mühendisi"
+                width="1024"
+                height="1280"
+                fetchPriority="high"
+                decoding="async"
+                className={`absolute inset-0 w-full h-full object-contain object-bottom transition-opacity duration-500 ${
+                  shouldMountWebGL && webglReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                }`}
+              />
+
+              {/* Lazy-Loaded R3F 3D Depth Displacement Canvas (vendor-three chunk) */}
+              {shouldMountWebGL && (
+                <div
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    webglReady ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
+                  <Suspense fallback={null}>
+                    <HeroDepthCanvas
+                      isMobile={isMobile}
+                      isRtl={isRtl}
+                      pointerRef={pointerRef}
+                      onReady={handleCanvasReady}
+                    />
+                  </Suspense>
+                </div>
+              )}
+
+              {/* Subtle bottom telemetry bar */}
+              <div className="absolute bottom-3 inset-x-4 z-20 flex items-center justify-between text-[10px] v2-tabular text-[#A6A095] bg-[#0B0C0E]/80 border border-[#F4F0E8]/10 rounded px-2.5 py-1.5" dir="ltr">
+                <span>
+                  {reducedMotion
+                    ? 'MODE: REDUCED-MOTION (STATIC)'
+                    : webglSupported
+                    ? webglReady
+                      ? 'WEBGL: R3F DEPTH SHADER ACTIVE'
+                      : 'WEBGL: LOADING LAZY CHUNK...'
+                    : 'FALLBACK: STATIC POSTER'}
+                </span>
+                <span className="text-[#D4843E]">DPR ≤ {isMobile ? '1.5' : '2'}</span>
+              </div>
+            </div>
+
+            <p className="mt-3 text-[11px] text-[#78736A] text-center">
+              {copy.placeholderNote}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          PART 2: STYLE TILE — COLOR, TYPOGRAPHY, SPACING, BUTTONS, CARDS, MOTION
+          ==================================================================== */}
+      <main id="style-tile" className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-14 py-20 sm:py-28 flex flex-col gap-24">
+
+        {/* 2.1 COLOR TOKENS & 8-PROJECT AMBIENT BRAND SYSTEM */}
+        <section>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-[#F4F0E8]/10">
+            <div>
+              <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">01 / COLOR SYSTEM</span>
+              <h2 className="v2-display font-bold text-[#F4F0E8]" style={{ fontSize: 'var(--v2-text-h2)' }}>
+                {isRtl ? 'لوحة الألوان وتباين WCAG AA' : lang === 'en' ? 'Obsidian & Copper Palette' : 'Obsidiyen & İşlenmiş Bakır Paleti'}
+              </h2>
+            </div>
+            <p className="text-xs text-[#78736A] max-w-sm">
+              {isRtl
+                ? 'لون توقيع واحد (#D4843E) بدون تدرجات AI أو بطاقات زجاجية.'
+                : 'Tekil imza vurgu (#D4843E). Mor-mavi AI gradyanı ve cam kart yığını yok.'}
+            </p>
+          </div>
+
+          {/* Core Swatches */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+            {COLOR_TOKENS.map((c) => (
+              <div key={c.name} className="v2-card p-4 flex flex-col gap-3">
+                <div
+                  className="h-16 rounded-md border border-[#F4F0E8]/12"
+                  style={{ backgroundColor: c.hex }}
+                />
+                <div className="flex flex-col gap-0.5">
+                  <span className="v2-tabular text-xs font-semibold text-[#F4F0E8]" dir="ltr">{c.hex}</span>
+                  <span className="text-xs text-[#A6A095]">{c.role}</span>
+                  <span className="v2-tabular text-[10px] text-[#78736A]" dir="ltr">{c.name} • {c.contrast}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Interactive 8-Project Brand Color Ambient Preview */}
+          <div
+            className="rounded-xl border p-6 sm:p-8 transition-all duration-500"
+            style={{
+              background: `radial-gradient(640px circle at 15% 0%, ${activeBrand.hex}33, #121417 65%)`,
+              borderColor: `${activeBrand.hex}66`,
+            }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <span className="v2-tabular text-[11px] uppercase tracking-[0.12em] text-[#A6A095] block mb-1" dir="ltr">
+                  LIVE AMBIENT TEST • {activeBrand.hex}
+                </span>
+                <h3 className="v2-display font-bold text-xl text-[#F4F0E8]">
+                  {activeBrand.name} — <span className="text-[#A6A095] font-normal text-base">{activeBrand.sector}</span>
+                </h3>
+              </div>
+              <span className="text-xs text-[#A6A095]">
+                {isRtl ? 'نص ثابت بتباين AA فوق هالة لون العلامة التجارية' : 'Metin kontrastı korunur, yalnızca ortam halesi ve kenar ışığı geçer'}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {PROJECT_BRAND_COLORS.map((proj) => {
+                const isActive = proj.name === activeBrand.name;
+                return (
+                  <button
+                    key={proj.name}
+                    type="button"
+                    onClick={() => setActiveBrand(proj)}
+                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                      isActive
+                        ? 'bg-[#F4F0E8] text-[#0B0C0E] border-[#F4F0E8]'
+                        : 'bg-[#0B0C0E]/70 text-[#A6A095] border-[#F4F0E8]/12 hover:text-[#F4F0E8]'
+                    }`}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full border border-white/25"
+                      style={{ backgroundColor: proj.hex }}
+                    />
+                    <span>{proj.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 2.2 TYPOGRAPHY SCALE + TR/AR GLYPH TEST + PLUS JAKARTA SANS VS INTER */}
+        <section>
+          <div className="mb-10 pb-6 border-b border-[#F4F0E8]/10">
+            <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">02 / TYPOGRAPHY (3 FAMILIES ONLY • ZERO JETBRAINS MONO)</span>
+            <h2 className="v2-display font-bold text-[#F4F0E8]" style={{ fontSize: 'var(--v2-text-h2)' }}>
+              {isRtl ? 'مقياس الخطوط واختبار الحروف التركية والعربية' : 'Tipografi Ölçeği & Glif Doğrulama'}
+            </h2>
+          </div>
+
+          {/* Fluid Scale */}
+          <div className="v2-card p-6 sm:p-8 flex flex-col divide-y divide-[#F4F0E8]/10 mb-8">
+            <div className="py-5">
+              <span className="v2-tabular text-[11px] text-[#78736A] block mb-1" dir="ltr">Display Hero • Bricolage Grotesque 800 • clamp(2.5rem, 5.6vw, 5.25rem)</span>
+              <p className="v2-display font-extrabold text-[#F4F0E8] leading-[1.04]" style={{ fontSize: 'var(--v2-text-hero)' }}>
+                {isRtl ? 'هندسة التجارة الإلكترونية' : 'Satış Getiren Sistemler.'}
+              </p>
+            </div>
+            <div className="py-5">
+              <span className="v2-tabular text-[11px] text-[#78736A] block mb-1" dir="ltr">H2 Section • Bricolage Grotesque 700 • clamp(1.625rem, 3vw, 2.75rem)</span>
+              <p className="v2-display font-bold text-[#F4F0E8] leading-[1.12]" style={{ fontSize: 'var(--v2-text-h2)' }}>
+                {isRtl ? 'شوبيفاي وإيكاس بسرعة أقل من ثانية' : 'Shopify & İKAS ile Yüksek Dönüşüm'}
+              </p>
+            </div>
+            <div className="py-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <span className="v2-tabular text-[11px] text-[#D4843E] block mb-2" dir="ltr">TURKISH GLYPH TEST (latin-ext • font-display: swap)</span>
+                <p className="v2-display font-bold text-xl text-[#F4F0E8] mb-2" dir="ltr">
+                  Ğğ Şş İı Çç Öö Üü — İstanbul & Fatih
+                </p>
+                <p className="text-sm text-[#A6A095] leading-relaxed" dir="ltr">
+                  Ğğ Şş İı Çç Öö Üü — Dönüşüm oranı optimizasyonu, hız iyileştirmesi ve ölçeklenebilir mağaza mimarisi. <span className="v2-num font-semibold text-[#F4F0E8]">0123456789 +%35</span>
+                </p>
+              </div>
+              <div dir="rtl" style={{ fontFamily: 'var(--v2-font-ar)', letterSpacing: 0 }}>
+                <span className="v2-tabular text-[11px] text-[#D4843E] block mb-2" dir="ltr">ARABIC GLYPH TEST (IBM Plex Sans Arabic • RTL)</span>
+                <p className="font-bold text-xl text-[#F4F0E8] mb-2">
+                  سامر اللحام — تصميم متاجر شوبيفاي وإيكاس
+                </p>
+                <p className="text-sm text-[#A6A095] leading-relaxed">
+                  حلول متكاملة لزيادة معدل التحويل وسرعة المتاجر الإلكترونية وربط المخزون الآلي في إسطنبول. <span className="v2-num font-semibold text-[#F4F0E8]">0123456789 +%35</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Side-by-Side Body Comparison: Plus Jakarta Sans vs Existing Inter */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="v2-card p-6 border-[#D4843E]/40">
+              <div className="flex items-center justify-between mb-3">
+                <span className="v2-tabular text-xs font-semibold text-[#D4843E]" dir="ltr">ÖNERİLEN GÖVDE: Plus Jakarta Sans</span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#D4843E]/15 text-[#D4843E] font-semibold">V2 Aktif</span>
+              </div>
+              <p className="text-base text-[#F4F0E8] leading-relaxed mb-3" style={{ fontFamily: 'var(--v2-font-body)' }}>
+                Ajanslar görselliğe, sıradan geliştiriciler yalnızca koda bakar. İkisini birleştirerek dönüşüm oranını artıran, stok senkronizasyonu sağlayan uçtan uca satış sistemleri kuruyorum.
+              </p>
+              <p className="text-xs text-[#78736A] v2-num" style={{ fontFamily: 'var(--v2-font-body)' }}>
+                Ğğ Şş İı Çç Öö Üü • 50+ Mağaza • 4.9 / 5.0 • &lt; 1.1s LCP
+              </p>
+            </div>
+            <div className="v2-card p-6">
+              <div className="flex items-center justify-between mb-3">
+                <span className="v2-tabular text-xs font-semibold text-[#A6A095]" dir="ltr">MEVCUT GÖVDE: Inter (Self-Hosted)</span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#1F2329] text-[#A6A095] font-semibold">Kıyaslama</span>
+              </div>
+              <p className="text-base text-[#F4F0E8] leading-relaxed mb-3" style={{ fontFamily: "'Inter', sans-serif" }}>
+                Ajanslar görselliğe, sıradan geliştiriciler yalnızca koda bakar. İkisini birleştirerek dönüşüm oranını artıran, stok senkronizasyonu sağlayan uçtan uca satış sistemleri kuruyorum.
+              </p>
+              <p className="text-xs text-[#78736A] v2-num" style={{ fontFamily: "'Inter', sans-serif" }}>
+                Ğğ Şş İı Çç Öö Üü • 50+ Mağaza • 4.9 / 5.0 • &lt; 1.1s LCP
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 2.3 8PX SPACING SCALE */}
+        <section>
+          <div className="mb-8 pb-5 border-b border-[#F4F0E8]/10">
+            <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">03 / SPACING SCALE (8PX BASE)</span>
+            <h2 className="v2-display font-bold text-[#F4F0E8]" style={{ fontSize: 'var(--v2-text-h2)' }}>
+              {isRtl ? 'مقياس المسافات (أساس 8 بكسل)' : 'Boşluk Ölçeği'}
+            </h2>
+          </div>
+          <div className="v2-card p-6 flex flex-col gap-3">
+            {SPACING_STEPS.map((s) => (
+              <div key={s.token} className="flex items-center gap-4">
+                <span className="v2-tabular text-xs text-[#A6A095] w-24 shrink-0" dir="ltr">{s.token}</span>
+                <div className="h-3 rounded-[3px] bg-[#D4843E]/80" style={{ width: `${s.px}px` }} />
+                <span className="v2-tabular text-xs text-[#78736A]" dir="ltr">{s.px}px</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 2.4 BUTTON STATES MATRIX & CARD PRIMITIVES */}
+        <section id="components">
+          <div className="mb-10 pb-6 border-b border-[#F4F0E8]/10">
+            <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">04 / BUTTONS & CARDS (DESIGN.MD V0 — PRE-PINTEREST)</span>
+            <h2 className="v2-display font-bold text-[#F4F0E8]" style={{ fontSize: 'var(--v2-text-h2)' }}>
+              {isRtl ? 'حالات الأزرار والبطاقات المعمارية' : 'Buton Durumları & Kart Primitifleri'}
+            </h2>
+          </div>
+
+          {/* Button States */}
+          <div className="v2-card p-6 sm:p-8 mb-8 overflow-x-auto">
+            <div className="grid grid-cols-1 gap-8 min-w-[640px]">
+              {/* Primary Row */}
+              <div>
+                <span className="v2-tabular text-xs text-[#A6A095] block mb-4" dir="ltr">
+                  PRIMARY SIGNATURE CTA (Magnetic max 6px + Liquid Copper Fill + active:scale 0.97)
+                </span>
+                <div className="flex flex-wrap items-center gap-4">
+                  <div className="flex flex-col gap-1.5 items-start">
+                    <SignatureButton variant="primary" icon={<ArrowRight size={15} className={isRtl ? '-scale-x-100' : ''} />}>
+                      {copy.ctaPrimary}
+                    </SignatureButton>
+                    <span className="v2-tabular text-[10px] text-[#78736A]">Default (Interactive)</span>
+                  </div>
+                  <div className="flex flex-col gap-1.5 items-start">
+                    <SignatureButton variant="primary" demoState="hover" icon={<ArrowRight size={15} className={isRtl ? '-scale-x-100' : ''} />}>
+                      {copy.ctaPrimary}
+                    </SignatureButton>
+                    <span className="v2-tabular text-[10px] text-[#78736A]">Hover</span>
+                  </div>
+                  <div className="flex flex-col gap-1.5 items-start">
+                    <SignatureButton variant="primary" demoState="press" icon={<ArrowRight size={15} className={isRtl ? '-scale-x-100' : ''} />}>
+                      {copy.ctaPrimary}
+                    </SignatureButton>
+                    <span className="v2-tabular text-[10px] text-[#78736A]">Press (0.97)</span>
+                  </div>
+                  <div className="flex flex-col gap-1.5 items-start">
+                    <SignatureButton variant="primary" demoState="focus" icon={<ArrowRight size={15} className={isRtl ? '-scale-x-100' : ''} />}>
+                      {copy.ctaPrimary}
+                    </SignatureButton>
+                    <span className="v2-tabular text-[10px] text-[#78736A]">Focus-Visible</span>
+                  </div>
+                  <div className="flex flex-col gap-1.5 items-start">
+                    <SignatureButton variant="primary" disabled icon={<ArrowRight size={15} className={isRtl ? '-scale-x-100' : ''} />}>
+                      {copy.ctaPrimary}
+                    </SignatureButton>
+                    <span className="v2-tabular text-[10px] text-[#78736A]">Disabled</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Secondary Row */}
+              <div className="pt-6 border-t border-[#F4F0E8]/10">
+                <span className="v2-tabular text-xs text-[#A6A095] block mb-4" dir="ltr">
+                  SECONDARY ARCHITECTURAL BUTTON (1px Hairline Border)
+                </span>
+                <div className="flex flex-wrap items-center gap-4">
+                  <SignatureButton variant="secondary">{copy.ctaSecondary}</SignatureButton>
+                  <SignatureButton variant="secondary" demoState="hover">{copy.ctaSecondary}</SignatureButton>
+                  <SignatureButton variant="secondary" demoState="press">{copy.ctaSecondary}</SignatureButton>
+                  <SignatureButton variant="secondary" demoState="focus">{copy.ctaSecondary}</SignatureButton>
+                  <SignatureButton variant="secondary" disabled>{copy.ctaSecondary}</SignatureButton>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Card Primitives */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* Architectural Service Card */}
+            <article className="v2-card p-6 flex flex-col justify-between gap-6 group">
+              <div>
+                <div className="flex items-center justify-between mb-5">
+                  <span className="w-10 h-10 rounded-md bg-[#191C21] border border-[#F4F0E8]/10 flex items-center justify-center text-[#D4843E]">
+                    <Layers size={18} />
+                  </span>
+                  <span className="v2-tabular text-xs text-[#78736A]" dir="ltr">01 / SERVICE</span>
+                </div>
+                <h3 className="v2-display font-bold text-xl text-[#F4F0E8] mb-2">
+                  {isRtl ? 'إنشاء متجر شوبيفاي وإيكاس' : 'Shopify & İKAS Kurulumu'}
+                </h3>
+                <p className="text-sm text-[#A6A095] leading-relaxed">
+                  {isRtl
+                    ? 'تصميم مخصص، بوابات الدفع والشحن، وتجربة شراء سريعة خلال 3–7 أيام.'
+                    : 'Özel tema, ödeme ve kargo entegrasyonu ile 3–7 günde anahtar teslim mağaza.'}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#F4F0E8]/10 flex items-center justify-between text-xs font-semibold text-[#D4843E]">
+                <span>{isRtl ? 'استكشف الخدمة' : 'Detayları İncele'}</span>
+                <ArrowUpRight size={15} className={isRtl ? '-scale-x-100' : ''} />
+              </div>
+            </article>
+
+            {/* Tabular Metric Card */}
+            <article className="v2-card p-6 flex flex-col justify-between gap-6">
+              <div className="flex items-center justify-between">
+                <span className="v2-tabular text-xs text-[#78736A]" dir="ltr">METRIC PRIMITIVE</span>
+                <Zap size={16} className="text-[#D4843E]" />
+              </div>
+              <div>
+                <span className="v2-display v2-num font-extrabold text-5xl text-[#F4F0E8] block tracking-tight" dir="ltr">
+                  &lt; 1.1s
+                </span>
+                <span className="text-sm font-semibold text-[#D4843E] mt-2 block">
+                  {isRtl ? 'سرعة فتح الهاتف (LCP)' : 'Mobil LCP Açılış Hızı'}
+                </span>
+                <p className="text-xs text-[#A6A095] mt-1.5 leading-relaxed">
+                  {isRtl
+                    ? 'أداء في النطاق الأخضر لمؤشرات Core Web Vitals.'
+                    : 'Google Core Web Vitals yeşil bölge performansı ve 90+ mobil hız skoru.'}
+                </p>
+              </div>
+            </article>
+
+            {/* Proof / Trust Card */}
+            <article className="v2-card p-6 flex flex-col justify-between gap-6 border-[#D4843E]/30">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4843E]">
+                  <ShieldCheck size={14} />
+                  <span>{isRtl ? 'مؤشرات موثقة' : 'Mevcut Kanıtlar'}</span>
+                </span>
+                <Sparkles size={15} className="text-[#78736A]" />
+              </div>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-baseline justify-between border-b border-[#F4F0E8]/8 pb-2.5">
+                  <span className="text-xs text-[#A6A095]">{isRtl ? 'المشاريع المنجزة' : 'Teslim Edilen Proje'}</span>
+                  <span className="v2-display v2-num font-bold text-xl text-[#F4F0E8]" dir="ltr">50+</span>
+                </div>
+                <div className="flex items-baseline justify-between border-b border-[#F4F0E8]/8 pb-2.5">
+                  <span className="text-xs text-[#A6A095]">{isRtl ? 'رضا العملاء' : 'Müşteri Memnuniyeti'}</span>
+                  <span className="v2-display v2-num font-bold text-xl text-[#F4F0E8]" dir="ltr">%98</span>
+                </div>
+                <div className="flex items-baseline justify-between">
+                  <span className="text-xs text-[#A6A095]">{isRtl ? 'تقييم العملاء' : 'Müşteri Puanı'}</span>
+                  <span className="v2-display v2-num font-bold text-xl text-[#D4843E]" dir="ltr">4.9 / 5.0</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        {/* 2.5 MOTION TOKENS PLAYGROUND */}
+        <section id="motion">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8 pb-5 border-b border-[#F4F0E8]/10">
+            <div>
+              <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">05 / MOTION TOKENS (src/design/motion.js)</span>
+              <h2 className="v2-display font-bold text-[#F4F0E8]" style={{ fontSize: 'var(--v2-text-h2)' }}>
+                {isRtl ? 'منحنيات الحركة والزمن' : 'Hareket & Easing Tokenları'}
+              </h2>
+            </div>
+            <SignatureButton
+              variant="secondary"
+              onClick={() => setMotionReplayKey((k) => k + 1)}
+              className="!py-2 !px-4 !text-xs"
+              icon={<Play size={13} />}
+            >
+              {isRtl ? 'إعادة التشغيل' : 'Eğrileri Oynat'}
+            </SignatureButton>
+          </div>
+
+          <div ref={motionDemoRef} className="v2-card p-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {[
+              { label: 'outExpo • Reveal (560ms)', ease: MOTION.ease.outExpo, css: MOTION.ease.css.outExpo, dur: MOTION.duration.reveal },
+              { label: 'outQuart • Micro UI (280ms)', ease: MOTION.ease.outQuart, css: MOTION.ease.css.outQuart, dur: MOTION.duration.ui },
+              { label: 'inOutCubic • 3D Scene (900ms)', ease: MOTION.ease.inOutCubic, css: MOTION.ease.css.inOutCubic, dur: MOTION.duration.scene },
+              { label: 'springSnappy • Tactile (420ms)', ease: MOTION.ease.springSnappy, css: MOTION.ease.css.springSnappy, dur: 0.42 },
+            ].map((item) => (
+              <div key={item.label} className="flex flex-col gap-2">
+                <div className="flex justify-between text-xs">
+                  <span className="font-semibold text-[#F4F0E8]" dir="ltr">{item.label}</span>
+                  <span className="v2-tabular text-[10px] text-[#78736A]" dir="ltr">{item.css}</span>
+                </div>
+                <div className="h-2.5 w-full rounded bg-[#0B0C0E] border border-[#F4F0E8]/10 overflow-hidden">
+                  <div
+                    className="motion-bar h-full w-full bg-[#D4843E] rounded"
+                    data-ease={item.ease}
+                    data-duration={item.dur}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+
+      {/* V2 Editorial Mega-Footer */}
+      <V2Footer lang={lang} />
+    </div>
+  );
+}

@@ -121,6 +121,16 @@ export default defineConfig({
           if (id.includes('node_modules/lucide-react')) {
             return 'vendor-icons';
           }
+          // Three.js & React Three Fiber (lazy-loaded only on 3D hero/home)
+          if (
+            id.includes('node_modules/three') ||
+            id.includes('node_modules/@react-three') ||
+            id.includes('node_modules/troika-') ||
+            id.includes('node_modules/maath') ||
+            id.includes('node_modules/three-stdlib')
+          ) {
+            return 'vendor-three';
+          }
         },
       },
     },

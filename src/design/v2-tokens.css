@@ -1,0 +1,266 @@
+/* ==========================================================================
+   samer.life v2 — Scoped Design Tokens & Self-Hosted Font Subsets (Aşama 4a)
+   3 Font Families ONLY: Bricolage Grotesque, Plus Jakarta Sans, IBM Plex Sans Arabic
+   All subsets self-hosted WOFF2 with font-display: swap (via @fontsource).
+   Zero JetBrains Mono — system ui-monospace + tabular-nums used for coordinates/indices.
+   ========================================================================== */
+
+/* 1. Display: Bricolage Grotesque (latin + latin-ext for Turkish ğ ş ı İ ç ö ü) */
+@import "@fontsource/bricolage-grotesque/latin-600.css";
+@import "@fontsource/bricolage-grotesque/latin-700.css";
+@import "@fontsource/bricolage-grotesque/latin-800.css";
+@import "@fontsource/bricolage-grotesque/latin-ext-600.css";
+@import "@fontsource/bricolage-grotesque/latin-ext-700.css";
+@import "@fontsource/bricolage-grotesque/latin-ext-800.css";
+
+/* 2. Body: Plus Jakarta Sans (latin + latin-ext for Turkish) */
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-ext-700.css";
+
+/* 3. Arabic (RTL): IBM Plex Sans Arabic (arabic subset) */
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+
+.v2-root {
+  /* === Core Palette: Damascus Brass & Bosphorus Obsidian === */
+  --v2-bg-obsidian: #0B0C0E;
+  --v2-bg-surface: #121417;
+  --v2-bg-elevated: #191C21;
+  --v2-bg-subtle: #1F2329;
+
+  /* Typography Ink */
+  --v2-ink-primary: #F4F0E8;
+  --v2-ink-secondary: #A6A095;
+  --v2-ink-muted: #78736A;
+
+  /* Single Signature Accent: Burnished Copper */
+  --v2-accent: #D4843E;
+  --v2-accent-hover: #E59852;
+  --v2-accent-muted: rgba(212, 132, 62, 0.14);
+  --v2-accent-border: rgba(212, 132, 62, 0.36);
+
+  /* Architectural Hairlines */
+  --v2-border: rgba(244, 240, 232, 0.08);
+  --v2-border-strong: rgba(244, 240, 232, 0.18);
+
+  /* Status */
+  --v2-live: #34D399;
+  --v2-project-ambient: #D4843E;
+
+  /* Fonts (Strict 3-Family System) */
+  --v2-font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --v2-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --v2-font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+  --v2-font-sys-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --v2-text-hero: clamp(2.5rem, 5.6vw, 5.25rem);
+  --v2-text-h1: clamp(2.125rem, 4.2vw, 3.75rem);
+  --v2-text-h2: clamp(1.625rem, 3vw, 2.75rem);
+  --v2-text-h3: clamp(1.25rem, 1.7vw, 1.5625rem);
+  --v2-text-body-lg: clamp(1.0625rem, 1.15vw, 1.25rem);
+  --v2-text-body: 1rem;
+  --v2-text-label: 0.75rem;
+
+  /* Motion Easing */
+  --v2-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --v2-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --v2-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  background-color: var(--v2-bg-obsidian);
+  color: var(--v2-ink-primary);
+  font-family: var(--v2-font-body);
+  color-scheme: dark;
+  position: relative;
+}
+
+.v2-root ::selection {
+  background-color: var(--v2-accent);
+  color: var(--v2-bg-obsidian);
+}
+
+/* Display Headings */
+.v2-display {
+  font-family: var(--v2-font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Tabular System Monospace (Coordinates, Live Clock, Indices — no custom font file) */
+.v2-tabular {
+  font-family: var(--v2-font-sys-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* RTL Arabic Typography Overrides */
+.v2-root[dir="rtl"],
+[dir="rtl"] .v2-root {
+  font-family: var(--v2-font-ar);
+  text-align: right;
+}
+
+.v2-root[dir="rtl"] .v2-display,
+[dir="rtl"] .v2-root .v2-display,
+.v2-root[dir="rtl"] h1,
+.v2-root[dir="rtl"] h2,
+.v2-root[dir="rtl"] h3,
+.v2-root[dir="rtl"] h4 {
+  font-family: var(--v2-font-ar);
+  letter-spacing: 0 !important;
+}
+
+/* Subtle Architectural Hairline Grid */
+.v2-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 240, 232, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 240, 232, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle Film/Stone Grain (2.5% opacity, GPU-light inline SVG noise) */
+.v2-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Signature Primary Button — Liquid Copper Fill + Slot-Reel Text Shift */
+.v2-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--v2-accent);
+  color: var(--v2-bg-obsidian);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition:
+    transform 120ms var(--v2-ease-out-quart),
+    box-shadow 220ms var(--v2-ease-out-expo),
+    opacity 180ms ease;
+  cursor: pointer;
+}
+
+.v2-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--v2-accent-hover);
+  transform: translateY(101%);
+  transition: transform 280ms var(--v2-ease-out-expo);
+  z-index: 0;
+}
+
+.v2-btn-primary:hover:not(:disabled)::before,
+.v2-btn-primary[data-demo-state="hover"]::before {
+  transform: translateY(0%);
+}
+
+.v2-btn-primary:hover:not(:disabled),
+.v2-btn-primary[data-demo-state="hover"] {
+  box-shadow: 0 10px 30px -10px rgba(212, 132, 62, 0.45);
+}
+
+.v2-btn-primary:active:not(:disabled),
+.v2-btn-primary[data-demo-state="press"] {
+  transform: scale(0.97);
+}
+
+.v2-btn-primary:focus-visible,
+.v2-btn-primary[data-demo-state="focus"] {
+  outline: 2px solid var(--v2-accent-hover) !important;
+  outline-offset: 3px !important;
+}
+
+.v2-btn-primary:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* Secondary Architectural Button with Copper Corner Ticks */
+.v2-btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--v2-ink-primary);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1;
+  border: 1px solid var(--v2-border-strong);
+  transition:
+    background-color 200ms var(--v2-ease-out-quart),
+    border-color 200ms var(--v2-ease-out-quart),
+    transform 120ms var(--v2-ease-out-quart);
+  cursor: pointer;
+}
+
+.v2-btn-secondary:hover:not(:disabled),
+.v2-btn-secondary[data-demo-state="hover"] {
+  background-color: var(--v2-bg-elevated);
+  border-color: var(--v2-accent-border);
+}
+
+.v2-btn-secondary:active:not(:disabled),
+.v2-btn-secondary[data-demo-state="press"] {
+  transform: scale(0.97);
+}
+
+.v2-btn-secondary:focus-visible,
+.v2-btn-secondary[data-demo-state="focus"] {
+  outline: 2px solid var(--v2-accent) !important;
+  outline-offset: 3px !important;
+}
+
+.v2-btn-secondary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Architectural Card Primitive */
+.v2-card {
+  position: relative;
+  background-color: var(--v2-bg-surface);
+  border: 1px solid var(--v2-border);
+  border-radius: 0.75rem;
+  transition:
+    background-color 220ms var(--v2-ease-out-quart),
+    border-color 220ms var(--v2-ease-out-quart),
+    transform 260ms var(--v2-ease-out-expo);
+}
+
+.v2-card:hover {
+  background-color: var(--v2-bg-elevated);
+  border-color: var(--v2-border-strong);
+}
+
+/* Reduced Motion Guarantee */
+@media (prefers-reduced-motion: reduce) {
+  .v2-btn-primary::before,
+  .v2-btn-primary,
+  .v2-btn-secondary,
+  .v2-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
