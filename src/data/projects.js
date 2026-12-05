@@ -3,8 +3,10 @@
  *
  * Rules:
  * - Only verified platforms are populated; unverified ones stay empty ("").
- * - Only local WebP/WebM assets under /public/projects/<slug>/ (zero remote URLs / iframes).
- * - Copy lives in src/locales/{tr,en,ar}.json under `projects_showcase.items.<slug>`.
+ * - Two brand color values per project:
+ *   - `brandBase`: dominant site background/surface
+ *   - `brandPrimary`: logo/button/editorial accent (used for ambient halo on obsidian)
+ * - Copy lives in lazy-loaded `src/data/projectsCopy.js` (zero impact on main locales chunk).
  * - Never add unverified percentage/conversion claims here.
  */
 
@@ -22,8 +24,8 @@ export const PROJECTS = [
     url: 'https://www.taamclub.com/',
     group: 'restaurant-coffee',
     platform: '',
-    brandColor: '#002664',
-    accentColor: '#3B74D4', // High-visibility ambient halo derived from #002664 on obsidian
+    brandBase: '#002664',
+    brandPrimary: '#3B74D4',
     colorSource: 'verified',
     languages: ['TR', 'EN'],
     media: {
@@ -39,8 +41,9 @@ export const PROJECTS = [
     url: 'https://www.aiocoffee.com/tr',
     group: 'restaurant-coffee',
     platform: '',
-    brandColor: '#4A1525',
-    accentColor: '#A63A5B',
+    brandBase: '#1A080E',
+    brandPrimary: '#A63A5B', // Derived from verified #4A1525 burgundy for obsidian visibility
+    brandThemeHex: '#4A1525',
     colorSource: 'verified',
     languages: ['TR', 'EN'],
     media: {
@@ -56,8 +59,9 @@ export const PROJECTS = [
     url: 'https://aio-toptan.vercel.app/',
     group: 'restaurant-coffee',
     platform: '',
-    brandColor: '#5E142B',
-    accentColor: '#BA3C62',
+    brandBase: '#240911',
+    brandPrimary: '#BA3C62', // Derived from verified #5E142B crimson roast
+    brandThemeHex: '#5E142B',
     colorSource: 'verified',
     languages: ['TR'],
     media: {
@@ -73,8 +77,8 @@ export const PROJECTS = [
     url: 'https://www.nourla.com.tr/',
     group: 'hospitality',
     platform: '',
-    brandColor: '#6F7255',
-    accentColor: '#989C75',
+    brandBase: '#2B2D22',
+    brandPrimary: '#6F7255',
     colorSource: 'verified',
     languages: ['TR', 'EN'],
     media: {
@@ -90,8 +94,8 @@ export const PROJECTS = [
     url: 'https://minelask.com.tr/',
     group: 'fashion-ecommerce',
     platform: 'Shopify',
-    brandColor: '#4A1014',
-    accentColor: '#A8424A',
+    brandBase: '#B3B3B2',
+    brandPrimary: '#8C252C', // Extracted crimson accent (#481013 lifted for dark obsidian halo)
     colorSource: 'extracted',
     languages: ['TR'],
     media: {
@@ -107,8 +111,8 @@ export const PROJECTS = [
     url: 'https://shesea.com.tr/',
     group: 'fashion-ecommerce',
     platform: 'İKAS',
-    brandColor: '#725E4E',
-    accentColor: '#A68C76',
+    brandBase: '#131110',
+    brandPrimary: '#8F7660', // Extracted warm stone/bronze (#725E4D lifted for dark halo)
     colorSource: 'extracted',
     languages: ['TR'],
     media: {
@@ -124,16 +128,16 @@ export const PROJECTS = [
     url: 'https://g-zide-mercan.vercel.app/',
     group: 'brand-software',
     platform: '',
-    brandColor: '#45373A',
-    accentColor: '#9B7D83',
+    brandBase: '#F6F2EF',
+    brandPrimary: '#7C2942', // Extracted from "Kitabı Edin" burgundy button & #2C1C20 plum nav
     colorSource: 'extracted',
-    needsRecapture: true, // Placeholder text detected on live page; flagged for re-capture
+    needsRecapture: true, // Placeholder text detected on live page; desktopFull & previewWebm disabled until recapture
     languages: ['TR'],
     media: {
       desktopHero: '/projects/guzide-mertcan/desktop-hero.webp',
-      desktopFull: '/projects/guzide-mertcan/desktop-full.webp',
+      desktopFull: '',
       mobileHero: '/projects/guzide-mertcan/mobile-hero.webp',
-      previewWebm: '/projects/guzide-mertcan/preview.webm',
+      previewWebm: '',
     },
   },
   {
@@ -142,9 +146,9 @@ export const PROJECTS = [
     url: 'https://softinity.space/',
     group: 'brand-software',
     platform: 'React SPA',
-    brandColor: '#0A0E1A',
-    accentColor: '#1E3A5F', // Proposed ambient highlight (unverified); verified site theme is #0A0E1A
-    colorSource: 'verified',
+    brandBase: '#0A0E1A',
+    brandPrimary: '#1E3A5F', // Proposed ambient highlight (unverified); verified site theme is #0A0E1A
+    colorSource: 'verified-base-proposed-primary',
     languages: ['TR', 'EN'],
     media: {
       desktopHero: '/projects/softinity/desktop-hero.webp',

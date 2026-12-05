@@ -7,32 +7,32 @@ const NAV_COPY = {
   tr: {
     links: [
       { label: 'Hero', href: '#hero' },
-      { label: 'Projeler (3D)', href: '#projects' },
-      { label: 'Renk & Tipografi', href: '#style-tile' },
-      { label: 'Bileşenler', href: '#components' },
+      { label: 'Sistem', href: '#transition-commerce' },
+      { label: 'Hizmetler', href: '#services' },
+      { label: 'Projeler', href: '#projects' },
     ],
     cta: 'Ücretsiz Analiz',
-    badge: 'ÖNİZLEME 4B-1 • NOINDEX',
+    badge: 'ÖNİZLEME 4B-2A • NOINDEX',
   },
   en: {
     links: [
       { label: 'Hero', href: '#hero' },
-      { label: 'Projects (3D)', href: '#projects' },
-      { label: 'Color & Type', href: '#style-tile' },
-      { label: 'Components', href: '#components' },
+      { label: 'Commerce', href: '#transition-commerce' },
+      { label: 'Services', href: '#services' },
+      { label: 'Projects', href: '#projects' },
     ],
     cta: 'Free Audit',
-    badge: 'PREVIEW 4B-1 • NOINDEX',
+    badge: 'PREVIEW 4B-2A • NOINDEX',
   },
   ar: {
     links: [
       { label: 'الواجهة', href: '#hero' },
-      { label: 'المشاريع (3D)', href: '#projects' },
-      { label: 'الألوان والخطوط', href: '#style-tile' },
-      { label: 'المكوّنات', href: '#components' },
+      { label: 'الأنظمة', href: '#transition-commerce' },
+      { label: 'الخدمات', href: '#services' },
+      { label: 'المشاريع', href: '#projects' },
     ],
     cta: 'تحليل مجاني',
-    badge: 'معاينة 4B-1 • NOINDEX',
+    badge: 'معاينة 4B-2A • NOINDEX',
   },
 };
 

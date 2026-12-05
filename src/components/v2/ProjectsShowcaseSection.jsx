@@ -1,5 +1,4 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +12,7 @@ import {
   Pause,
 } from 'lucide-react';
 import { PROJECT_GROUPS, PROJECTS } from '../../data/projects';
+import { PROJECTS_COPY } from '../../data/projectsCopy';
 import { evaluateWebGLCapability, prefersReducedMotion } from '../../design/motion';
 import ContourPillDock from './ContourPillDock';
 import SignatureButton from './SignatureButton';
@@ -74,8 +74,8 @@ function LazyVideoPreview({ poster, webmSrc, alt, active, nearViewport, inView, 
 }
 
 export default function ProjectsShowcaseSection({ lang = 'tr' }) {
-  const { t } = useTranslation();
   const isRtl = lang === 'ar';
+  const copy = PROJECTS_COPY[lang] || PROJECTS_COPY.tr;
 
   const [selectedGroup, setSelectedGroup] = useState('all');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -167,21 +167,33 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
     () => [
       {
         id: 'all',
-        label: t('projects_showcase.groups.all'),
+        label: copy.groups.all,
         icon: GROUP_ICONS.all,
         count: PROJECTS.length,
       },
       ...PROJECT_GROUPS.map((g) => ({
         id: g.id,
-        label: t(`projects_showcase.groups.${g.id}`),
+        label: copy.groups[g.id],
         icon: GROUP_ICONS[g.id],
         count: PROJECTS.filter((p) => p.group === g.id).length,
       })),
     ],
-    [t]
+    [copy]
   );
 
-  const accentHex = activeProject.accentColor || '#D4843E';
+  const handleStageKeyDown = (e) => {
+    const nextKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+    const prevKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+    if (e.key === nextKey) {
+      e.preventDefault();
+      handleNext();
+    } else if (e.key === prevKey) {
+      e.preventDefault();
+      handlePrev();
+    }
+  };
+
+  const accentHex = activeProject.brandPrimary || '#D4843E';
   const showDesktop3D = !isMobile && capability.enabled && nearViewport;
 
   return (
@@ -206,17 +218,17 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">
-                05 / {t('projects_showcase.eyebrow')}
+                05 / {copy.eyebrow}
               </span>
               <h2
                 className="v2-display font-extrabold text-[#F4F0E8] leading-[1.08]"
                 style={{ fontSize: 'var(--v2-text-h2)' }}
               >
-                {t('projects_showcase.title')}
+                {copy.title}
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[#A6A095] max-w-md leading-relaxed">
-              {t('projects_showcase.subtitle')}
+              {copy.subtitle}
             </p>
           </div>
 
@@ -225,12 +237,20 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
             activeId={selectedGroup}
             onChange={handleGroupChange}
             accentColor={accentHex}
-            ariaLabel={t('projects_showcase.filter_aria')}
+            isRtl={isRtl}
+            ariaLabel={copy.filter_aria}
           />
         </div>
 
         {/* DESKTOP 3D MONITOR GALLERY (or Fallback Static Stage) */}
-        <div className="hidden lg:block mb-10">
+        <div
+          className="hidden lg:block mb-10 focus-visible:outline-2 focus-visible:outline-[#D4843E] focus-visible:outline-offset-4 rounded-2xl"
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={copy.title}
+          onKeyDown={handleStageKeyDown}
+        >
           <div
             onPointerMove={handleStagePointerMove}
             onPointerLeave={handleStagePointerLeave}
@@ -269,7 +289,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                   <LazyVideoPreview
                     poster={activeProject.media.desktopHero}
                     webmSrc={activeProject.media.previewWebm}
-                    alt={`${activeProject.name} — ${t(`projects_showcase.items.${activeProject.slug}.sector`)}`}
+                    alt={`${activeProject.name} — ${copy.items[activeProject.slug]?.sector || ''}`}
                     active={playVideo}
                     nearViewport={nearViewport}
                     inView={inView}
@@ -288,7 +308,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#0B0C0E]/85 border border-[#F4F0E8]/15 text-xs font-semibold text-[#F4F0E8] hover:border-[#D4843E] transition-colors cursor-pointer"
                 >
                   {playVideo ? <Pause size={13} /> : <Play size={13} />}
-                  <span>{playVideo ? t('projects_showcase.mode_3d') : t('projects_showcase.mode_video')}</span>
+                  <span>{playVideo ? copy.mode_3d : copy.mode_video}</span>
                 </button>
               )}
               <button
@@ -326,11 +346,11 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                       </span>
                     )}
                     <span className="text-xs text-[#A6A095] truncate">
-                      {t(`projects_showcase.items.${activeProject.slug}.sector`)}
+                      {copy.items[activeProject.slug]?.sector}
                     </span>
                   </div>
                   <p className="text-xs text-[#A6A095] truncate mt-0.5">
-                    {t(`projects_showcase.items.${activeProject.slug}.summary`)}
+                    {copy.items[activeProject.slug]?.summary}
                   </p>
                 </div>
               </div>
@@ -342,7 +362,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                 className="!py-2 !px-4 !text-xs shrink-0"
                 icon={<ArrowUpRight size={14} className={isRtl ? '-scale-x-100' : ''} />}
               >
-                {t('projects_showcase.visit_live')}
+                {copy.visit_live}
               </SignatureButton>
             </div>
           </div>
@@ -351,24 +371,30 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
         {/* MOBILE & TABLET HORIZONTAL SNAP-CAROUSEL FALLBACK (< 1024px) */}
         <div
           ref={carouselRef}
-          className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:-mx-8 sm:px-8 no-scrollbar mb-8"
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={copy.title}
+          onKeyDown={handleStageKeyDown}
+          className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:-mx-8 sm:px-8 no-scrollbar mb-8 focus-visible:outline-2 focus-visible:outline-[#D4843E]"
         >
           {filteredProjects.map((proj, idx) => {
             const isCardActive = idx === safeIndex;
+            const itemCopy = copy.items[proj.slug] || {};
             return (
               <article
                 key={proj.slug}
                 onClick={() => setActiveIndex(idx)}
                 className="snap-center shrink-0 w-[86vw] sm:w-[68vw] rounded-xl border bg-[#121417] overflow-hidden flex flex-col transition-colors duration-300"
                 style={{
-                  borderColor: isCardActive ? `${proj.accentColor}88` : 'rgba(244,240,232,0.1)',
+                  borderColor: isCardActive ? `${proj.brandPrimary}88` : 'rgba(244,240,232,0.1)',
                 }}
               >
                 <div className="relative aspect-[16/10] w-full bg-[#0B0C0E] overflow-hidden">
                   <LazyVideoPreview
                     poster={proj.media.desktopHero}
                     webmSrc={proj.media.previewWebm}
-                    alt={`${proj.name} — ${t(`projects_showcase.items.${proj.slug}.sector`)}`}
+                    alt={`${proj.name} — ${itemCopy.sector || ''}`}
                     active={isCardActive && playVideo}
                     nearViewport={nearViewport}
                     inView={inView}
@@ -392,10 +418,10 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                       )}
                     </div>
                     <p className="text-xs text-[#D4843E] font-medium mb-1.5">
-                      {t(`projects_showcase.items.${proj.slug}.sector`)}
+                      {itemCopy.sector}
                     </p>
                     <p className="text-xs text-[#A6A095] leading-relaxed">
-                      {t(`projects_showcase.items.${proj.slug}.summary`)}
+                      {itemCopy.summary}
                     </p>
                   </div>
                   <div className="pt-3 mt-1 border-t border-[#F4F0E8]/8 flex items-center justify-between">
@@ -405,7 +431,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-bold text-[#F4F0E8] hover:text-[#D4843E] transition-colors"
                     >
-                      <span>{t('projects_showcase.visit_live')}</span>
+                      <span>{copy.visit_live}</span>
                       <ArrowUpRight size={14} className={isRtl ? '-scale-x-100' : ''} />
                     </a>
                     {!reducedMotion && proj.media.previewWebm && (
@@ -419,7 +445,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                         className="inline-flex items-center gap-1 text-[11px] text-[#A6A095] hover:text-[#F4F0E8] cursor-pointer"
                       >
                         {isCardActive && playVideo ? <Pause size={12} /> : <Play size={12} />}
-                        <span>{isCardActive && playVideo ? t('projects_showcase.pause') : t('projects_showcase.preview')}</span>
+                        <span>{isCardActive && playVideo ? copy.pause : copy.preview}</span>
                       </button>
                     )}
                   </div>
@@ -433,6 +459,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {filteredProjects.map((proj, idx) => {
             const isSelected = idx === safeIndex;
+            const itemCopy = copy.items[proj.slug] || {};
             return (
               <div
                 key={proj.slug}
@@ -449,9 +476,9 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                     setActiveIndex(idx);
                   }
                 }}
-                className="v2-card p-4 flex flex-col justify-between gap-3 cursor-pointer transition-all duration-300"
+                className="v2-card p-4 flex flex-col justify-between gap-3 cursor-pointer transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#D4843E]"
                 style={{
-                  borderColor: isSelected ? `${proj.accentColor}88` : undefined,
+                  borderColor: isSelected ? `${proj.brandPrimary}88` : undefined,
                   backgroundColor: isSelected ? '#191C21' : undefined,
                 }}
               >
@@ -460,7 +487,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                     <span className="inline-flex items-center gap-2">
                       <span
                         className="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"
-                        style={{ backgroundColor: proj.accentColor }}
+                        style={{ backgroundColor: proj.brandPrimary }}
                       />
                       <span className="v2-tabular text-[11px] text-[#78736A]" dir="ltr">
                         0{idx + 1}
@@ -476,12 +503,12 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                     {proj.name}
                   </h3>
                   <p className="text-xs text-[#A6A095] line-clamp-2 leading-relaxed">
-                    {t(`projects_showcase.items.${proj.slug}.summary`)}
+                    {itemCopy.summary}
                   </p>
                 </div>
                 <div className="pt-2.5 border-t border-[#F4F0E8]/8 flex items-center justify-between text-xs">
                   <span className="text-[#78736A] truncate">
-                    {t(`projects_showcase.items.${proj.slug}.sector`)}
+                    {itemCopy.sector}
                   </span>
                   <a
                     href={proj.url}
@@ -490,7 +517,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
                     onClick={(e) => e.stopPropagation()}
                     className="inline-flex items-center gap-1 font-semibold text-[#D4843E] hover:text-[#E59852] shrink-0"
                   >
-                    <span>{t('projects_showcase.live_short')}</span>
+                    <span>{copy.live_short}</span>
                     <ArrowUpRight size={13} className={isRtl ? '-scale-x-100' : ''} />
                   </a>
                 </div>

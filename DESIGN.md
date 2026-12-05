@@ -73,16 +73,16 @@ Mevcut canlı sayfalardaki Tailwind v4 / v1 değişkenleriyle çakışmayı önl
 ### Proje Bazlı Ortam Renkleri (Bölüm 10.3)
 3D Projeler sahnesinde aktif proje değiştikçe yalnızca arka plan atmosfer halesi (`radial-gradient` `%18–24` opaklık) ve aktif kartın `1px` kenar ışığı aşağıdaki marka rengine yumuşakça (`600ms --v2-ease-out-expo`) geçer. Gövde metni her zaman `--v2-ink-primary` (`#F4F0E8`) ve koyu zemin üzerinde kalarak WCAG AA kontrastını korur.
 
-| Proje | Marka Rengi | Durum |
-|---|---|---|
-| TAAM Club | `#002664` | Doğrulandı (lacivert) |
-| AIO Coffee | `#4A1525` | Doğrulandı (bordo) |
-| AIO Toptan | `#5E142B` | Doğrulandı (koyu bordo) |
-| Nourla Boutique Hotel | `#6F7255` | Doğrulandı (zeytin yeşili) |
-| Softinity | `#0A0E1A` *(ortam vurgusu `#1E3A5F` — Önerilen, doğrulanmadı)* | Tema `#0A0E1A` doğrulandı |
-| Minel Aşk | `#4A1014` *(ortam vurgusu `#A8424A`)* | Çıkarıldı (ekran görüntüsü) |
-| Shesea | `#725E4E` *(ortam vurgusu `#A68C76`)* | Çıkarıldı (ekran görüntüsü) |
-| Güzide Mertcan | `#45373A` *(ortam vurgusu `#9B7D83`)* | Çıkarıldı (ekran görüntüsü) |
+| Proje | `brandBase` (Zemin) | `brandPrimary` (Vurgu / Ortam Halesi) | Durum |
+|---|---|---|---|
+| TAAM Club | `#002664` | `#3B74D4` *(lacivert vurgusu)* | Doğrulandı |
+| AIO Coffee | `#1A080E` *(tema `#4A1525`)* | `#A63A5B` | Doğrulandı |
+| AIO Toptan | `#240911` *(tema `#5E142B`)* | `#BA3C62` | Doğrulandı |
+| Nourla Boutique Hotel | `#2B2D22` | `#6F7255` *(zeytin yeşili)* | Doğrulandı |
+| Softinity | `#0A0E1A` *(doğrulandı)* | `#1E3A5F` *(Önerilen, doğrulanmadı)* | Tema `#0A0E1A` doğrulandı |
+| Minel Aşk | `#B3B3B2` | `#8C252C` *(koyu bordo `#481013`)* | Çıkarıldı (ekran görüntüsü) |
+| Shesea | `#131110` | `#8F7660` *(sıcak taş `#725E4D`)* | Çıkarıldı (ekran görüntüsü) |
+| Güzide Mertcan | `#F6F2EF` | `#7C2942` *(bordo buton `#2C1C20`)* | Çıkarıldı (ekran görüntüsü) |
 
 ---
 

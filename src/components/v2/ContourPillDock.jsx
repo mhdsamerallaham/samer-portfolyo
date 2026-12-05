@@ -5,7 +5,14 @@ import { useEffect, useRef, useState } from 'react';
  * Dark obsidian pill bar with a continuous copper (#D4843E) contour arch wrapping the active tab
  * and a single copper indicator dot below. Tactile dark hardware depth, full keyboard & RTL support.
  */
-export default function ContourPillDock({ items, activeId, onChange, accentColor = '#D4843E', ariaLabel = 'Filter categories' }) {
+export default function ContourPillDock({
+  items,
+  activeId,
+  onChange,
+  accentColor = '#D4843E',
+  isRtl = false,
+  ariaLabel = 'Filter categories',
+}) {
   const containerRef = useRef(null);
   const buttonRefs = useRef({});
   const [arch, setArch] = useState({ left: 0, width: 0, ready: false });
@@ -25,6 +32,23 @@ export default function ContourPillDock({ items, activeId, onChange, accentColor
     window.addEventListener('resize', updateArch, { passive: true });
     return () => window.removeEventListener('resize', updateArch);
   }, [activeId, items]);
+
+  const handleKeyDown = (e, idx) => {
+    const nextKey = isRtl ? 'ArrowLeft' : 'ArrowRight';
+    const prevKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+    let targetIdx = null;
+    if (e.key === nextKey) targetIdx = (idx + 1) % items.length;
+    else if (e.key === prevKey) targetIdx = (idx - 1 + items.length) % items.length;
+    else if (e.key === 'Home') targetIdx = 0;
+    else if (e.key === 'End') targetIdx = items.length - 1;
+
+    if (targetIdx !== null) {
+      e.preventDefault();
+      const targetItem = items[targetIdx];
+      onChange(targetItem.id);
+      buttonRefs.current[targetItem.id]?.focus();
+    }
+  };
 
   return (
     <div className="w-full overflow-x-auto pb-1 no-scrollbar">
@@ -49,7 +73,7 @@ export default function ContourPillDock({ items, activeId, onChange, accentColor
           />
         )}
 
-        {items.map((item) => {
+        {items.map((item, idx) => {
           const isActive = item.id === activeId;
           const Icon = item.icon;
           return (
@@ -60,9 +84,11 @@ export default function ContourPillDock({ items, activeId, onChange, accentColor
               }}
               type="button"
               role="tab"
+              tabIndex={isActive ? 0 : -1}
               aria-selected={isActive}
               onClick={() => onChange(item.id)}
-              className={`relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D4843E] ${
+              onKeyDown={(e) => handleKeyDown(e, idx)}
+              className={`relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D4843E] focus-visible:outline-offset-2 ${
                 isActive ? 'text-[#F4F0E8]' : 'text-[#A6A095] hover:text-[#F4F0E8]'
               }`}
             >

@@ -2,6 +2,8 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 import { ArrowRight, ArrowUpRight, Layers, Play, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import '../design/v2-tokens.css';
 import { evaluateWebGLCapability, getRtlSign, MOTION, prefersReducedMotion } from '../design/motion';
@@ -9,9 +11,12 @@ import V2Navbar from '../components/v2/V2Navbar';
 import V2Footer from '../components/v2/V2Footer';
 import SignatureButton from '../components/v2/SignatureButton';
 import ProjectsShowcaseSection from '../components/v2/ProjectsShowcaseSection';
+import { ServicesScrollSection, TransitionCommerceSection } from '../components/v2/ScrollStorySections';
 
-// Strictly lazy-loaded: keeps Three.js / R3F in its own vendor-three chunk
-const HeroDepthCanvas = lazy(() => import('../components/v2/HeroDepthCanvas'));
+gsap.registerPlugin(ScrollTrigger);
+
+// Single fixed R3F canvas (lazy-loaded strictly into shared vendor-three chunk after LCP)
+const MasterScrollCanvas = lazy(() => import('../components/v2/MasterScrollCanvas'));
 
 const HERO_COPY = {
   tr: {
@@ -98,12 +103,20 @@ export default function DesignPreviewC() {
   const [idleReady, setIdleReady] = useState(false);
   const [capability, setCapability] = useState(() => evaluateWebGLCapability());
   const [cssTilt, setCssTilt] = useState({ rx: 0, ry: 0 });
+  const [activeServiceIndex, setActiveServiceIndex] = useState(0);
   const [activeBrand, setActiveBrand] = useState(PROJECT_BRAND_COLORS[0]);
   const [motionReplayKey, setMotionReplayKey] = useState(0);
 
   const heroRef = useRef(null);
   const headlineRef = useRef(null);
-  const pointerRef = useRef({ x: 0, y: 0 });
+  const scrollStateRef = useRef({
+    heroOut: 0,
+    t1Weight: 0,
+    servicesWeight: 0,
+    projectsWeight: 0,
+    activeServiceIndex: 0,
+    pointer: { x: 0, y: 0 },
+  });
   const motionDemoRef = useRef(null);
 
   // Ensure static index.html robots/googlebot tags are also set to noindex, nofollow on preview
@@ -198,15 +211,113 @@ export default function DesignPreviewC() {
     return () => ctx.revert();
   }, [motionReplayKey, reducedMotion, isRtl]);
 
+  // Single RAF loop: Lenis + GSAP ScrollTrigger (scrollerProxy) driving scrollStateRef
+  // Strictly isolated to /design-preview-c; bypassed on reduced-motion & touch devices.
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const isTouch = window.innerWidth < 1024 || 'ontouchstart' in window;
+    let lenis = null;
+    let tickerFn = null;
+
+    if (!isTouch) {
+      lenis = new Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      ScrollTrigger.scrollerProxy(document.documentElement, {
+        scrollTop(value) {
+          if (arguments.length && lenis) {
+            lenis.scrollTo(value, { immediate: true });
+          }
+          return lenis ? lenis.scroll : window.scrollY;
+        },
+        getBoundingClientRect() {
+          return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
+        },
+      });
+
+      tickerFn = (time) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(tickerFn);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const ctx = gsap.context(() => {
+      // Scene 0 -> 1: Hero dissolve progress
+      ScrollTrigger.create({
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => {
+          scrollStateRef.current.heroOut = self.progress;
+        },
+      });
+
+      // Scene 1: Transition 1 Shopify & İKAS data flow weight
+      ScrollTrigger.create({
+        trigger: '#transition-commerce',
+        start: 'top 80%',
+        end: 'bottom 20%',
+        scrub: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          scrollStateRef.current.t1Weight = Math.sin(p * Math.PI);
+        },
+      });
+
+      // Scene 2: Services 5-object stage weight
+      ScrollTrigger.create({
+        trigger: '#services',
+        start: 'top 75%',
+        end: 'bottom 25%',
+        scrub: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          scrollStateRef.current.servicesWeight = Math.sin(p * Math.PI);
+        },
+      });
+
+      // Scene 3: Projects section dims fixed background canvas motes
+      ScrollTrigger.create({
+        trigger: '#projects',
+        start: 'top 80%',
+        end: 'bottom 20%',
+        scrub: true,
+        onUpdate: (self) => {
+          scrollStateRef.current.projectsWeight = Math.sin(self.progress * Math.PI);
+        },
+      });
+    });
+
+    ScrollTrigger.refresh();
+
+    return () => {
+      ctx.revert();
+      if (tickerFn) gsap.ticker.remove(tickerFn);
+      if (lenis) lenis.destroy();
+    };
+  }, [reducedMotion]);
+
+  const handleSelectService = useCallback((idx) => {
+    setActiveServiceIndex(idx);
+    scrollStateRef.current.activeServiceIndex = idx;
+  }, []);
+
   const handleHeroPointerMove = useCallback((e) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+    const nx = (e.clientX / window.innerWidth) * 2 - 1;
+    const ny = -((e.clientY / window.innerHeight) * 2 - 1);
     const clampedX = Math.max(-1, Math.min(1, nx));
     const clampedY = Math.max(-1, Math.min(1, ny));
-    pointerRef.current.x = clampedX;
-    pointerRef.current.y = clampedY;
+    scrollStateRef.current.pointer.x = clampedX;
+    scrollStateRef.current.pointer.y = clampedY;
 
     // Lightweight CSS 3D tilt when in low-tier static poster fallback (and not reduced motion)
     if (!capability.enabled && !reducedMotion) {
@@ -219,8 +330,8 @@ export default function DesignPreviewC() {
   }, [capability.enabled, reducedMotion, isRtl]);
 
   const handleHeroPointerLeave = useCallback(() => {
-    pointerRef.current.x = 0;
-    pointerRef.current.y = 0;
+    scrollStateRef.current.pointer.x = 0;
+    scrollStateRef.current.pointer.y = 0;
     if (cssTilt.rx !== 0 || cssTilt.ry !== 0) {
       setCssTilt({ rx: 0, ry: 0 });
     }
@@ -231,6 +342,7 @@ export default function DesignPreviewC() {
   }, []);
 
   const shouldMountWebGL = capability.enabled && idleReady;
+  const activeDesktopWebGL = shouldMountWebGL && !isMobile;
   const posterSrc = isMobile
     ? '/samer/poses/hero-placeholder-mobile.webp'
     : '/samer/poses/hero-placeholder.webp';
@@ -252,6 +364,18 @@ export default function DesignPreviewC() {
       {/* Architectural Hairline Grid + Film Grain */}
       <div className="fixed inset-0 v2-arch-grid pointer-events-none z-0" aria-hidden="true" />
       <div className="fixed inset-0 v2-grain z-0" aria-hidden="true" />
+
+      {/* SINGLE FIXED R3F CANVAS (Post-LCP, lazy vendor-three chunk, GPU-managed across scenes) */}
+      {shouldMountWebGL && (
+        <Suspense fallback={null}>
+          <MasterScrollCanvas
+            scrollStateRef={scrollStateRef}
+            isMobile={isMobile}
+            isRtl={isRtl}
+            onHeroReady={handleCanvasReady}
+          />
+        </Suspense>
+      )}
 
       {/* V2 Architectural Navbar */}
       <V2Navbar lang={lang} />
@@ -350,16 +474,24 @@ export default function DesignPreviewC() {
             </div>
           </div>
 
-          {/* 3D Depth Portrait Stage (Static LCP Poster + Lazy R3F Depth Canvas) */}
+          {/* 3D Depth Portrait Stage (Static LCP Poster + Ref 1 Decorative SAMER Stroke + Fixed Canvas Projection) */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center relative z-10">
-            <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-xl border border-[#F4F0E8]/10 bg-[#121417]/60 overflow-hidden">
+            <div className="relative w-full max-w-[420px] aspect-[4/5] rounded-xl border border-[#F4F0E8]/10 bg-[#121417]/40 overflow-hidden">
+              {/* Ref 1 Decorative Solid Display Wordmark BEHIND portrait (strictly aria-hidden) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-x-0 top-[26%] text-center v2-display font-extrabold text-[5.5rem] leading-none tracking-tight text-[#F4F0E8]/14 z-0"
+              >
+                SAMER
+              </span>
+
               {/* Architectural corner ticks */}
               <span className="absolute top-3 start-3 w-3 h-3 border-t border-s border-[#D4843E]/60 pointer-events-none z-20" />
               <span className="absolute top-3 end-3 w-3 h-3 border-t border-e border-[#D4843E]/60 pointer-events-none z-20" />
               <span className="absolute bottom-3 start-3 w-3 h-3 border-b border-s border-[#D4843E]/60 pointer-events-none z-20" />
               <span className="absolute bottom-3 end-3 w-3 h-3 border-b border-e border-[#D4843E]/60 pointer-events-none z-20" />
 
-              {/* Instant LCP Static Cutout Poster (Strict LCP element; CSS tilt fallback on low-tier) */}
+              {/* Instant LCP Static Cutout Poster (Strict LCP element; hands off to fixed MasterScrollCanvas on desktop) */}
               <img
                 src={posterSrc}
                 alt="Samer Allaham — E-Ticaret ve Yazılım Mühendisi"
@@ -375,28 +507,19 @@ export default function DesignPreviewC() {
                       }
                     : undefined
                 }
-                className={`absolute inset-0 w-full h-full object-contain object-bottom transition-opacity duration-500 ${
-                  shouldMountWebGL && webglReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
+                className={`relative z-10 w-full h-full object-contain object-bottom transition-opacity duration-500 ${
+                  activeDesktopWebGL && webglReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
                 }`}
               />
 
-              {/* Lazy-Loaded R3F 3D Depth Displacement Canvas (vendor-three chunk) */}
-              {shouldMountWebGL && (
-                <div
-                  className={`absolute inset-0 transition-opacity duration-500 ${
-                    webglReady ? 'opacity-100' : 'opacity-0'
-                  }`}
-                >
-                  <Suspense fallback={null}>
-                    <HeroDepthCanvas
-                      isMobile={isMobile}
-                      isRtl={isRtl}
-                      pointerRef={pointerRef}
-                      onReady={handleCanvasReady}
-                    />
-                  </Suspense>
-                </div>
-              )}
+              {/* Ref 1 Decorative 1px Hollow Outline Stroke OVER portrait (strictly aria-hidden) */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute inset-x-0 top-[26%] text-center v2-display font-extrabold text-[5.5rem] leading-none tracking-tight text-transparent z-20"
+                style={{ WebkitTextStroke: '1px rgba(244, 240, 232, 0.28)' }}
+              >
+                SAMER
+              </span>
 
               {/* Subtle bottom telemetry bar */}
               <div className="absolute bottom-3 inset-x-4 z-20 flex items-center justify-between text-[10px] v2-tabular text-[#A6A095] bg-[#0B0C0E]/80 border border-[#F4F0E8]/10 rounded px-2.5 py-1.5" dir="ltr">
@@ -405,7 +528,7 @@ export default function DesignPreviewC() {
                     ? 'MODE: REDUCED-MOTION (STATIC)'
                     : capability.enabled
                     ? webglReady
-                      ? 'WEBGL: R3F DEPTH SHADER (POST-LCP)'
+                      ? 'SINGLE FIXED R3F CANVAS ACTIVE'
                       : 'LCP POSTER → IDLE WEBGL...'
                     : `FALLBACK: CSS TILT (${capability.reason.toUpperCase()})`}
                 </span>
@@ -421,7 +544,22 @@ export default function DesignPreviewC() {
       </section>
 
       {/* ====================================================================
-          PART 1.5: 3D PROJECTS SHOWCASE (AŞAMA 4B-1 — 8 LIVE PROJECTS)
+          SCENE 1: TRANSITION 1 — PORTRAIT DISSOLVE → SHOPIFY & İKAS DATA FLOW
+          ==================================================================== */}
+      <TransitionCommerceSection lang={lang} hasWebGL={activeDesktopWebGL && webglReady} />
+
+      {/* ====================================================================
+          SCENE 2: SERVICES — 5 CORE SERVICES WITH 5 DEDICATED 3D OBJECTS
+          ==================================================================== */}
+      <ServicesScrollSection
+        lang={lang}
+        activeServiceIndex={activeServiceIndex}
+        onSelectService={handleSelectService}
+        hasWebGL={activeDesktopWebGL && webglReady}
+      />
+
+      {/* ====================================================================
+          SCENE 3: 3D PROJECTS SHOWCASE (AŞAMA 4B-1 — 8 LIVE PROJECTS)
           ==================================================================== */}
       <ProjectsShowcaseSection lang={lang} />
 

@@ -97,10 +97,10 @@ function ProjectMonitorCard({ project, index, activeIndex, total, isRtl, onSelec
       uHover: { value: 0 },
       uActive: { value: isActive ? 1 : 0 },
       uTime: { value: 0 },
-      uAccent: { value: new Color(project.accentColor || '#D4843E') },
+      uAccent: { value: new Color(project.brandPrimary || '#D4843E') },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [texture, project.accentColor]);
+  }, [texture, project.brandPrimary]);
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
