@@ -10,8 +10,15 @@ import { evaluateWebGLCapability, getRtlSign, MOTION, prefersReducedMotion } fro
 import V2Navbar from '../components/v2/V2Navbar';
 import V2Footer from '../components/v2/V2Footer';
 import SignatureButton from '../components/v2/SignatureButton';
+import CustomCursor from '../components/v2/CustomCursor';
+import SplitReveal from '../components/v2/SplitReveal';
 import ProjectsShowcaseSection from '../components/v2/ProjectsShowcaseSection';
 import { ServicesScrollSection, TransitionCommerceSection } from '../components/v2/ScrollStorySections';
+import {
+  FinalCtaContactSection,
+  GeoReviewsSection,
+  MetricsSplitVeilSection,
+} from '../components/v2/MetricsGeoCtaSections';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -104,17 +111,24 @@ export default function DesignPreviewC() {
   const [capability, setCapability] = useState(() => evaluateWebGLCapability());
   const [cssTilt, setCssTilt] = useState({ rx: 0, ry: 0 });
   const [activeServiceIndex, setActiveServiceIndex] = useState(0);
+  const [projectsSync, setProjectsSync] = useState({ projects: [], activeIndex: 0, nearViewport: false });
   const [activeBrand, setActiveBrand] = useState(PROJECT_BRAND_COLORS[0]);
   const [motionReplayKey, setMotionReplayKey] = useState(0);
 
   const heroRef = useRef(null);
-  const headlineRef = useRef(null);
   const scrollStateRef = useRef({
     heroOut: 0,
+    t1Progress: 0,
     t1Weight: 0,
+    servicesProgress: 0,
     servicesWeight: 0,
+    metricsProgress: 0,
+    metricsWeight: 0,
     projectsWeight: 0,
+    ctaWeight: 0,
     activeServiceIndex: 0,
+    projectHovered: false,
+    velocity: 0,
     pointer: { x: 0, y: 0 },
   });
   const motionDemoRef = useRef(null);
@@ -170,29 +184,6 @@ export default function DesignPreviewC() {
     };
   }, [capability.enabled]);
 
-  // Kinetic Hero Headline Entrance (GSAP, cleanly bypassed on reduced motion)
-  useEffect(() => {
-    if (reducedMotion || !headlineRef.current) return;
-    const lines = headlineRef.current.querySelectorAll('.hero-line');
-    const rtlSign = getRtlSign(isRtl);
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        lines,
-        { y: 28, x: 12 * rtlSign, opacity: 0 },
-        {
-          y: 0,
-          x: 0,
-          opacity: 1,
-          duration: MOTION.duration.reveal,
-          ease: MOTION.ease.outExpo,
-          stagger: 0.08,
-          clearProps: 'transform,opacity',
-        }
-      );
-    }, headlineRef);
-    return () => ctx.revert();
-  }, [lang, isRtl, reducedMotion]);
-
   // Motion Playground replay animation
   useEffect(() => {
     if (motionReplayKey === 0 || reducedMotion || !motionDemoRef.current) return;
@@ -228,7 +219,10 @@ export default function DesignPreviewC() {
         smoothWheel: true,
       });
 
-      lenis.on('scroll', ScrollTrigger.update);
+      lenis.on('scroll', (e) => {
+        scrollStateRef.current.velocity = e?.velocity || 0;
+        ScrollTrigger.update();
+      });
 
       ScrollTrigger.scrollerProxy(document.documentElement, {
         scrollTop(value) {
@@ -261,38 +255,61 @@ export default function DesignPreviewC() {
         },
       });
 
-      // Scene 1: Transition 1 Shopify & İKAS data flow weight
+      // Scene 1: Transition 1 Particle Morph weight & progress
       ScrollTrigger.create({
         trigger: '#transition-commerce',
+        start: 'top 85%',
+        end: 'bottom 15%',
+        scrub: true,
+        onUpdate: (self) => {
+          scrollStateRef.current.t1Progress = self.progress;
+          scrollStateRef.current.t1Weight = Math.sin(self.progress * Math.PI);
+        },
+      });
+
+      // Scene 2: Services 3D Depth Tunnel
+      ScrollTrigger.create({
+        trigger: '#services',
         start: 'top 80%',
         end: 'bottom 20%',
         scrub: true,
         onUpdate: (self) => {
-          const p = self.progress;
-          scrollStateRef.current.t1Weight = Math.sin(p * Math.PI);
+          scrollStateRef.current.servicesProgress = self.progress;
+          scrollStateRef.current.servicesWeight = Math.sin(self.progress * Math.PI);
         },
       });
 
-      // Scene 2: Services 5-object stage weight
+      // Scene 3: Metrics Reactive Data-Wave
       ScrollTrigger.create({
-        trigger: '#services',
+        trigger: '#metrics',
+        start: 'top 80%',
+        end: 'bottom 20%',
+        scrub: true,
+        onUpdate: (self) => {
+          scrollStateRef.current.metricsProgress = self.progress;
+          scrollStateRef.current.metricsWeight = Math.sin(self.progress * Math.PI);
+        },
+      });
+
+      // Scene 4: Unified Projects 3D Monitor Gallery
+      ScrollTrigger.create({
+        trigger: '#projects',
         start: 'top 75%',
         end: 'bottom 25%',
         scrub: true,
         onUpdate: (self) => {
-          const p = self.progress;
-          scrollStateRef.current.servicesWeight = Math.sin(p * Math.PI);
+          scrollStateRef.current.projectsWeight = Math.sin(self.progress * Math.PI);
         },
       });
 
-      // Scene 3: Projects section dims fixed background canvas motes
+      // Scene 6: Final CTA Volumetric Copper Aura
       ScrollTrigger.create({
-        trigger: '#projects',
-        start: 'top 80%',
-        end: 'bottom 20%',
+        trigger: '#final-cta',
+        start: 'top 85%',
+        end: 'bottom bottom',
         scrub: true,
         onUpdate: (self) => {
-          scrollStateRef.current.projectsWeight = Math.sin(self.progress * Math.PI);
+          scrollStateRef.current.ctaWeight = Math.min(1, self.progress * 1.4);
         },
       });
     });
@@ -309,6 +326,19 @@ export default function DesignPreviewC() {
   const handleSelectService = useCallback((idx) => {
     setActiveServiceIndex(idx);
     scrollStateRef.current.activeServiceIndex = idx;
+  }, []);
+
+  const handleSyncProjectsState = useCallback((next) => {
+    setProjectsSync((prev) => {
+      if (
+        prev.activeIndex === next.activeIndex &&
+        prev.nearViewport === next.nearViewport &&
+        prev.projects === next.projects
+      ) {
+        return prev;
+      }
+      return next;
+    });
   }, []);
 
   const handleHeroPointerMove = useCallback((e) => {
@@ -365,7 +395,10 @@ export default function DesignPreviewC() {
       <div className="fixed inset-0 v2-arch-grid pointer-events-none z-0" aria-hidden="true" />
       <div className="fixed inset-0 v2-grain z-0" aria-hidden="true" />
 
-      {/* SINGLE FIXED R3F CANVAS (Post-LCP, lazy vendor-three chunk, GPU-managed across scenes) */}
+      {/* Precision Architectural Custom Cursor (desktop pointer-fine only) */}
+      <CustomCursor />
+
+      {/* SINGLE FIXED R3F CANVAS — STRICTLY 1 WEBGL CONTEXT ACROSS ALL SCENES */}
       {shouldMountWebGL && (
         <Suspense fallback={null}>
           <MasterScrollCanvas
@@ -373,6 +406,9 @@ export default function DesignPreviewC() {
             isMobile={isMobile}
             isRtl={isRtl}
             onHeroReady={handleCanvasReady}
+            projects={projectsSync.projects}
+            activeProjectIndex={projectsSync.activeIndex}
+            projectsNearViewport={projectsSync.nearViewport}
           />
         </Suspense>
       )}
@@ -418,21 +454,15 @@ export default function DesignPreviewC() {
               </span>
             </div>
 
-            {/* Kinetic Display Headline */}
-            <h1
-              ref={headlineRef}
+            {/* Kinetic Display Headline (Masked SplitReveal line-by-line) */}
+            <SplitReveal
+              as="h1"
+              lines={copy.headline}
+              highlightIndex={1}
+              immediate
               className="v2-display font-extrabold text-[#F4F0E8] leading-[1.03]"
               style={{ fontSize: 'var(--v2-text-hero)' }}
-            >
-              {copy.headline.map((line, i) => (
-                <span
-                  key={i}
-                  className={`hero-line block ${i === 1 ? 'text-[#D4843E]' : ''}`}
-                >
-                  {line}
-                </span>
-              ))}
-            </h1>
+            />
 
             {/* Subheadline */}
             <p
@@ -559,9 +589,28 @@ export default function DesignPreviewC() {
       />
 
       {/* ====================================================================
-          SCENE 3: 3D PROJECTS SHOWCASE (AŞAMA 4B-1 — 8 LIVE PROJECTS)
+          SCENE 3: METRICS — REF 2/3 SPLIT-VEIL + REACTIVE PARTICLE WAVE
           ==================================================================== */}
-      <ProjectsShowcaseSection lang={lang} />
+      <MetricsSplitVeilSection lang={lang} />
+
+      {/* ====================================================================
+          SCENE 4: UNIFIED 3D PROJECTS SHOWCASE (SINGLE WEBGL CONTEXT)
+          ==================================================================== */}
+      <ProjectsShowcaseSection
+        lang={lang}
+        scrollStateRef={scrollStateRef}
+        onSyncProjectsState={handleSyncProjectsState}
+      />
+
+      {/* ====================================================================
+          SCENE 5: VERIFIED REVIEWS & GEO KNOWLEDGE BASE (REAL DOM SEMANTIC HTML)
+          ==================================================================== */}
+      <GeoReviewsSection lang={lang} />
+
+      {/* ====================================================================
+          SCENE 6: FINAL CTA + POINTER-REACTIVE COPPER AURA + EMAILJS/WHATSAPP
+          ==================================================================== */}
+      <FinalCtaContactSection lang={lang} />
 
       {/* ====================================================================
           PART 2: STYLE TILE — COLOR, TYPOGRAPHY, SPACING, BUTTONS, CARDS, MOTION

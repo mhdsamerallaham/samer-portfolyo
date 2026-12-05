@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,8 +16,7 @@ import { PROJECTS_COPY } from '../../data/projectsCopy';
 import { evaluateWebGLCapability, prefersReducedMotion } from '../../design/motion';
 import ContourPillDock from './ContourPillDock';
 import SignatureButton from './SignatureButton';
-
-const ProjectsScene3D = lazy(() => import('./ProjectsScene3D'));
+import SplitReveal from './SplitReveal';
 
 const GROUP_ICONS = {
   all: Grid,
@@ -73,7 +72,11 @@ function LazyVideoPreview({ poster, webmSrc, alt, active, nearViewport, inView, 
   );
 }
 
-export default function ProjectsShowcaseSection({ lang = 'tr' }) {
+export default function ProjectsShowcaseSection({
+  lang = 'tr',
+  scrollStateRef,
+  onSyncProjectsState,
+}) {
   const isRtl = lang === 'ar';
   const copy = PROJECTS_COPY[lang] || PROJECTS_COPY.tr;
 
@@ -89,7 +92,6 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
   const [reducedMotion] = useState(() => prefersReducedMotion());
 
   const sectionRef = useRef(null);
-  const pointerRef = useRef({ x: 0, y: 0 });
   const carouselRef = useRef(null);
 
   useEffect(() => {
@@ -133,6 +135,17 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
   const safeIndex = Math.min(activeIndex, Math.max(0, filteredProjects.length - 1));
   const activeProject = filteredProjects[safeIndex] || PROJECTS[0];
 
+  // Sync active list & index to the single unified MasterScrollCanvas (zero 2nd WebGL context!)
+  useEffect(() => {
+    if (onSyncProjectsState) {
+      onSyncProjectsState({
+        projects: filteredProjects,
+        activeIndex: safeIndex,
+        nearViewport,
+      });
+    }
+  }, [filteredProjects, safeIndex, nearViewport, onSyncProjectsState]);
+
   const handleGroupChange = (groupId) => {
     setSelectedGroup(groupId);
     setActiveIndex(0);
@@ -152,16 +165,13 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
     setActiveIndex((prev) => (prev + 1) % filteredProjects.length);
   };
 
-  const handleStagePointerMove = useCallback((e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    pointerRef.current.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    pointerRef.current.y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-  }, []);
+  const handleStageEnter = () => {
+    if (scrollStateRef?.current) scrollStateRef.current.projectHovered = true;
+  };
 
-  const handleStagePointerLeave = useCallback(() => {
-    pointerRef.current.x = 0;
-    pointerRef.current.y = 0;
-  }, []);
+  const handleStageLeave = () => {
+    if (scrollStateRef?.current) scrollStateRef.current.projectHovered = false;
+  };
 
   const dockItems = useMemo(
     () => [
@@ -220,12 +230,12 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
               <span className="v2-tabular text-xs text-[#D4843E] block mb-2" dir="ltr">
                 05 / {copy.eyebrow}
               </span>
-              <h2
+              <SplitReveal
+                as="h2"
+                lines={[copy.title]}
                 className="v2-display font-extrabold text-[#F4F0E8] leading-[1.08]"
                 style={{ fontSize: 'var(--v2-text-h2)' }}
-              >
-                {copy.title}
-              </h2>
+              />
             </div>
             <p className="text-sm sm:text-base text-[#A6A095] max-w-md leading-relaxed">
               {copy.subtitle}
@@ -242,7 +252,7 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
           />
         </div>
 
-        {/* DESKTOP 3D MONITOR GALLERY (or Fallback Static Stage) */}
+        {/* DESKTOP 3D MONITOR APERTURE (Rendered by Single Unified MasterScrollCanvas — ZERO 2nd WebGL Context!) */}
         <div
           className="hidden lg:block mb-10 focus-visible:outline-2 focus-visible:outline-[#D4843E] focus-visible:outline-offset-4 rounded-2xl"
           tabIndex={0}
@@ -252,37 +262,19 @@ export default function ProjectsShowcaseSection({ lang = 'tr' }) {
           onKeyDown={handleStageKeyDown}
         >
           <div
-            onPointerMove={handleStagePointerMove}
-            onPointerLeave={handleStagePointerLeave}
-            className="relative h-[460px] rounded-2xl border bg-[#0E1013]/85 overflow-hidden transition-colors duration-500"
+            onMouseEnter={handleStageEnter}
+            onMouseLeave={handleStageLeave}
+            className="relative h-[460px] rounded-2xl border overflow-hidden transition-colors duration-500"
             style={{
+              backgroundColor: showDesktop3D && !playVideo ? 'rgba(11, 12, 14, 0.14)' : 'rgba(14, 16, 19, 0.88)',
               borderColor: `${accentHex}55`,
               boxShadow: `inset 0 1px 0 rgba(244,240,232,0.06), 0 24px 60px -24px ${accentHex}44`,
             }}
           >
             {showDesktop3D && !playVideo ? (
-              <Suspense
-                fallback={
-                  <div className="w-full h-full flex items-center justify-center p-8">
-                    <img
-                      src={activeProject.media.desktopHero}
-                      alt={activeProject.name}
-                      className="max-h-full rounded-lg border border-[#F4F0E8]/10 object-contain"
-                    />
-                  </div>
-                }
-              >
-                <ProjectsScene3D
-                  projects={filteredProjects}
-                  activeIndex={safeIndex}
-                  isRtl={isRtl}
-                  pointerRef={pointerRef}
-                  onSelect={(idx) => {
-                    setPlayVideo(false);
-                    setActiveIndex(idx);
-                  }}
-                />
-              </Suspense>
+              <div className="w-full h-full flex items-center justify-center pointer-events-none">
+                <span className="sr-only">{activeProject.name}</span>
+              </div>
             ) : (
               <div className="w-full h-full flex items-center justify-center p-8">
                 <div className="relative w-full max-w-[740px] aspect-[16/10] rounded-xl overflow-hidden border border-[#F4F0E8]/15 shadow-2xl">

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Box, CheckCircle2, Cpu, Gauge, Layers, Sparkles, X } from 'lucide-react';
 import { getLocalizedPath } from '../../utils/navigation';
+import SplitReveal from './SplitReveal';
 
 const TRANSITION1_COPY = {
   tr: {
@@ -260,12 +261,12 @@ export function TransitionCommerceSection({ lang = 'tr', hasWebGL = false }) {
             <span className="v2-tabular text-xs text-[#D4843E] block mb-2.5" dir="ltr">
               {copy.eyebrow}
             </span>
-            <h2
+            <SplitReveal
+              as="h2"
+              lines={[copy.title]}
               className="v2-display font-extrabold text-[#F4F0E8] leading-[1.08] mb-4"
               style={{ fontSize: 'var(--v2-text-h2)' }}
-            >
-              {copy.title}
-            </h2>
+            />
             <p className="text-sm sm:text-base text-[#A6A095] leading-relaxed max-w-[58ch]">
               {copy.subtitle}
             </p>
@@ -346,12 +347,12 @@ export function ServicesScrollSection({
             <span className="v2-tabular text-xs text-[#D4843E] block mb-2.5" dir="ltr">
               {copy.eyebrow}
             </span>
-            <h2
+            <SplitReveal
+              as="h2"
+              lines={[copy.title]}
               className="v2-display font-extrabold text-[#F4F0E8] leading-[1.08] mb-3"
               style={{ fontSize: 'var(--v2-text-h2)' }}
-            >
-              {copy.title}
-            </h2>
+            />
             <p className="text-sm sm:text-base text-[#A6A095] leading-relaxed max-w-[54ch]">
               {copy.subtitle}
             </p>
@@ -411,8 +412,8 @@ export function ServicesScrollSection({
           </div>
         </div>
 
-        {/* Right/End Sticky Stage Readout (Fixed 3D Canvas renders the 5 distinct sculptures right here on desktop) */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center justify-end min-h-[220px] lg:min-h-[420px]">
+        {/* Right/End Sticky Stage Readout — Cleanly seated BELOW the 3D shader artifact */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center justify-end min-h-[220px] lg:min-h-[540px]">
           {!hasWebGL && (
             <div className="w-full v2-card p-6 border-[#D4843E]/35 flex flex-col items-center text-center gap-3 mb-4">
               <span className="w-14 h-14 rounded-xl bg-[#D4843E]/15 border border-[#D4843E]/40 flex items-center justify-center text-[#D4843E]">
@@ -421,7 +422,7 @@ export function ServicesScrollSection({
               <h4 className="v2-display font-bold text-lg text-[#F4F0E8]">{activeItem.title}</h4>
             </div>
           )}
-          <div className="w-full px-4 py-2.5 rounded-lg bg-[#0B0C0E]/85 border border-[#F4F0E8]/10 flex items-center justify-between text-[11px] v2-tabular text-[#A6A095]">
+          <div className="w-full mt-auto px-4 py-2.5 rounded-lg bg-[#0B0C0E]/90 border border-[#F4F0E8]/12 flex items-center justify-between text-[11px] v2-tabular text-[#A6A095]">
             <span className="text-[#D4843E]">{activeItem.code} / 05</span>
             <span>{activeItem.objectLabel}</span>
           </div>
