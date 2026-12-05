@@ -264,3 +264,11 @@
     transform: none !important;
   }
 }
+
+/* Guarantee fixed 3D Canvas NEVER intercepts wheel, trackpad, touch, or click events */
+.v2-canvas-layer,
+.v2-canvas-layer *,
+.v2-canvas-layer canvas {
+  pointer-events: none !important;
+  touch-action: auto !important;
+}

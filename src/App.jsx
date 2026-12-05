@@ -105,7 +105,7 @@ function App() {
   }, [location.pathname, i18n]);
 
   return (
-    <div className={`min-h-screen flex flex-col relative overflow-x-hidden ${
+    <div className={`min-h-screen flex flex-col relative overflow-x-clip ${
       isAdmin 
         ? 'bg-slate-950 text-slate-100 selection:bg-teal-500 selection:text-white' 
         : 'bg-[#F8FAFC] text-[#0F172A] selection:bg-teal-100 selection:text-teal-900'

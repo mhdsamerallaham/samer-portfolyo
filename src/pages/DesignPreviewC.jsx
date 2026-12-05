@@ -369,7 +369,7 @@ export default function DesignPreviewC() {
 
   return (
     <div
-      className="v2-root min-h-screen overflow-x-hidden"
+      className="v2-root min-h-screen overflow-x-clip"
       dir={isRtl ? 'rtl' : 'ltr'}
       style={{ '--v2-project-ambient': activeBrand.hex }}
     >

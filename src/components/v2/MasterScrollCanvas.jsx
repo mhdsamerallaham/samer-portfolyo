@@ -999,10 +999,11 @@ export default function MasterScrollCanvas({
   projectsNearViewport = false,
 }) {
   return (
-    <div className="fixed inset-0 z-[5] pointer-events-none" aria-hidden="true">
+    <div className="v2-canvas-layer fixed inset-0 z-[5] pointer-events-none" aria-hidden="true">
       <Canvas
         dpr={isMobile ? [1, 1.5] : [1, 2]}
         camera={{ position: [0, 0, 5.2], fov: 42 }}
+        style={{ pointerEvents: 'none', touchAction: 'auto' }}
         gl={{
           alpha: true,
           antialias: !isMobile,
