@@ -929,5 +929,58 @@
                 "text": "Shopify ve Trendyol arasındaki stok senkronizasyon yazılımını geliştirdi. Manuel hatalardan kaynaklanan cezalarımız tamamen bitti."
             }
         ]
+    },
+    "projects_showcase": {
+        "eyebrow": "CANLI REFERANS PROJELER",
+        "title": "Sektörler Arası Canlı Projeler",
+        "subtitle": "Restoran, konaklama, moda e-ticaret ve yazılım alanında canlıda çalışan seçilmiş referans projeler.",
+        "filter_aria": "Proje kategorileri",
+        "visit_live": "Canlı Siteyi Aç",
+        "live_short": "Canlı",
+        "mode_3d": "3D Sahne",
+        "mode_video": "Kaydırma Videosu",
+        "preview": "Video",
+        "pause": "Durdur",
+        "groups": {
+            "all": "Tümü",
+            "restaurant-coffee": "Restoran & Kahve",
+            "hospitality": "Konaklama",
+            "fashion-ecommerce": "Moda E-Ticaret",
+            "brand-software": "Kişisel Marka & Yazılım"
+        },
+        "items": {
+            "taam-club": {
+                "sector": "Restoran • Gaziosmanpaşa, İstanbul",
+                "summary": "Smash burger ve çıtır tavuk odaklı restoran markası için Türkçe ve İngilizce menü & marka deneyimi."
+            },
+            "aio-coffee": {
+                "sector": "Specialty Coffee • İstanbul & İzmir",
+                "summary": "Nişantaşı ve Alsancak şubeli specialty coffee markası için çift dilli (TR + EN) dijital mağaza ve marka vitrini."
+            },
+            "aio-toptan": {
+                "sector": "B2B Toptan Sipariş Platformu",
+                "summary": "Üyeliksiz ve ödeme adımına gerek kalmadan 5’li paket sepeti ve min. 2.000 TL kuralıyla WhatsApp’a hazır toptan sipariş akışı."
+            },
+            "nourla": {
+                "sector": "Butik Otel • Urla, İzmir",
+                "summary": "Zeytin bahçesi atmosferinde 10 süitli butik otel için Türkçe ve İngilizce konaklama ve rezervasyon deneyimi."
+            },
+            "minel-ask": {
+                "sector": "Moda E-Ticaret • Abiye & Özel Dikim",
+                "summary": "Shopify üzerinde tesettür abiye, nikah ve mezuniyet koleksiyonları, sipariş sonrası özel dikim akışı ve Shesea çapraz bağlantısı."
+            },
+            "shesea": {
+                "sector": "Moda E-Ticaret • Tesettür Mayo & Giyim",
+                "summary": "İKAS altyapısında hızlı alışveriş deneyimi ve \"Minel Aşk ✕ Shesea\" çifte marka vitrini."
+            },
+            "guzide-mertcan": {
+                "sector": "Kişisel Marka • Yazar & Şef",
+                "summary": "Scroll-sekans kareleri ve kesilmiş portre anlatısıyla roman ve kişisel marka deneyimi."
+            },
+            "softinity": {
+                "sector": "Yazılım & AI Ajansı",
+                "summary": "Kendi markam Softinity için koyu tema, modern React SPA mimarili yazılım ve yapay zeka hizmet vitrini."
+            }
+        }
     }
 }

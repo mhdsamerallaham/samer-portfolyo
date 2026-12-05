@@ -8,6 +8,7 @@ import { evaluateWebGLCapability, getRtlSign, MOTION, prefersReducedMotion } fro
 import V2Navbar from '../components/v2/V2Navbar';
 import V2Footer from '../components/v2/V2Footer';
 import SignatureButton from '../components/v2/SignatureButton';
+import ProjectsShowcaseSection from '../components/v2/ProjectsShowcaseSection';
 
 // Strictly lazy-loaded: keeps Three.js / R3F in its own vendor-three chunk
 const HeroDepthCanvas = lazy(() => import('../components/v2/HeroDepthCanvas'));
@@ -66,9 +67,9 @@ const PROJECT_BRAND_COLORS = [
   { name: 'AIO Toptan', hex: '#5E142B', sector: 'B2B Toptan' },
   { name: 'Nourla Hotel', hex: '#6F7255', sector: 'Butik Otel' },
   { name: 'Softinity', hex: '#1E3A5F', sector: 'Yazılım & AI' },
-  { name: 'Minel Aşk*', hex: '#8B6D5C', sector: 'Moda (Shopify)' },
-  { name: 'Shesea*', hex: '#1F5F6B', sector: 'Moda (İKAS)' },
-  { name: 'Güzide Mertcan*', hex: '#C47A3B', sector: 'Kişisel Marka' },
+  { name: 'Minel Aşk (Çıkarıldı)', hex: '#4A1014', sector: 'Moda (Shopify)' },
+  { name: 'Shesea (Çıkarıldı)', hex: '#725E4E', sector: 'Moda (İKAS)' },
+  { name: 'Güzide Mertcan (Çıkarıldı)', hex: '#45373A', sector: 'Kişisel Marka' },
 ];
 
 const SPACING_STEPS = [
@@ -418,6 +419,11 @@ export default function DesignPreviewC() {
           </div>
         </div>
       </section>
+
+      {/* ====================================================================
+          PART 1.5: 3D PROJECTS SHOWCASE (AŞAMA 4B-1 — 8 LIVE PROJECTS)
+          ==================================================================== */}
+      <ProjectsShowcaseSection lang={lang} />
 
       {/* ====================================================================
           PART 2: STYLE TILE — COLOR, TYPOGRAPHY, SPACING, BUTTONS, CARDS, MOTION

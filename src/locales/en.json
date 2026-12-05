@@ -830,5 +830,58 @@
                 "text": "He developed the inventory synchronization software between Shopify and Trendyol. Our penalties caused by manual errors are completely gone."
             }
         ]
+    },
+    "projects_showcase": {
+        "eyebrow": "LIVE PORTFOLIO PROJECTS",
+        "title": "Selected Live Projects Across Industries",
+        "subtitle": "Production websites and commerce experiences spanning hospitality, food & coffee, fashion e-commerce, and software.",
+        "filter_aria": "Project categories",
+        "visit_live": "Visit Live Site",
+        "live_short": "Live",
+        "mode_3d": "3D Stage",
+        "mode_video": "Scroll Video",
+        "preview": "Video",
+        "pause": "Pause",
+        "groups": {
+            "all": "All",
+            "restaurant-coffee": "Restaurant & Coffee",
+            "hospitality": "Hospitality",
+            "fashion-ecommerce": "Fashion E-Commerce",
+            "brand-software": "Personal Brand & Software"
+        },
+        "items": {
+            "taam-club": {
+                "sector": "Restaurant • Gaziosmanpaşa, Istanbul",
+                "summary": "Bilingual (TR + EN) digital brand and menu experience for a smash burger and crispy chicken restaurant."
+            },
+            "aio-coffee": {
+                "sector": "Specialty Coffee • Istanbul & Izmir",
+                "summary": "Bilingual (TR + EN) digital brand and coffee ritual showcase for Nişantaşı and Alsancak locations."
+            },
+            "aio-toptan": {
+                "sector": "B2B Wholesale Ordering",
+                "summary": "No-login, 5-pack wholesale cart with 2,000 TL minimum order validation and one-tap formatted WhatsApp order handoff."
+            },
+            "nourla": {
+                "sector": "Boutique Hotel • Urla, Izmir",
+                "summary": "Bilingual (TR + EN) digital presence for a 10-suite olive-grove boutique hotel in Urla."
+            },
+            "minel-ask": {
+                "sector": "Fashion E-Commerce • Eveningwear",
+                "summary": "Shopify storefront for modest eveningwear with post-order custom tailoring flow and Shesea cross-brand linking."
+            },
+            "shesea": {
+                "sector": "Fashion E-Commerce • Swimwear & Apparel",
+                "summary": "İKAS-powered storefront featuring fast mobile browsing and the \"Minel Aşk ✕ Shesea\" dual-brand showcase."
+            },
+            "guzide-mertcan": {
+                "sector": "Personal Brand • Author & Chef",
+                "summary": "Editorial personal brand experience built with scroll-driven frame sequences and cutout portrait storytelling."
+            },
+            "softinity": {
+                "sector": "Software & AI Studio",
+                "summary": "Dark-theme React SPA built for my own software and AI engineering studio, Softinity."
+            }
+        }
     }
 }

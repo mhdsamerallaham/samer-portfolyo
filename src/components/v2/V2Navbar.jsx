@@ -6,33 +6,33 @@ import SignatureButton from './SignatureButton';
 const NAV_COPY = {
   tr: {
     links: [
-      { label: 'Hero Prototipi', href: '#hero' },
+      { label: 'Hero', href: '#hero' },
+      { label: 'Projeler (3D)', href: '#projects' },
       { label: 'Renk & Tipografi', href: '#style-tile' },
       { label: 'Bileşenler', href: '#components' },
-      { label: 'Hareket', href: '#motion' },
     ],
     cta: 'Ücretsiz Analiz',
-    badge: 'ÖNİZLEME 4A • NOINDEX',
+    badge: 'ÖNİZLEME 4B-1 • NOINDEX',
   },
   en: {
     links: [
-      { label: 'Hero Prototype', href: '#hero' },
+      { label: 'Hero', href: '#hero' },
+      { label: 'Projects (3D)', href: '#projects' },
       { label: 'Color & Type', href: '#style-tile' },
       { label: 'Components', href: '#components' },
-      { label: 'Motion', href: '#motion' },
     ],
     cta: 'Free Audit',
-    badge: 'PREVIEW 4A • NOINDEX',
+    badge: 'PREVIEW 4B-1 • NOINDEX',
   },
   ar: {
     links: [
-      { label: 'نموذج الواجهة', href: '#hero' },
+      { label: 'الواجهة', href: '#hero' },
+      { label: 'المشاريع (3D)', href: '#projects' },
       { label: 'الألوان والخطوط', href: '#style-tile' },
       { label: 'المكوّنات', href: '#components' },
-      { label: 'الحركة', href: '#motion' },
     ],
     cta: 'تحليل مجاني',
-    badge: 'معاينة 4A • NOINDEX',
+    badge: 'معاينة 4B-1 • NOINDEX',
   },
 };
 

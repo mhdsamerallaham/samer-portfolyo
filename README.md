@@ -358,3 +358,19 @@ Platformun dayanıklılığı `npm run test:ai` ile test edilmiştir:
 
 ---
 *© 2026 Samer.life. Tüm hakları saklıdır.*
+
+---
+
+## 🚀 Portfolyoya Yeni Referans Proje Ekleme
+
+Yeni bir canlı projeyi 3D Projeler sahnesine ve ilgili sayfalara eklemek için yalnızca **3 dosya** güncellenir:
+
+1. **Medya Dosyaları (`public/projects/<slug>/`):**
+   * `desktop-hero.webp` (`1280×800`, WebP, hedef `< 120 KB`)
+   * `desktop-full.webp` (`1280px` genişlik, WebP)
+   * `mobile-hero.webp` (`480×960`, WebP)
+   * `preview.webm` (`4–6 sn`, VP9 sessiz kaydırma videosu, `< 600 KB`)
+2. **Veri Kaydı (`src/data/projects.js`):**
+   * `PROJECTS` dizisine `slug`, `name`, `url`, `group` (`restaurant-coffee` | `hospitality` | `fashion-ecommerce` | `brand-software`), `platform` (yalnızca doğrulanmışsa; bilinmiyorsa `""`), `brandColor`, `accentColor` ve `media` yollarıyla yeni bir obje ekleyin.
+3. **Çeviri Metinleri (`src/locales/{tr,en,ar}.json`):**
+   * `projects_showcase.items.<slug>` altına `sector` ve `summary` alanlarını ekleyin (mevcut key'lere dokunmayın).
