@@ -80,6 +80,7 @@ export default function DesignPreviewD() {
     velocity: 0,
     pointerX: 0,
     pointerY: 0,
+    docH: 1,
   });
 
   // Sync i18n language + HTML dir/lang
@@ -129,11 +130,12 @@ export default function DesignPreviewD() {
     const reduced = prefersReducedMotion();
     const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-    // Cache layout metrics on mount + resize ONLY (never read scrollHeight / getBoundingClientRect on scroll!)
+    // Cache layout metrics on mount + ResizeObserver ONLY (never read scrollHeight on scroll!)
     const metrics = { docH: 1, svcTop: 900, svcH: 1200, vh: window.innerHeight };
     const measure = () => {
       metrics.vh = window.innerHeight;
       metrics.docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      streetStateRef.current.docH = metrics.docH;
       const svcEl = document.getElementById('ss-services');
       if (svcEl) {
         metrics.svcTop = svcEl.offsetTop;
@@ -142,6 +144,11 @@ export default function DesignPreviewD() {
     };
     measure();
     window.addEventListener('resize', measure, { passive: true });
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(measure);
+      ro.observe(document.documentElement);
+    }
     const remeasureTimer = setTimeout(measure, 900);
 
     let prevShutter = 0;
@@ -176,6 +183,7 @@ export default function DesignPreviewD() {
       updateScrollState();
       return () => {
         clearTimeout(remeasureTimer);
+        if (ro) ro.disconnect();
         window.removeEventListener('resize', measure);
         window.removeEventListener('scroll', updateScrollState);
         if (!isTouch) window.removeEventListener('pointermove', onPointerMove);
@@ -212,6 +220,7 @@ export default function DesignPreviewD() {
 
     return () => {
       clearTimeout(remeasureTimer);
+      if (ro) ro.disconnect();
       window.removeEventListener('resize', measure);
       window.removeEventListener('pointermove', onPointerMove);
       gsap.ticker.remove(tick);

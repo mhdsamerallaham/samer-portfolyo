@@ -1036,30 +1036,39 @@ function StreetWorld({ streetStateRef, isRtl, isMobile, hoveredProjectSlug, onHe
   const rtlSign = isRtl ? -1 : 1;
   const hoveredSide = hoveredIndex >= 0 ? (hoveredIndex % 2 === 0 ? -1 : 1) * rtlSign : 0;
 
-  useFrame((state, delta) => {
+  useFrame((state, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05);
     const cam = state.camera;
     const s = streetStateRef.current;
+
+    // On mobile touchscreens, read window.scrollY directly every WebGL frame (zero reflow)
+    // so the 3D camera stays 100% locked to momentum scrolling instead of waiting for throttled scroll events
+    if (isMobile && s.docH > 1) {
+      s.progress = THREE.MathUtils.clamp(window.scrollY / s.docH, 0, 1);
+    }
+
     const p = THREE.MathUtils.clamp(s.progress, 0, 1);
 
     // Camera spline down the street (z: +8 -> -82), then crane up & back at finale (p > 0.85)
     let targetZ = 8 - p * 96;
-    let targetY = 0.72 + Math.sin(p * Math.PI * 10) * 0.06;
-    let targetX = s.pointerX * 0.35 * rtlSign;
+    let targetY = (isMobile ? 0.9 : 0.72) + Math.sin(p * Math.PI * 10) * 0.06;
+    let targetX = isMobile ? 0 : s.pointerX * 0.35 * rtlSign;
     let lookZ = targetZ - 14;
-    let lookY = 0.42 + s.pointerY * 0.16;
+    let lookY = 0.42 + (isMobile ? 0 : s.pointerY * 0.16);
 
     if (p > 0.85) {
       const fin = THREE.MathUtils.clamp((p - 0.85) / 0.15, 0, 1);
       const ease = fin * fin * (3 - 2 * fin);
       targetZ = THREE.MathUtils.lerp(-73.6, -54.0, ease);
-      targetY = THREE.MathUtils.lerp(0.72, 12.2, ease);
+      targetY = THREE.MathUtils.lerp(isMobile ? 0.9 : 0.72, 12.2, ease);
       lookZ = -84.0;
       lookY = THREE.MathUtils.lerp(0.42, -1.2, ease);
     }
 
-    cam.position.x = THREE.MathUtils.lerp(cam.position.x, targetX, Math.min(1, delta * 5));
-    cam.position.y = THREE.MathUtils.lerp(cam.position.y, targetY, Math.min(1, delta * 5));
-    cam.position.z = THREE.MathUtils.lerp(cam.position.z, targetZ, Math.min(1, delta * 6.5));
+    const zSpeed = isMobile ? 12 : 6.5;
+    cam.position.x = THREE.MathUtils.lerp(cam.position.x, targetX, Math.min(1, delta * 6));
+    cam.position.y = THREE.MathUtils.lerp(cam.position.y, targetY, Math.min(1, delta * 6));
+    cam.position.z = THREE.MathUtils.lerp(cam.position.z, targetZ, Math.min(1, delta * zSpeed));
     cam.lookAt(0, lookY, lookZ);
   });
 

@@ -123,11 +123,24 @@
 /* Fixed WebGL canvas wrapper — NEVER blocks scroll; sits above z-0 giant SAMER backdrop */
 .ss-canvas-wrap {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 2;
   pointer-events: none !important;
   touch-action: auto !important;
   overflow: hidden;
+}
+
+/* Lock mobile canvas to Large Viewport Height (100lvh) so URL bar show/hide never resizes WebGL */
+@media (max-width: 767px) {
+  .ss-canvas-wrap {
+    bottom: auto;
+    width: 100vw;
+    height: 100vh;
+    height: 100lvh;
+  }
 }
 
 .ss-canvas-wrap * {
