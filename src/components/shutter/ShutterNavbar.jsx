@@ -40,8 +40,8 @@ export default function ShutterNavbar({ lang, copy, onJumpTo, onLanguageSwitch, 
       <header
         className={`fixed top-0 inset-x-0 z-40 transition-all duration-200 ${
           scrolled
-            ? 'bg-[#050A1C]/92 backdrop-blur-md border-b border-[#E9E4D8]/22 py-2.5'
-            : 'bg-[#050A1C]/55 border-b border-[#E9E4D8]/14 py-4'
+            ? 'bg-[#050A1C]/96 border-b border-[#E9E4D8]/22 py-2.5'
+            : 'bg-[#050A1C]/72 border-b border-[#E9E4D8]/14 py-4'
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">

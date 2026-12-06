@@ -248,6 +248,92 @@
   animation-direction: reverse;
 }
 
+/* ==========================================================================
+   3D Perspective Flip Cards (Pasindu Codes / True Preserve-3D Depth)
+   ========================================================================== */
+.ss-flip-scene {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.ss-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 375px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ss-flip-inner-service {
+  height: 335px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ss-flip-scene:hover .ss-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.ss-flip-scene.is-flipped .ss-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.ss-flip-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  display: flex;
+  flex-direction: column;
+}
+
+.ss-flip-front {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.ss-flip-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+/* Ensure only the visible face receives taps/clicks */
+.ss-flip-scene.is-flipped .ss-flip-front {
+  pointer-events: none;
+}
+.ss-flip-scene:not(.is-flipped) .ss-flip-back {
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ss-flip-scene:hover .ss-flip-front {
+    pointer-events: none;
+  }
+  .ss-flip-scene:hover .ss-flip-back {
+    pointer-events: auto;
+  }
+}
+
+/* True 3D Z-layer pop-out for inner card content */
+.ss-flip-z {
+  transform: translateZ(34px);
+}
+
+.ss-service-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.ss-service-card-3d:hover {
+  transform: perspective(1000px) translateY(-6px) rotateX(2.5deg) rotateY(-2deg);
+  border-color: var(--ss-accent);
+  box-shadow: 0 22px 44px -16px rgba(255, 91, 31, 0.28);
+}
+
 /* Reduced motion: clean static stacked layout, zero animation */
 @media (prefers-reduced-motion: reduce) {
   .ss-spin-badge,

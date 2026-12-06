@@ -6,7 +6,6 @@ export default function FAQ({ items }) {
   const { t } = useTranslation();
   const [activeIdx, setActiveIdx] = useState(null);
 
-  // Load FAQ list dynamically: use passed items, or fallback to general FAQs from locales
   const defaultItems = t('faq.items', { returnObjects: true }) || [];
   const faqItems = items || defaultItems;
 
@@ -19,34 +18,43 @@ export default function FAQ({ items }) {
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto flex flex-col gap-3.5">
+    <div className="w-full max-w-4xl mx-auto flex flex-col gap-3">
       {faqItems.map((item, idx) => {
         const isOpen = activeIdx === idx;
         return (
           <div
             key={idx}
-            className={`border ${isOpen ? 'border-teal-300 shadow-md shadow-teal-500/5' : 'border-slate-200/90'} bg-white rounded-2xl transition-all duration-200 overflow-hidden text-left`}
+            className={`border ${
+              isOpen ? 'border-[#FF5B1F]' : 'border-[#E9E4D8]/20'
+            } bg-[#0A1330] transition-colors duration-200 overflow-hidden text-start`}
           >
             <button
+              type="button"
               onClick={() => toggleAccordion(idx)}
-              className="w-full px-6 py-5 flex justify-between items-center text-left gap-4 hover:bg-slate-50/70 transition-colors focus:outline-none cursor-pointer"
+              className="w-full px-6 py-5 flex justify-between items-center text-start gap-4 hover:bg-[#101C45]/70 transition-colors focus:outline-none cursor-pointer"
             >
-              <span className="font-display text-sm sm:text-base font-bold text-slate-900 leading-snug">
+              <span className="font-semibold text-sm sm:text-base text-[#E9E4D8] leading-snug">
                 {item.q}
               </span>
-              <span className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-all ${isOpen ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
+              <span
+                className={`w-8 h-8 flex items-center justify-center flex-shrink-0 transition-colors border ${
+                  isOpen
+                    ? 'bg-[#FF5B1F] border-[#FF5B1F] text-[#050A1C]'
+                    : 'bg-[#101C45] border-[#E9E4D8]/20 text-[#E9E4D8]'
+                }`}
+              >
                 {isOpen ? <Minus size={15} /> : <Plus size={15} />}
               </span>
             </button>
-            
+
             <div
               className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                isOpen ? 'max-h-[350px] border-t border-slate-100 bg-slate-50/60 opacity-100' : 'max-h-0 opacity-0'
+                isOpen
+                  ? 'max-h-[380px] border-t border-[#E9E4D8]/15 bg-[#101C45]/60 opacity-100'
+                  : 'max-h-0 opacity-0'
               }`}
             >
-              <p className="px-6 py-5 text-slate-600 text-sm leading-relaxed">
-                {item.a}
-              </p>
+              <p className="px-6 py-5 text-[#A6B2D0] text-sm leading-relaxed">{item.a}</p>
             </div>
           </div>
         );
@@ -54,4 +62,3 @@ export default function FAQ({ items }) {
     </div>
   );
 }
-

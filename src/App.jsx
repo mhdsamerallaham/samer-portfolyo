@@ -106,20 +106,14 @@ function App() {
   }, [location.pathname, i18n]);
 
   return (
-    <div className={`min-h-screen flex flex-col relative overflow-x-clip ${
-      isAdmin 
-        ? 'bg-slate-950 text-slate-100 selection:bg-teal-500 selection:text-white' 
-        : 'bg-[#F8FAFC] text-[#0F172A] selection:bg-teal-100 selection:text-teal-900'
-    }`}>
-      {/* Subtle ambient light accents (only on regular pages) */}
-      {!isCustomLayout && (
-        <>
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-teal-500/[0.04] rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute top-[800px] left-0 w-[500px] h-[500px] bg-orange-500/[0.03] rounded-full blur-3xl pointer-events-none hidden md:block" />
-          <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-teal-500/[0.03] rounded-full blur-3xl pointer-events-none hidden md:block" />
-        </>
-      )}
-
+    <div
+      dir={i18n.language === 'ar' ? 'rtl' : 'ltr'}
+      className={`min-h-screen flex flex-col relative overflow-x-clip ${
+        isAdmin
+          ? 'bg-slate-950 text-slate-100 selection:bg-teal-500 selection:text-white'
+          : 'shutter-root bg-[#050A1C] text-[#E9E4D8] selection:bg-[#FF5B1F] selection:text-[#050A1C]'
+      }`}
+    >
       {/* Force page scroll resets */}
       <ScrollToTop />
 

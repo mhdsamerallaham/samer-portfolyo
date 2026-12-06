@@ -1,146 +1,43 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function WhatsAppButton() {
   const { i18n } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState('');
-
   const lang = i18n.language || 'tr';
-  const isRtl = lang === 'ar';
-
   const waPhone = '905394611684';
-
-  // Localized texts
-  const content = {
-    tr: {
-      name: 'Samer Allaham',
-      title: 'E-ticaret & Yazılım Uzmanı',
-      status: 'Çevrimiçi',
-      greeting: 'Merhaba! 👋 E-ticaret siteniz veya projeniz hakkında konuşalım. Size nasıl yardımcı olabilirim?',
-      placeholder: 'Mesajınızı yazın...',
-      button: 'Sohbete Başla',
-    },
-    en: {
-      name: 'Samer Allaham',
-      title: 'E-commerce & Software Expert',
-      status: 'Online',
-      greeting: "Hello! 👋 Let's talk about your e-commerce website or project. How can I help you?",
-      placeholder: 'Type your message...',
-      button: 'Start Chat',
-    },
-    ar: {
-      name: 'سامر اللحام',
-      title: 'خبير التجارة الإلكترونية والبرمجيات',
-      status: 'نشط الآن',
-      greeting: 'مرحباً! 👋 فلنتحدث عن موقع التجارة الإلكترونية الخاص بك أو مشروعك. كيف يمكنني مساعدتك؟',
-      placeholder: 'اكتب رسالتك هنا...',
-      button: 'بدء المحادثة',
-    },
-  };
-
-  const texts = content[lang] || content.tr;
-
-  const handleStartChat = (e) => {
-    e.preventDefault();
-    const finalMsg = message.trim() || texts.greeting;
-    const encoded = encodeURIComponent(finalMsg);
-    window.open(`https://wa.me/${waPhone}?text=${encoded}`, '_blank');
-  };
+  const waText = encodeURIComponent(
+    lang === 'ar'
+      ? 'مرحباً سامر، أود الاستفسار عن تطوير مشروعي الرقمي.'
+      : lang === 'en'
+      ? 'Hi Samer, I would like to discuss my digital project.'
+      : 'Merhaba Samer, dijital projem hakkında görüşmek istiyorum.'
+  );
 
   return (
-    <div className={`fixed bottom-6 z-[999] flex flex-col items-end gap-4 ${isRtl ? 'left-6' : 'right-6'}`} dir={isRtl ? 'rtl' : 'ltr'}>
-      {/* Chat Window */}
-      {isOpen && (
-        <div 
-          className={`w-[320px] md:w-[360px] bg-white border border-slate-200 rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.15)] overflow-hidden transition-all duration-300 transform scale-100 origin-bottom flex flex-col`}
-        >
-          {/* Header */}
-          <div className="bg-gradient-to-r from-teal-700 to-teal-500 p-4 flex items-center justify-between text-white">
-            <div className="flex items-center gap-3">
-              {/* Profile Avatar / Initial Badge */}
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center font-bold text-white uppercase text-base border border-white/20 shrink-0">
-                S
-              </div>
-              <div className="flex flex-col flex-grow">
-                <span className="font-bold text-sm leading-tight">{texts.name}</span>
-                <span className="text-[11px] text-teal-100 leading-none mt-0.5">{texts.title}</span>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
-                  <span className="text-[10px] text-teal-50">{texts.status}</span>
-                </div>
-              </div>
-            </div>
-            
-            {/* Close Button */}
-            <button 
-              onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-full hover:bg-white/20 transition-colors text-white/80 hover:text-white"
-              aria-label="Close chat"
-              type="button"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Body / Chat Bubbles */}
-          <div 
-            className="p-4 flex-grow min-h-[120px] bg-slate-50 flex flex-col gap-3 justify-end overflow-y-auto"
-            style={{ backgroundImage: 'radial-gradient(circle, #0f172a08 1px, transparent 1px)', backgroundSize: '16px 16px' }}
-          >
-            <div className="flex flex-col gap-1 max-w-[85%] self-start">
-              <div className="bg-white text-slate-800 px-4 py-3 rounded-2xl rounded-tl-none shadow-sm border border-slate-200 text-xs md:text-sm leading-relaxed font-medium">
-                {texts.greeting}
-              </div>
-            </div>
-          </div>
-
-          {/* Footer Input & Action */}
-          <form onSubmit={handleStartChat} className="p-3 bg-white border-t border-slate-100 flex flex-col gap-2">
-            <textarea
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={texts.placeholder}
-              rows={2}
-              className={`w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs md:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:bg-white transition-colors resize-none ${isRtl ? 'text-right' : 'text-left'}`}
-            />
-            <button
-              type="submit"
-              className="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs md:text-sm flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all shadow-md shadow-teal-600/20 cursor-pointer"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" className="w-4 h-4 shrink-0">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.63-1.023-5.101-2.883-6.963C16.592 1.94 14.12 .916 11.49.916c-5.437 0-9.863 4.414-9.866 9.85-.001 1.992.52 3.93 1.508 5.642L2.09 21.912l5.725-1.504c1.642.897 3.238 1.34 4.832 1.34zM17.47 14.39c-.3-.149-1.772-.874-2.047-.975-.275-.101-.475-.149-.675.15-.2.299-.775.975-.95 1.174-.175.199-.35.224-.65.075-.3-.149-1.265-.466-2.41-1.484-.89-.795-1.49-1.778-1.665-2.076-.175-.3-.018-.462.13-.61.134-.133.3-.349.45-.523.15-.174.2-.299.3-.499.1-.2.05-.374-.025-.524-.075-.15-.675-1.625-.925-2.225-.244-.589-.493-.51-.675-.52-.172-.007-.368-.009-.565-.009-.196 0-.517.074-.788.374-.27.3-1.032 1.01-1.032 2.461 0 1.45 1.053 2.85 1.2 3.05.149.2 2.072 3.166 5.02 4.444.702.304 1.25.486 1.677.621.706.224 1.348.193 1.856.117.567-.085 1.772-.724 2.022-1.424.25-.699.25-1.299.175-1.424-.075-.125-.275-.199-.575-.349z" />
-              </svg>
-              {texts.button}
-            </button>
-          </form>
-        </div>
-      )}
-
-      {/* Floating Action Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="relative group p-4 bg-gradient-to-tr from-[#128c7e] to-[#25d366] text-white rounded-full shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:shadow-[0_0_35px_rgba(37,211,102,0.7)] hover:scale-105 active:scale-95 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#25d366] focus:ring-offset-[#0b0f19] pointer-events-auto shrink-0"
-        aria-label="Contact via WhatsApp"
-        type="button"
+    <a
+      href={`https://wa.me/${waPhone}?text=${waText}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp (+90 539 461 16 84)"
+      title="WhatsApp (+90 539 461 16 84)"
+      className="fixed bottom-5 right-5 z-[1800] group inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-[#050A1C] font-bold px-4 py-3.5 border-2 border-[#050A1C] shadow-[0_12px_30px_rgba(37,211,102,0.42)] transition-transform duration-150 hover:scale-105 active:scale-95"
+    >
+      <span className="relative flex h-2.5 w-2.5">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#050A1C] opacity-55" />
+        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#050A1C]" />
+      </span>
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        className="shrink-0"
       >
-        {/* Pulsating outer rings */}
-        <div className="absolute inset-0 rounded-full bg-[#25d366]/40 opacity-75 animate-ping -z-10" />
-        
-        {isOpen ? (
-          // Close Icon when chat is open
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-7 h-7">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        ) : (
-          // WhatsApp Icon
-          <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" className="w-7 h-7">
-            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.413 9.863-9.847.001-2.63-1.023-5.101-2.883-6.963C16.592 1.94 14.12 .916 11.49.916c-5.437 0-9.863 4.414-9.866 9.85-.001 1.992.52 3.93 1.508 5.642L2.09 21.912l5.725-1.504c1.642.897 3.238 1.34 4.832 1.34zM17.47 14.39c-.3-.149-1.772-.874-2.047-.975-.275-.101-.475-.149-.675.15-.2.299-.775.975-.95 1.174-.175.199-.35.224-.65.075-.3-.149-1.265-.466-2.41-1.484-.89-.795-1.49-1.778-1.665-2.076-.175-.3-.018-.462.13-.61.134-.133.3-.349.45-.523.15-.174.2-.299.3-.499.1-.2.05-.374-.025-.524-.075-.15-.675-1.625-.925-2.225-.244-.589-.493-.51-.675-.52-.172-.007-.368-.009-.565-.009-.196 0-.517.074-.788.374-.27.3-1.032 1.01-1.032 2.461 0 1.45 1.053 2.85 1.2 3.05.149.2 2.072 3.166 5.02 4.444.702.304 1.25.486 1.677.621.706.224 1.348.193 1.856.117.567-.085 1.772-.724 2.022-1.424.25-.699.25-1.299.175-1.424-.075-.125-.275-.199-.575-.349z" />
-          </svg>
-        )}
-      </button>
-    </div>
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+      </svg>
+      <span className="hidden sm:inline ss-mono text-xs uppercase tracking-wider">
+        WhatsApp
+      </span>
+    </a>
   );
 }

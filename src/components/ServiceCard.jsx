@@ -1,6 +1,18 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, ArrowUpRight, ShieldCheck, Zap, Globe, BarChart, Settings, Code2, Cpu, Bot, Sparkles } from 'lucide-react';
+import {
+  Check,
+  ArrowUpRight,
+  ShieldCheck,
+  Zap,
+  Globe,
+  BarChart,
+  Settings,
+  Code2,
+  Cpu,
+  Bot,
+  Sparkles,
+} from 'lucide-react';
 import { getLocalizedPath } from '../utils/navigation';
 
 export default function ServiceCard({ serviceKey, serviceData, recommended = false }) {
@@ -15,19 +27,19 @@ export default function ServiceCard({ serviceKey, serviceData, recommended = fal
     'web-gelistirme': '/web-sitesi-gelistirme',
     'ozel-yazilim': '/ozel-yazilim-gelistirme',
     'yapay-zeka': '/yapay-zeka-cozumleri',
-    'geo-optimizasyon': '/hizmetler/geo-yapay-zeka-optimizasyonu'
+    'geo-optimizasyon': '/hizmetler/geo-yapay-zeka-optimizasyonu',
   };
 
   const iconMap = {
-    'site-kurulumu': <Globe className="text-teal-600" size={22} />,
-    'optimizasyon': <Zap className="text-teal-600" size={22} />,
-    'urun-gorsel': <ShieldCheck className="text-teal-600" size={22} />,
-    'stok-depo': <Settings className="text-teal-600" size={22} />,
-    'aylik-yonetim': <BarChart className="text-teal-600" size={22} />,
-    'web-gelistirme': <Code2 className="text-teal-600" size={22} />,
-    'ozel-yazilim': <Cpu className="text-teal-600" size={22} />,
-    'yapay-zeka': <Bot className="text-teal-600" size={22} />,
-    'geo-optimizasyon': <Sparkles className="text-teal-600" size={22} />
+    'site-kurulumu': <Globe className="text-[#FF5B1F]" size={20} />,
+    'optimizasyon': <Zap className="text-[#FF5B1F]" size={20} />,
+    'urun-gorsel': <ShieldCheck className="text-[#FF5B1F]" size={20} />,
+    'stok-depo': <Settings className="text-[#FF5B1F]" size={20} />,
+    'aylik-yonetim': <BarChart className="text-[#FF5B1F]" size={20} />,
+    'web-gelistirme': <Code2 className="text-[#FF5B1F]" size={20} />,
+    'ozel-yazilim': <Cpu className="text-[#FF5B1F]" size={20} />,
+    'yapay-zeka': <Bot className="text-[#FF5B1F]" size={20} />,
+    'geo-optimizasyon': <Sparkles className="text-[#FF5B1F]" size={20} />,
   };
 
   const rawPath = slugMap[serviceKey] || '/hizmetler';
@@ -37,51 +49,53 @@ export default function ServiceCard({ serviceKey, serviceData, recommended = fal
     return null;
   }
 
-  const icon = iconMap[serviceKey] || <Zap className="text-teal-600" size={22} />;
+  const icon = iconMap[serviceKey] || <Zap className="text-[#FF5B1F]" size={20} />;
 
   return (
-    <div 
-      className={`group relative bg-white border ${
-        recommended 
-          ? 'border-teal-400/90 shadow-[0_8px_30px_rgb(13,148,136,0.12)] ring-1 ring-teal-400/50' 
-          : 'border-slate-200/90 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.04)]'
-      } rounded-3xl p-6 sm:p-8 flex flex-col justify-between hover:border-teal-400 hover:shadow-[0_16px_36px_-6px_rgba(13,148,136,0.15)] hover:-translate-y-1 transition-all duration-300 text-start min-h-[460px]`}
+    <div
+      className={`group relative bg-[#0A1330] border ${
+        recommended
+          ? 'border-[#FF5B1F] shadow-[0_0_0_1px_rgba(255,91,31,0.35)]'
+          : 'border-[#E9E4D8]/20'
+      } p-6 sm:p-7 flex flex-col justify-between hover:border-[#FF5B1F] transition-colors duration-200 text-start min-h-[450px]`}
     >
-      
-      {/* Recommended Tag */}
+      {/* Recommended Rail */}
       {recommended && (
-        <span className="absolute -top-3.5 end-6 inline-flex items-center gap-1 px-3.5 py-1 bg-orange-500 text-white text-[11px] font-extrabold tracking-wide uppercase rounded-full shadow-md shadow-orange-500/25">
-          <Sparkles size={12} className="text-orange-200" />
+        <span className="ss-mono absolute -top-3.5 end-5 inline-flex items-center gap-1.5 px-3 py-1 bg-[#FF5B1F] text-[#050A1C] text-[10px] font-bold tracking-[0.18em] uppercase">
+          <Sparkles size={11} />
           {t('services.recommended') || 'ÖNERİLEN'}
         </span>
       )}
 
       <div>
-        {/* Header: Icon & Price */}
-        <div className="flex justify-between items-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300">
+        {/* Header: Icon & Verified Price */}
+        <div className="flex justify-between items-center gap-3 pb-5 mb-5 border-b border-[#E9E4D8]/15">
+          <div className="w-11 h-11 bg-[#101C45] border border-[#E9E4D8]/20 flex items-center justify-center flex-shrink-0">
             {icon}
           </div>
-          <span className="text-xs sm:text-sm font-bold text-slate-800 bg-slate-100 border border-slate-200/80 px-3 py-1.5 rounded-full font-mono">
+          <span className="ss-mono text-xs sm:text-sm font-bold text-[#FF5B1F] bg-[#101C45] border border-[#FF5B1F]/40 px-3 py-1.5 tracking-wide">
             {serviceData.price}
           </span>
         </div>
 
         {/* Title & Description */}
-        <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-2.5 group-hover:text-teal-700 transition-colors">
+        <h3 className="ss-display text-2xl sm:text-[1.75rem] font-black text-[#E9E4D8] tracking-tight mb-3 group-hover:text-[#FF5B1F] transition-colors leading-[1.02]">
           {serviceData.title}
         </h3>
-        <p className="text-slate-600 text-sm leading-relaxed mb-6 font-normal">
+        <p className="text-[#A6B2D0] text-sm leading-relaxed mb-6">
           {serviceData.desc}
         </p>
 
         {/* Deliverables List */}
         <ul className="flex flex-col gap-2.5 mb-8">
           {serviceData.features.slice(0, 3).map((feature, i) => (
-            <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 font-medium leading-snug">
-              <div className="w-4 h-4 rounded-full bg-teal-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <Check className="text-teal-700" size={11} strokeWidth={3} />
-              </div>
+            <li
+              key={i}
+              className="flex items-start gap-2.5 text-xs sm:text-sm text-[#E9E4D8]/90 leading-snug"
+            >
+              <span className="w-4 h-4 bg-[#FF5B1F]/15 border border-[#FF5B1F]/50 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <Check className="text-[#FF5B1F]" size={10} strokeWidth={3} />
+              </span>
               <span>{feature}</span>
             </li>
           ))}
@@ -89,25 +103,25 @@ export default function ServiceCard({ serviceKey, serviceData, recommended = fal
       </div>
 
       {/* Action Buttons */}
-      <div className="grid grid-cols-2 gap-3 mt-auto pt-4 border-t border-slate-100">
+      <div className="grid grid-cols-2 gap-3 mt-auto pt-5 border-t border-[#E9E4D8]/15">
         <Link
           to={path}
-          className="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-center rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1"
+          className="ss-btn-ghost py-2.5 px-3 text-center text-[11px] justify-center"
         >
           {t('services.cta_card')}
         </Link>
         <a
-          href={`https://wa.me/905394611684?text=${encodeURIComponent(t('services.cta_whatsapp_msg', { service: serviceData.title }))}`}
+          href={`https://wa.me/905394611684?text=${encodeURIComponent(
+            t('services.cta_whatsapp_msg', { service: serviceData.title })
+          )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="py-2.5 px-3 bg-teal-600 hover:bg-teal-700 text-white text-center rounded-xl text-xs font-bold shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-1"
+          className="ss-btn-primary py-2.5 px-3 text-center text-[11px] justify-center"
         >
           <span>{t('services.cta_contact')}</span>
           <ArrowUpRight size={13} />
         </a>
       </div>
-
     </div>
   );
 }
-

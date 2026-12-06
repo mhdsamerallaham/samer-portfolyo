@@ -73,22 +73,20 @@ export default function KnowledgeGraphViewer() {
     : 'Dinamik Varlık Düğümleri';
 
   return (
-    <div dir={isArabic ? 'rtl' : 'ltr'} className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-[0_10px_30px_-5px_rgba(15,23,42,0.04)] my-8 text-start">
-      <div className="flex items-center justify-between mb-4 pb-4 border-b border-slate-100">
-        <div className="flex items-center gap-2 text-slate-900 text-base font-extrabold">
-          <Network className="w-5 h-5 text-teal-600" />
+    <div dir={isArabic ? 'rtl' : 'ltr'} className="p-6 bg-[#0A1330] border border-[#E9E4D8]/20 my-8 text-start">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-4 border-b border-[#E9E4D8]/15">
+        <div className="ss-display flex items-center gap-2 text-[#E9E4D8] text-xl font-black">
+          <Network className="w-5 h-5 text-[#FF5B1F]" />
           {headerTitle}
         </div>
-        <span className="text-xs text-teal-800 bg-teal-50 px-2.5 py-1 rounded-md border border-teal-200 font-bold flex items-center gap-1">
-          <Sparkles className="w-3.5 h-3.5 text-teal-600" /> {badgeText}
+        <span className="ss-mono text-[10px] text-[#FF5B1F] bg-[#101C45] px-2.5 py-1 border border-[#FF5B1F]/40 font-bold uppercase tracking-wider flex items-center gap-1">
+          <Sparkles className="w-3.5 h-3.5" /> {badgeText}
         </span>
       </div>
 
-      <p className="text-slate-600 text-xs sm:text-sm mb-4 leading-relaxed font-medium">
-        {subText}
-      </p>
+      <p className="text-[#A6B2D0] text-xs sm:text-sm mb-4 leading-relaxed">{subText}</p>
 
-      <div className="flex flex-wrap gap-2.5">
+      <div className="flex flex-wrap gap-2">
         {nodes.map((node, index) => (
           <EntityBadge key={index} name={node.name} type={node.entity_type || node.type || 'Thing'} />
         ))}

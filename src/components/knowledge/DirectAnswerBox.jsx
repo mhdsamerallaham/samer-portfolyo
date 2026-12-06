@@ -17,15 +17,13 @@ export default function DirectAnswerBox({ answer = '' }) {
   return (
     <div
       dir={isArabic ? 'rtl' : 'ltr'}
-      className="p-4 sm:p-5 rounded-2xl bg-teal-50/70 border border-teal-200/90 mb-6 shadow-xs text-start"
+      className="p-4 sm:p-5 bg-[#101C45] border-s-2 border-[#FF5B1F] mb-6 text-start"
     >
-      <div className="flex items-center gap-2 text-teal-800 text-xs font-black uppercase tracking-wider mb-2">
-        <Zap className="w-4 h-4 text-teal-600 animate-pulse" />
+      <div className="ss-mono flex items-center gap-2 text-[#FF5B1F] text-[11px] font-bold uppercase tracking-wider mb-2">
+        <Zap className="w-4 h-4" />
         {titleText}
       </div>
-      <p className="text-slate-800 text-sm sm:text-base font-medium leading-relaxed">
-        {answer}
-      </p>
+      <p className="text-[#E9E4D8] text-sm sm:text-base leading-relaxed">{answer}</p>
     </div>
   );
 }
