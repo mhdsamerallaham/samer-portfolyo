@@ -12,7 +12,6 @@ import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
 
 // Lazy-loaded pages for code splitting (reduces initial bundle drastically)
-const Home = lazy(() => import('./pages/Home'));
 const ServicesOverview = lazy(() => import('./pages/ServicesOverview'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const CaseStudies = lazy(() => import('./pages/CaseStudies'));
@@ -31,7 +30,7 @@ const SeoDashboard = lazy(() => import('./pages/admin/SeoDashboard'));
 function PageLoader() {
   return (
     <div className="flex items-center justify-center min-h-[60vh]">
-      <div className="w-8 h-8 border-3 border-teal-200 border-t-teal-600 rounded-full animate-spin" />
+      <div className="w-8 h-8 border-2 border-[#E9E4D8]/20 border-t-[#FF5B1F] rounded-full animate-spin" />
     </div>
   );
 }
@@ -50,14 +49,15 @@ function App() {
   const location = useLocation();
 
   const isPreview = location.pathname.includes('design-preview');
+  const isHome = location.pathname === '/' || location.pathname === '/en' || location.pathname === '/ar';
   const isAdmin = location.pathname.includes('admin') || location.pathname.includes('seo-dashboard');
   const isCustomLayout = isPreview || isAdmin;
 
-  // Setup Lenis smooth scrolling — DISABLED on mobile, admin, and design-preview routes
-  // (design-preview-c manages its own single-RAF Lenis + GSAP ScrollTrigger loop)
+  // Setup Lenis smooth scrolling — DISABLED on mobile, admin, home, and design-preview routes
+  // (Shutter Street homepage manages its own single-RAF Lenis + GSAP ScrollTrigger loop)
   useEffect(() => {
     const isMobile = window.innerWidth < 1024 || 'ontouchstart' in window;
-    if (isMobile || isAdmin || isPreview) return;
+    if (isMobile || isAdmin || isPreview || isHome) return;
 
     let lenis;
     let rafId;
@@ -84,7 +84,7 @@ function App() {
       if (lenis) lenis.destroy();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [isAdmin, isPreview]);
+  }, [isAdmin, isPreview, isHome]);
 
   // Sync i18n language with URL prefix AND immediately update document attributes
   // (before react-helmet-async fires) to prevent a dir= flash on hard navigation.
@@ -139,7 +139,7 @@ function App() {
             <Route path="/ar/design-preview-d" element={<DesignPreviewD />} />
 
             {/* === TURKISH ROUTES (Default) === */}
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<DesignPreviewD />} />
             <Route path="/hizmetler" element={<ServicesOverview />} />
             <Route path="/web-tasarim" element={<ServiceDetail />} />
             <Route path="/istanbul-web-tasarim" element={<ServiceDetail />} />
@@ -168,7 +168,7 @@ function App() {
             <Route path="/seo-dashboard" element={<SeoDashboard />} />
 
             {/* === ENGLISH ROUTES === */}
-            <Route path="/en" element={<Home />} />
+            <Route path="/en" element={<DesignPreviewD />} />
             <Route path="/en/services" element={<ServicesOverview />} />
             <Route path="/en/web-design" element={<ServiceDetail />} />
             <Route path="/en/istanbul-web-design" element={<ServiceDetail />} />
@@ -194,7 +194,7 @@ function App() {
             <Route path="/en/admin/seo" element={<SeoDashboard />} />
 
             {/* === ARABIC ROUTES === */}
-            <Route path="/ar" element={<Home />} />
+            <Route path="/ar" element={<DesignPreviewD />} />
             <Route path="/ar/services" element={<ServicesOverview />} />
             <Route path="/ar/web-design" element={<ServiceDetail />} />
             <Route path="/ar/istanbul-web-design" element={<ServiceDetail />} />
