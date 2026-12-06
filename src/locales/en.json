@@ -531,9 +531,9 @@
     },
     "about_page": {
         "title": "Who Am I?",
-        "subtitle": "E-Commerce Systems & Automation Developer",
-        "identity_statement": "Samer is a Turkey-based software developer specializing in e-commerce systems and automation.",
-        "bio": "Hi, I'm Samer. I lead digital transformations for e-commerce brands. I don't just design visual layouts; I build fully integrated back-end systems that sync stock, handle checkouts seamlessly, and rank high on search engines. By combining Shopify and İKAS with modern programming environments (Node.js, Python, React), I deliver systems that reduce human error and boost margins.",
+        "subtitle": "A-to-Z Digital Systems, Web & Full-Stack Engineer",
+        "identity_statement": "Samer is an Istanbul-based Full-Stack engineer building corporate websites, e-commerce platforms, custom software, AI automation, and digital production.",
+        "bio": "Hi, I'm Samer. I build A-to-Z digital systems for brands and businesses under one roof. From corporate websites and Shopify/İKAS e-commerce stores to payment and inventory integrations, custom sales software, AI automation, visual/video production, and bespoke digital experiences (such as interactive digital invitations), I engineer end-to-end solutions that actually work. By combining modern technologies (React, Node.js, Python, AI) with SEO and speed engineering, I help businesses grow seamlessly online.",
         "skills_title": "Technical Focus",
         "values_title": "My Core Principles",
         "values": [

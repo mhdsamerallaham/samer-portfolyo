@@ -630,9 +630,9 @@
     },
     "about_page": {
         "title": "Ben Kimim?",
-        "subtitle": "E-Ticaret Sistemleri & Otomasyon Geliştiricisi",
-        "identity_statement": "Samer, Türkiye merkezli, e-ticaret sistemleri ve otomasyonu konusunda uzmanlaşmış bir yazılım geliştiricidir.",
-        "bio": "Merhaba, ben Samer. E-ticaret dünyasında işletmelerin dijitalleşme ve büyüme süreçlerine liderlik ediyorum. Sadece görsel tasarımlar yapmıyor; arka planda tıkır tıkır çalışan, stokları anlık güncelleyen, ödemeleri sorunsuz alan ve Google aramalarında rakiplerinizin önüne geçmenizi sağlayan bütüncül e-ticaret sistemleri kuruyorum. Shopify ve İKAS altyapılarını modern yazılım dilleriyle (Node.js, Python, React) entegre ederek markanızı bir sonraki seviyeye taşıyorum.",
+        "subtitle": "A'dan Z'ye Dijital Sistemler, Web & Yazılım Mühendisi",
+        "identity_statement": "Samer, Türkiye merkezli; kurumsal web siteleri, e-ticaret, özel yazılım, otomasyon ve dijital prodüksiyon çözümleri geliştiren bir Full-Stack mühendistir.",
+        "bio": "Merhaba, ben Samer. Markaların ve işletmelerin dijitaldeki tüm süreçlerini A'dan Z'ye tek elden inşa ediyorum. Kurumsal ve işletme web sitelerinden Shopify ve İKAS tabanlı e-ticaret mağazalarına, ödeme ve stok entegrasyonlarından özel satış yazılımlarına, yapay zeka otomasyonlarından görsel/video prodüksiyona ve özel dijital deneyimlere (dijital davetiye vb.) kadar uçtan uca çalışan sistemler geliştiriyorum. Modern yazılım teknolojilerini (React, Node.js, Python, AI) SEO ve performans mühendisliğiyle birleştirerek işinizi dijitalde bir üst seviyeye taşıyorum.",
         "skills_title": "Uzmanlık Alanlarım",
         "values_title": "Çalışma Prensiplerim",
         "values": [
