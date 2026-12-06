@@ -1,0 +1,261 @@
+/* ==========================================================================
+   SHUTTER STREET (KEPENK SOKAĞI) — Scoped Design System (/design-preview-d)
+   Palette tokens are single-line swappable on .shutter-root.
+   Font imports live in DesignPreviewD.jsx for Vite bundling.
+   ========================================================================== */
+
+.shutter-root {
+  /* Core palette (single-line swappable) */
+  --ss-bg: #050a1c;
+  --ss-surface-1: #0a1330;
+  --ss-surface-2: #101c45;
+  --ss-ink: #e9e4d8;
+  --ss-ink-muted: #a6b2d0;
+  --ss-accent: #ff5b1f;
+  --ss-accent-ink: #050a1c;
+  --ss-rule: rgba(233, 228, 216, 0.22);
+  --ss-rule-strong: rgba(233, 228, 216, 0.52);
+
+  /* Typography */
+  --ss-font-display: 'Big Shoulders Display', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ss-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --ss-font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --ss-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  background-color: var(--ss-bg);
+  color: var(--ss-ink);
+  font-family: var(--ss-font-body);
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.shutter-root[dir='rtl'] {
+  font-family: var(--ss-font-ar);
+}
+
+.shutter-root[dir='rtl'] .ss-display,
+.shutter-root[dir='rtl'] .ss-mega,
+.shutter-root[dir='rtl'] .ss-mono {
+  letter-spacing: 0 !important;
+}
+
+.shutter-root[dir='rtl'] .ss-display,
+.shutter-root[dir='rtl'] .ss-mega {
+  font-family: var(--ss-font-ar);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+/* Display typography */
+.ss-display {
+  font-family: var(--ss-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+.ss-mega {
+  font-family: var(--ss-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+
+.ss-mono {
+  font-family: var(--ss-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.ss-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brutalist rules & frames */
+.ss-rule-t {
+  border-top: 1px solid var(--ss-rule);
+}
+.ss-rule-b {
+  border-bottom: 1px solid var(--ss-rule);
+}
+.ss-rule-all {
+  border: 1px solid var(--ss-rule);
+}
+.ss-rule-strong {
+  border: 1.5px solid var(--ss-rule-strong);
+}
+
+/* Vertical rotated street chapter label */
+.ss-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--ss-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ss-ink-muted);
+}
+
+.shutter-root[dir='rtl'] .ss-vertical-label {
+  transform: none;
+  letter-spacing: 0;
+}
+
+/* Spinning circular badge */
+@keyframes ss-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ss-spin-badge {
+  animation: ss-spin-slow 22s linear infinite;
+}
+
+/* Fixed WebGL canvas wrapper — NEVER blocks scroll; sits above z-0 giant SAMER backdrop */
+.ss-canvas-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none !important;
+  touch-action: auto !important;
+  overflow: hidden;
+}
+
+.ss-canvas-wrap * {
+  pointer-events: none !important;
+  touch-action: auto !important;
+}
+
+/* Subtle film grain overlay (CSS-only, zero GPU cost) */
+.ss-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(rgba(233, 228, 216, 0.38) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Editorial poster outline echo for depth sandwich */
+.ss-stroke-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(233, 228, 216, 0.42);
+}
+
+/* Skip link for keyboard accessibility */
+.ss-skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--ss-accent);
+  color: var(--ss-accent-ink);
+  font-family: var(--ss-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px 16px;
+  text-transform: uppercase;
+  transition: top 0.15s ease;
+}
+
+.ss-skip-link:focus {
+  top: 16px;
+  outline: 2px solid var(--ss-ink);
+  outline-offset: 2px;
+}
+
+/* Focus ring */
+.shutter-root a:focus-visible,
+.shutter-root button:focus-visible,
+.shutter-root input:focus-visible,
+.shutter-root select:focus-visible,
+.shutter-root textarea:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+}
+
+/* Primary brutalist orange CTA */
+.ss-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--ss-accent);
+  color: var(--ss-accent-ink);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1.5px solid var(--ss-accent);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+  cursor: pointer;
+}
+
+.ss-btn-primary:hover {
+  background: var(--ss-ink);
+  border-color: var(--ss-ink);
+  color: var(--ss-bg);
+}
+
+.ss-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.ss-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(10, 19, 48, 0.72);
+  color: var(--ss-ink);
+  font-weight: 600;
+  border: 1.5px solid var(--ss-rule-strong);
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+  cursor: pointer;
+}
+
+.ss-btn-ghost:hover {
+  border-color: var(--ss-accent);
+  background: rgba(255, 91, 31, 0.12);
+  color: var(--ss-ink);
+}
+
+/* Ticker marquee */
+@keyframes ss-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ss-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ss-marquee 26s linear infinite;
+}
+
+.shutter-root[dir='rtl'] .ss-marquee-track {
+  animation-direction: reverse;
+}
+
+/* Reduced motion: clean static stacked layout, zero animation */
+@media (prefers-reduced-motion: reduce) {
+  .ss-spin-badge,
+  .ss-marquee-track {
+    animation: none !important;
+  }
+  .shutter-root * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

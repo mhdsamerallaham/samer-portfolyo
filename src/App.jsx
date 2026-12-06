@@ -24,6 +24,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const DesignPreviewA = lazy(() => import('./pages/DesignPreviewA'));
 const DesignPreviewB = lazy(() => import('./pages/DesignPreviewB'));
 const DesignPreviewC = lazy(() => import('./pages/DesignPreviewC'));
+const DesignPreviewD = lazy(() => import('./pages/DesignPreviewD'));
 const SeoDashboard = lazy(() => import('./pages/admin/SeoDashboard'));
 
 // Minimal loading spinner for Suspense fallback
@@ -133,12 +134,15 @@ function App() {
             <Route path="/design-preview-a" element={<DesignPreviewA />} />
             <Route path="/design-preview-b" element={<DesignPreviewB />} />
             <Route path="/design-preview-c" element={<DesignPreviewC />} />
+            <Route path="/design-preview-d" element={<DesignPreviewD />} />
             <Route path="/en/design-preview-a" element={<DesignPreviewA />} />
             <Route path="/en/design-preview-b" element={<DesignPreviewB />} />
             <Route path="/en/design-preview-c" element={<DesignPreviewC />} />
+            <Route path="/en/design-preview-d" element={<DesignPreviewD />} />
             <Route path="/ar/design-preview-a" element={<DesignPreviewA />} />
             <Route path="/ar/design-preview-b" element={<DesignPreviewB />} />
             <Route path="/ar/design-preview-c" element={<DesignPreviewC />} />
+            <Route path="/ar/design-preview-d" element={<DesignPreviewD />} />
 
             {/* === TURKISH ROUTES (Default) === */}
             <Route path="/" element={<Home />} />

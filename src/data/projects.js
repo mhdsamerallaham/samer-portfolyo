@@ -31,6 +31,12 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/taam-club/desktop-hero.webp',
       desktopFull: '/projects/taam-club/desktop-full.webp',
+      fullTiles: [
+        '/projects/taam-club/full-tile-0.webp',
+        '/projects/taam-club/full-tile-1.webp',
+        '/projects/taam-club/full-tile-2.webp',
+      ],
+      fullHeight: 8674,
       mobileHero: '/projects/taam-club/mobile-hero.webp',
       previewWebm: '/projects/taam-club/preview.webm',
     },
@@ -49,6 +55,12 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/aio-coffee/desktop-hero.webp',
       desktopFull: '/projects/aio-coffee/desktop-full.webp',
+      fullTiles: [
+        '/projects/aio-coffee/full-tile-0.webp',
+        '/projects/aio-coffee/full-tile-1.webp',
+        '/projects/aio-coffee/full-tile-2.webp',
+      ],
+      fullHeight: 8339,
       mobileHero: '/projects/aio-coffee/mobile-hero.webp',
       previewWebm: '/projects/aio-coffee/preview.webm',
     },
@@ -67,6 +79,8 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/aio-toptan/desktop-hero.webp',
       desktopFull: '/projects/aio-toptan/desktop-full.webp',
+      fullTiles: ['/projects/aio-toptan/full-tile-0.webp'],
+      fullHeight: 3582,
       mobileHero: '/projects/aio-toptan/mobile-hero.webp',
       previewWebm: '/projects/aio-toptan/preview.webm',
     },
@@ -84,6 +98,11 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/nourla/desktop-hero.webp',
       desktopFull: '/projects/nourla/desktop-full.webp',
+      fullTiles: [
+        '/projects/nourla/full-tile-0.webp',
+        '/projects/nourla/full-tile-1.webp',
+      ],
+      fullHeight: 6549,
       mobileHero: '/projects/nourla/mobile-hero.webp',
       previewWebm: '/projects/nourla/preview.webm',
     },
@@ -101,6 +120,11 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/minel-ask/desktop-hero.webp',
       desktopFull: '/projects/minel-ask/desktop-full.webp',
+      fullTiles: [
+        '/projects/minel-ask/full-tile-0.webp',
+        '/projects/minel-ask/full-tile-1.webp',
+      ],
+      fullHeight: 5249,
       mobileHero: '/projects/minel-ask/mobile-hero.webp',
       previewWebm: '/projects/minel-ask/preview.webm',
     },
@@ -118,6 +142,11 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/shesea/desktop-hero.webp',
       desktopFull: '/projects/shesea/desktop-full.webp',
+      fullTiles: [
+        '/projects/shesea/full-tile-0.webp',
+        '/projects/shesea/full-tile-1.webp',
+      ],
+      fullHeight: 5113,
       mobileHero: '/projects/shesea/mobile-hero.webp',
       previewWebm: '/projects/shesea/preview.webm',
     },
@@ -136,6 +165,8 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/guzide-mertcan/desktop-hero.webp',
       desktopFull: '',
+      fullTiles: [],
+      fullHeight: 0,
       mobileHero: '/projects/guzide-mertcan/mobile-hero.webp',
       previewWebm: '',
     },
@@ -153,6 +184,11 @@ export const PROJECTS = [
     media: {
       desktopHero: '/projects/softinity/desktop-hero.webp',
       desktopFull: '/projects/softinity/desktop-full.webp',
+      fullTiles: [
+        '/projects/softinity/full-tile-0.webp',
+        '/projects/softinity/full-tile-1.webp',
+      ],
+      fullHeight: 3876,
       mobileHero: '/projects/softinity/mobile-hero.webp',
       previewWebm: '/projects/softinity/preview.webm',
     },
