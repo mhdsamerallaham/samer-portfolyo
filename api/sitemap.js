@@ -2,7 +2,24 @@ const { createClient } = require("@supabase/supabase-js");
 require("dotenv").config();
 
 const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabaseAnonKey =
+  process.env.SUPABASE_ANON_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+// Redirected / consolidated slugs — NEVER emit in sitemap.xml
+const EXCLUDED_SLUGS = new Set([
+  "shopify-vs-ikas-turkiye-2026",
+  "eticaret-donusum-orani-cr-artirma-yollari",
+  "eticaret-performansini-artiran-seo-iyilestirme-kilavuzu",
+  "yapay-zeka-destekli-icerik-uretimi-urun-sayfasi-optimizasyonu",
+  "otomatik-stok-ve-siparis-yonetim-sistemleri-nasil-calisir",
+  "stok-entegrasyonu-ve-otomasyonla-eticaret-yonetimi-nasil-kurulur",
+]);
+
+const isNumericSuffixSlug = (slug) => /-\d{3,6}$/.test(String(slug || ""));
+const hasRealTranslation = (title, content, trTitle) =>
+  Boolean(title && content && String(title).trim() !== String(trTitle || "").trim());
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -11,7 +28,6 @@ module.exports = async (req, res) => {
   const domain = "https://www.samer.life";
   const today = new Date().toISOString().split("T")[0];
 
-  // Route language mapping for alternate hreflang tags
   const routeMap = {
     "": { tr: "", en: "en", ar: "ar" },
     "hizmetler": { tr: "hizmetler", en: "en/services", ar: "ar/services" },
@@ -27,75 +43,95 @@ module.exports = async (req, res) => {
     "web-sitesi-gelistirme": { tr: "web-sitesi-gelistirme", en: "en/web-development", ar: "ar/web-development" },
     "ozel-yazilim-gelistirme": { tr: "ozel-yazilim-gelistirme", en: "en/custom-software", ar: "ar/custom-software" },
     "yapay-zeka-cozumleri": { tr: "yapay-zeka-cozumleri", en: "en/ai-solutions", ar: "ar/ai-solutions" },
-    "hizmetler/geo-yapay-zeka-optimizasyonu": { tr: "hizmetler/geo-yapay-zeka-optimizasyonu", en: "en/services/generative-engine-optimization", ar: "ar/services/generative-engine-optimization" },
-    "geo-yapay-zeka-optimizasyonu": { tr: "hizmetler/geo-yapay-zeka-optimizasyonu", en: "en/services/generative-engine-optimization", ar: "ar/services/generative-engine-optimization" },
+    "hizmetler/geo-yapay-zeka-optimizasyonu": {
+      tr: "hizmetler/geo-yapay-zeka-optimizasyonu",
+      en: "en/services/generative-engine-optimization",
+      ar: "ar/services/generative-engine-optimization",
+    },
     "basari-hikayeleri": { tr: "basari-hikayeleri", en: "en/case-studies", ar: "ar/case-studies" },
     "blog": { tr: "blog", en: "en/blog", ar: "ar/blog" },
     "faq": { tr: "faq", en: "en/faq", ar: "ar/faq" },
-    "sss": { tr: "sss", en: "en/faq", ar: "ar/faq" },
     "hakkimda": { tr: "hakkimda", en: "en/about", ar: "ar/about" },
-    "iletisim": { tr: "iletisim", en: "en/contact", ar: "ar/contact" }
+    "iletisim": { tr: "iletisim", en: "en/contact", ar: "ar/contact" },
   };
 
+  // Only canonical, 200-OK, indexable routes (no /sss, no GEO aliases)
   const staticRoutes = [
     "", "hizmetler", "web-tasarim", "istanbul-web-tasarim", "fatih-web-tasarim",
     "e-ticaret-web-tasarim", "eticaret-site-kurulumu", "eticaret-optimizasyon",
     "urun-gorsel-ve-icerik", "stok-ve-depo-sistemi", "aylik-yonetim",
     "web-sitesi-gelistirme", "ozel-yazilim-gelistirme", "yapay-zeka-cozumleri",
-    "hizmetler/geo-yapay-zeka-optimizasyonu", "geo-yapay-zeka-optimizasyonu",
-    "basari-hikayeleri", "blog", "faq", "sss", "hakkimda", "iletisim",
+    "hizmetler/geo-yapay-zeka-optimizasyonu", "basari-hikayeleri", "blog", "faq", "hakkimda", "iletisim",
     "en", "en/services", "en/web-design", "en/istanbul-web-design", "en/fatih-web-design",
     "en/ecommerce-web-design", "en/ecommerce-setup", "en/ecommerce-optimization",
     "en/product-visuals-content", "en/inventory-stock-automation", "en/monthly-management",
     "en/web-development", "en/custom-software", "en/ai-solutions",
-    "en/services/generative-engine-optimization", "en/generative-engine-optimization", "en/case-studies",
-    "en/blog", "en/faq", "en/about", "en/contact",
+    "en/services/generative-engine-optimization", "en/case-studies", "en/blog", "en/faq", "en/about", "en/contact",
     "ar", "ar/services", "ar/web-design", "ar/istanbul-web-design", "ar/fatih-web-design",
     "ar/ecommerce-web-design", "ar/shopify-setup-turkey", "ar/ecommerce-optimization",
     "ar/product-content-ai", "ar/stock-inventory-system", "ar/monthly-ecommerce-management",
     "ar/web-development", "ar/custom-software", "ar/ai-solutions",
-    "ar/services/generative-engine-optimization", "ar/generative-engine-optimization", "ar/case-studies",
-    "ar/blog", "ar/faq", "ar/about", "ar/contact"
+    "ar/services/generative-engine-optimization", "ar/case-studies", "ar/blog", "ar/faq", "ar/about", "ar/contact",
   ];
 
-  let blogSlugs = [
+  const defaultBlogItems = [
     "kurumsal-web-sitesi-gelistirme-react-ve-nextjs-avantajlari",
-    "yapay-zeka-destekli-icerik-uretimi-urun-sayfasi-optimizasyonu",
-    "eticaret-performansini-artiran-seo-iyilestirme-kilavuzu",
-    "otomatik-stok-ve-siparis-yonetim-sistemleri-nasil-calisir",
-    "stok-entegrasyonu-ve-otomasyonla-eticaret-yonetimi-nasil-kurulur",
     "urun-icerik-otomasyonu-ile-seo-ve-donusumu-guclendirme",
     "shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
     "eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
     "pazaryeri-entegrasyonu-ile-stok-yonetimi-rehberi",
     "web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
     "geo-nedir-yapay-zeka-arama-motorlarinda-nasil-one-cikilir",
-    "what-is-geo-how-to-rank-in-ai-search-engines",
     "eticaret-sitem-var-ama-satis-yok-sorun-nerede",
     "urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
     "eticarette-ilk-5-saniye-musteri-neden-terk-ediyor",
     "sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
     "e-ticaret-web-tasarim-rehberi-2026",
-    "profesyonel-web-tasarim-ve-websitesi-yaptirma-rehberi"
-  ];
+    "profesyonel-web-tasarim-ve-websitesi-yaptirma-rehberi",
+    "eticaret-seo-ve-yapay-zeka-ai-gorunurluk-rehberi",
+  ].map((slug) => ({ slug, enOk: true, arOk: true, lastmod: today }));
 
-  let faqSlugs = [
+  const defaultFaqItems = [
     "shopify-donusum-orani-nasil-artirilir",
     "ikas-mi-shopify-mi-seo-icin-hangisi-daha-iyi",
     "urun-detay-sayfasi-ux-ve-otomasyon-rehberi",
-    "eticarette-yapay-zeka-chatbot-entegrasyonu-nasil-yapilir"
-  ];
+    "eticarette-yapay-zeka-chatbot-entegrasyonu-nasil-yapilir",
+  ].map((slug) => ({ slug, enOk: true, arOk: true, lastmod: today }));
+
+  const blogMap = new Map(defaultBlogItems.map((b) => [b.slug, b]));
+  const faqMap = new Map(defaultFaqItems.map((f) => [f.slug, f]));
 
   if (supabaseUrl && supabaseAnonKey) {
     try {
       const supabase = createClient(supabaseUrl, supabaseAnonKey);
-      const { data: posts } = await supabase.from("blog_posts").select("slug");
-      if (posts && posts.length > 0) {
-        blogSlugs = posts.map(p => p.slug).filter(Boolean);
+      const { data: posts } = await supabase
+        .from("blog_posts")
+        .select("slug, title_tr, title_en, content_en, title_ar, content_ar, updated_at, published_at");
+      if (Array.isArray(posts)) {
+        for (const p of posts) {
+          if (!p.slug || isNumericSuffixSlug(p.slug) || EXCLUDED_SLUGS.has(p.slug)) continue;
+          blogMap.set(p.slug, {
+            slug: p.slug,
+            enOk: hasRealTranslation(p.title_en, p.content_en, p.title_tr),
+            arOk: hasRealTranslation(p.title_ar, p.content_ar, p.title_tr),
+            lastmod: String(p.updated_at || p.published_at || today).slice(0, 10),
+          });
+        }
       }
-      const { data: faqs } = await supabase.from("faq_posts").select("slug");
-      if (faqs && faqs.length > 0) {
-        faqSlugs = faqs.map(f => f.slug).filter(Boolean);
+
+      const { data: faqs } = await supabase
+        .from("faq_posts")
+        .select("slug, question_tr, question_en, content_en, short_answer_en, question_ar, content_ar, short_answer_ar, updated_at, published_at");
+      if (Array.isArray(faqs)) {
+        for (const f of faqs) {
+          if (!f.slug || isNumericSuffixSlug(f.slug) || EXCLUDED_SLUGS.has(f.slug)) continue;
+          faqMap.set(f.slug, {
+            slug: f.slug,
+            enOk: hasRealTranslation(f.question_en, f.content_en || f.short_answer_en, f.question_tr),
+            arOk: hasRealTranslation(f.question_ar, f.content_ar || f.short_answer_ar, f.question_tr),
+            lastmod: String(f.updated_at || f.published_at || today).slice(0, 10),
+          });
+        }
       }
     } catch (e) {
       console.warn("Supabase fetch error for sitemap:", e.message);
@@ -104,69 +140,74 @@ module.exports = async (req, res) => {
 
   const sitemapUrls = [];
 
-  // Helper to build URL with xhtml:link hreflang tags
-  const buildUrlXml = (loc, trPath, enPath, arPath, priority = "0.7", changefreq = "monthly") => {
-    const trUrl = trPath === "" ? domain : `${domain}/${trPath}`;
-    const enUrl = enPath === "" ? domain : `${domain}/${enPath}`;
-    const arUrl = arPath === "" ? domain : `${domain}/${arPath}`;
-
+  const buildUrlXml = (loc, alternates, lastmod = today, priority = "0.7") => {
+    const altXml =
+      alternates.length > 1
+        ? "\n" +
+          alternates.map(([lang, url]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${url}" />`).join("\n")
+        : "";
     return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-    <xhtml:link rel="alternate" hreflang="tr" href="${trUrl}" />
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />
-    <xhtml:link rel="alternate" hreflang="ar" href="${arUrl}" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="${trUrl}" />
+    <lastmod>${lastmod}</lastmod>
+    <priority>${priority}</priority>${altXml}
   </url>`;
   };
 
-  // 1. Add static routes with hreflang tags
-  staticRoutes.forEach(route => {
-    const loc = route === "" ? domain : `${domain}/${route}`;
+  // 1. Static canonical routes
+  staticRoutes.forEach((route) => {
+    const loc = route === "" ? `${domain}/` : `${domain}/${route}`;
     const priority = route === "" ? "1.0" : "0.85";
     let lookupKey = route;
     if (lookupKey.startsWith("en/")) lookupKey = lookupKey.replace("en/", "");
     else if (lookupKey.startsWith("ar/")) lookupKey = lookupKey.replace("ar/", "");
     else if (lookupKey === "en" || lookupKey === "ar") lookupKey = "";
 
-    const mapping = routeMap[lookupKey] || { tr: route, en: `en/${route}`, ar: `ar/${route}` };
-    sitemapUrls.push(buildUrlXml(loc, mapping.tr, mapping.en, mapping.ar, priority, "weekly"));
+    const m = routeMap[lookupKey];
+    const alternates = m
+      ? [
+          ["tr", m.tr === "" ? `${domain}/` : `${domain}/${m.tr}`],
+          ["en", `${domain}/${m.en}`],
+          ["ar", `${domain}/${m.ar}`],
+          ["x-default", m.tr === "" ? `${domain}/` : `${domain}/${m.tr}`],
+        ]
+      : [];
+    sitemapUrls.push(buildUrlXml(loc, alternates, today, priority));
   });
 
-  // 2. Add blog routes in TR, EN, AR with hreflang tags
-  const processedBlogKeys = new Set();
-  blogSlugs.forEach(slug => {
-    let trPath = `blog/${slug}`;
-    let enPath = `en/blog/${slug}`;
-    let arPath = `ar/blog/${slug}`;
+  // 2. Clean, indexable blog routes (only real translations get EN/AR entries & hreflang)
+  for (const item of blogMap.values()) {
+    const isGeo =
+      item.slug === "geo-nedir-yapay-zeka-arama-motorlarinda-nasil-one-cikilir" ||
+      item.slug === "what-is-geo-how-to-rank-in-ai-search-engines";
+    const trUrl = `${domain}/blog/${isGeo ? "geo-nedir-yapay-zeka-arama-motorlarinda-nasil-one-cikilir" : item.slug}`;
+    const enUrl = `${domain}/en/blog/${isGeo ? "what-is-geo-how-to-rank-in-ai-search-engines" : item.slug}`;
+    const arUrl = `${domain}/ar/blog/${isGeo ? "what-is-geo-how-to-rank-in-ai-search-engines" : item.slug}`;
 
-    if (slug === "geo-nedir-yapay-zeka-arama-motorlarinda-nasil-one-cikilir" || slug === "what-is-geo-how-to-rank-in-ai-search-engines") {
-      if (processedBlogKeys.has("geo-blog")) return;
-      processedBlogKeys.add("geo-blog");
-      trPath = "blog/geo-nedir-yapay-zeka-arama-motorlarinda-nasil-one-cikilir";
-      enPath = "en/blog/what-is-geo-how-to-rank-in-ai-search-engines";
-      arPath = "ar/blog/what-is-geo-how-to-rank-in-ai-search-engines";
-    }
+    const alts = [["tr", trUrl]];
+    if (item.enOk) alts.push(["en", enUrl]);
+    if (item.arOk) alts.push(["ar", arUrl]);
+    if (alts.length > 1) alts.push(["x-default", trUrl]);
 
-    [trPath, enPath, arPath].forEach(path => {
-      const loc = `${domain}/${path}`;
-      sitemapUrls.push(buildUrlXml(loc, trPath, enPath, arPath, "0.7", "monthly"));
-    });
-  });
+    sitemapUrls.push(buildUrlXml(trUrl, alts, item.lastmod, "0.7"));
+    if (item.enOk) sitemapUrls.push(buildUrlXml(enUrl, alts, item.lastmod, "0.7"));
+    if (item.arOk) sitemapUrls.push(buildUrlXml(arUrl, alts, item.lastmod, "0.7"));
+  }
 
-  // 3. Add FAQ routes in TR, EN, AR with hreflang tags
-  faqSlugs.forEach(slug => {
-    const trPath = `faq/${slug}`;
-    const enPath = `en/faq/${slug}`;
-    const arPath = `ar/faq/${slug}`;
+  // 3. Clean, indexable FAQ routes (no /sss/* duplicates)
+  for (const item of faqMap.values()) {
+    const trUrl = `${domain}/faq/${item.slug}`;
+    const enUrl = `${domain}/en/faq/${item.slug}`;
+    const arUrl = `${domain}/ar/faq/${item.slug}`;
 
-    [`faq/${slug}`, `sss/${slug}`, `en/faq/${slug}`, `ar/faq/${slug}`].forEach(path => {
-      const loc = `${domain}/${path}`;
-      sitemapUrls.push(buildUrlXml(loc, trPath, enPath, arPath, "0.7", "monthly"));
-    });
-  });
+    const alts = [["tr", trUrl]];
+    if (item.enOk) alts.push(["en", enUrl]);
+    if (item.arOk) alts.push(["ar", arUrl]);
+    if (alts.length > 1) alts.push(["x-default", trUrl]);
+
+    sitemapUrls.push(buildUrlXml(trUrl, alts, item.lastmod, "0.65"));
+    if (item.enOk) sitemapUrls.push(buildUrlXml(enUrl, alts, item.lastmod, "0.65"));
+    if (item.arOk) sitemapUrls.push(buildUrlXml(arUrl, alts, item.lastmod, "0.65"));
+  }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

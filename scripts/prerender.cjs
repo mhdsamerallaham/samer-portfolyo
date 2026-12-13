@@ -2431,10 +2431,22 @@ async function main() {
     Boolean(title && content && String(title).trim() !== String(trTitle || '').trim());
   const toDate = (v) => (v ? String(v).slice(0, 10) : undefined);
 
+  // Excluded/redirected duplicate slugs & legacy numeric-suffix slugs (-1234)
+  // are 301-redirected in vercel.json and MUST NOT be prerendered or listed in sitemap.xml
+  const EXCLUDED_SLUGS = new Set([
+    'shopify-vs-ikas-turkiye-2026',
+    'eticaret-donusum-orani-cr-artirma-yollari',
+    'eticaret-performansini-artiran-seo-iyilestirme-kilavuzu',
+    'yapay-zeka-destekli-icerik-uretimi-urun-sayfasi-optimizasyonu',
+    'otomatik-stok-ve-siparis-yonetim-sistemleri-nasil-calisir',
+    'stok-entegrasyonu-ve-otomasyonla-eticaret-yonetimi-nasil-kurulur',
+  ]);
+  const isNumericSuffix = (s) => /-\d{3,6}$/.test(String(s || ''));
+
   if (dbPosts.length > 0) {
     dbPosts.forEach((post) => {
       const slug = post.slug;
-      if (!slug) return;
+      if (!slug || isNumericSuffix(slug) || EXCLUDED_SLUGS.has(slug)) return;
       const trCanonical = `https://www.samer.life/blog/${slug}`;
       const lastmod = toDate(post.updated_at || post.published_at || post.created_at);
       const enOk = hasTranslation(post.title_en, post.content_en, post.title_tr);
@@ -2467,8 +2479,9 @@ async function main() {
     });
   }
 
-  // Always merge local blog posts so newly created articles are never omitted
+  // Always merge local blog posts so newly created articles are never omitted (skip consolidated 301 slugs)
   blogPostsList.forEach(slug => {
+    if (EXCLUDED_SLUGS.has(slug) || isNumericSuffix(slug)) return;
     if (!allPages[`blog/${slug}`] && blogDetails.tr[slug]) {
       allPages[`blog/${slug}`] = {
         ...blogDetails.tr[slug],
@@ -2515,7 +2528,7 @@ async function main() {
   if (dbFaqs.length > 0) {
     dbFaqs.forEach((faq) => {
       const slug = faq.slug;
-      if (!slug) return;
+      if (!slug || isNumericSuffix(slug) || EXCLUDED_SLUGS.has(slug)) return;
 
       const faqTrCanonical = `https://www.samer.life/faq/${slug}`;
       const faqLastmod = toDate(faq.updated_at || faq.published_at || faq.created_at);

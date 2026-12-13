@@ -13,6 +13,17 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "samer.life"
+        }
+      ],
+      "destination": "https://www.samer.life/:path*",
+      "permanent": true
+    },
+    {
       "source": "/sss/:slug*",
       "destination": "/faq/:slug*",
       "permanent": true
@@ -23,18 +34,28 @@
       "permanent": true
     },
     {
-      "source": "/ar/sss/:slug*",
-      "destination": "/ar/faq/:slug*",
-      "permanent": true
-    },
-    {
       "source": "/en/sss/:slug*",
       "destination": "/en/faq/:slug*",
       "permanent": true
     },
     {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3029",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3278",
+      "source": "/ar/sss/:slug*",
+      "destination": "/ar/faq/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/geo-yapay-zeka-optimizasyonu",
+      "destination": "/hizmetler/geo-yapay-zeka-optimizasyonu",
+      "permanent": true
+    },
+    {
+      "source": "/en/generative-engine-optimization",
+      "destination": "/en/services/generative-engine-optimization",
+      "permanent": true
+    },
+    {
+      "source": "/ar/generative-engine-optimization",
+      "destination": "/ar/services/generative-engine-optimization",
       "permanent": true
     },
     {
@@ -43,288 +64,18 @@
       "permanent": true
     },
     {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5619",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "source": "/:lang(en|ar)/faq/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3029",
+      "destination": "/:lang/faq/urun-detay-sayfasi-ux-ve-otomasyon-rehberi",
       "permanent": true
     },
     {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3500",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "source": "/blog/shopify-vs-ikas-turkiye-2026",
+      "destination": "/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     },
     {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dususurulur-7020",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5359",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4253",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5074",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-6455",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5913",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4321",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-8713",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3649",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-7097",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5187",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-9261",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3419",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-6617",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3149",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-8122",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-2458",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4590",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dususurulur-3672",
-      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
-      "permanent": true
-    },
-    {
-      "source": "/blog/eticaret-pdp-ux-tasarimi-otomasyonu-6976",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-6756",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3667",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/eticaret-pdp-ux-tasarimi-otomasyonu-4666",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-pdp-ux-tasarimi-ve-otomasyonu-9500",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7934",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/eticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3620",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-pdp-ux-tasarimi-otomasyonu-5261",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-2097",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-5513",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-2761",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3278",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-5064",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/eticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-9596",
-      "destination": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-4405",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5515",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-1972",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7656",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-3860",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-6418",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9151",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9594",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2024",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9259",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5189",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5102",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-4976",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9046",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7289",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7344",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2677",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-8461",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2845",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9970",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-7089",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
-      "permanent": true
-    },
-    {
-      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-2888",
-      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "source": "/:lang(en|ar)/blog/shopify-vs-ikas-turkiye-2026",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     },
     {
@@ -333,8 +84,18 @@
       "permanent": true
     },
     {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-seo-hiz-karsilastirmasi-3103",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
       "source": "/blog/ikas-mi-shopify-mi-turkiye-eticaret-seo-hiz-karsilastirmasi-2852",
       "destination": "/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-turkiye-eticaret-seo-hiz-karsilastirmasi-2852",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     },
     {
@@ -343,8 +104,18 @@
       "permanent": true
     },
     {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirma-5079",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
       "source": "/blog/ikas-mi-shopify-mi-turkiye-e-ticaret-seo-hiz-karsilastirmasi-1539",
       "destination": "/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-turkiye-e-ticaret-seo-hiz-karsilastirmasi-1539",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     },
     {
@@ -353,8 +124,18 @@
       "permanent": true
     },
     {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirma-9745",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
       "source": "/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirmasi-8988",
       "destination": "/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirmasi-8988",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     },
     {
@@ -363,8 +144,18 @@
       "permanent": true
     },
     {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirmasi-4914",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
       "source": "/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirmasi-5247",
       "destination": "/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirmasi-5247",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     },
     {
@@ -373,83 +164,833 @@
       "permanent": true
     },
     {
+      "source": "/:lang(en|ar)/blog/ikas-mi-shopify-mi-e-ticaret-karsilastirmasi-7690",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eticaret-donusum-orani-cr-artirma-yollari",
+      "destination": "/blog/eticaret-sitem-var-ama-satis-yok-sorun-nerede",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/eticaret-donusum-orani-cr-artirma-yollari",
+      "destination": "/:lang/blog/eticaret-sitem-var-ama-satis-yok-sorun-nerede",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5619",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5619",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3500",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3500",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dususurulur-7020",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dususurulur-7020",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5359",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5359",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4253",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4253",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5074",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5074",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-6455",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-6455",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5913",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5913",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4321",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4321",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-8713",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-8713",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3649",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3649",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-7097",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-7097",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5187",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-5187",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-9261",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-9261",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3419",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3419",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-6617",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-6617",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3149",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-3149",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-8122",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-8122",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-2458",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-2458",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4590",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dusurulur-4590",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-sepeti-terk-etme-orani-nasil-dususurulur-3672",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-sepeti-terk-etme-orani-nasil-dususurulur-3672",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-ve-donusum-etkisi-2844",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-ve-donusum-etkisi-2844",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-5749",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-5749",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-ve-donusum-etkisi-6468",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-ve-donusum-etkisi-6468",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-5413",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-5413",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-4689",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-4689",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-9320",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-9320",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-1252",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-1252",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-ve-donusum-etkisi-1982",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-ve-donusum-etkisi-1982",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-7292",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-7292",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-5658",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-5658",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
       "permanent": true
     },
     {
       "source": "/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-1931",
-      "destination": "/blog/shopify-one-page-checkout-kurulum-rehberi-2977",
+      "destination": "/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-one-page-checkout-kurulum-rehberi-donusum-etkisi-1931",
+      "destination": "/:lang/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7849",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3029",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3029",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3278",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3278",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eticaret-pdp-ux-tasarimi-otomasyonu-6976",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/eticaret-pdp-ux-tasarimi-otomasyonu-6976",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-6756",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-6756",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3667",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-ux-tasarimi-ve-otomasyonu-3667",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eticaret-pdp-ux-tasarimi-otomasyonu-4666",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/eticaret-pdp-ux-tasarimi-otomasyonu-4666",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-pdp-ux-tasarimi-ve-otomasyonu-9500",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-pdp-ux-tasarimi-ve-otomasyonu-9500",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7934",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-7934",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3620",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/eticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-3620",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-pdp-ux-tasarimi-otomasyonu-5261",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-pdp-ux-tasarimi-otomasyonu-5261",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-2097",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-2097",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-5513",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-5513",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-2761",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-2761",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-5064",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-5064",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-9596",
+      "destination": "/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/eticaret-urun-detay-sayfasi-pdp-ux-tasarimi-otomasyonu-9596",
+      "destination": "/:lang/blog/urunlerim-goruntuleniyor-ama-satilmiyor-ne-yapmaliyim",
+      "permanent": true
+    },
+    {
+      "source": "/blog/eticaret-performansini-artiran-seo-iyilestirme-kilavuzu",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/eticaret-performansini-artiran-seo-iyilestirme-kilavuzu",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-4405",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-4405",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5515",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5515",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-1972",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-1972",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7656",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7656",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-3860",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-3860",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-6418",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-6418",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9151",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9151",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9594",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9594",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2024",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2024",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9259",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9259",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5189",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5189",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5102",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-5102",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-4976",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-4976",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9046",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9046",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7289",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7289",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7344",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-7344",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2677",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2677",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-8461",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-8461",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2845",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-2845",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9970",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-rehberi-9970",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-7089",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-7089",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/core-web-vitals-lcp-cls-optimizasyonu-2888",
+      "destination": "/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/core-web-vitals-lcp-cls-optimizasyonu-2888",
+      "destination": "/:lang/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/:lang/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
       "permanent": true
     },
     {
       "source": "/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-8028",
-      "destination": "/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-8028",
+      "destination": "/:lang/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
       "permanent": true
     },
     {
       "source": "/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-8620",
-      "destination": "/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-8620",
+      "destination": "/:lang/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
       "permanent": true
     },
     {
       "source": "/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-7738",
-      "destination": "/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-7738",
+      "destination": "/:lang/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
       "permanent": true
     },
     {
       "source": "/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-6692",
-      "destination": "/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-6692",
+      "destination": "/:lang/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
       "permanent": true
     },
     {
       "source": "/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5176",
-      "destination": "/blog/e-ticaret-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5386",
+      "destination": "/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/e-ticarette-yapay-zeka-chatbot-entegrasyonu-satis-artisi-5176",
+      "destination": "/:lang/blog/web-sitelerinde-yapay-zeka-entegrasyonu-avantajlari",
+      "permanent": true
+    },
+    {
+      "source": "/blog/yapay-zeka-destekli-icerik-uretimi-urun-sayfasi-optimizasyonu",
+      "destination": "/blog/urun-icerik-otomasyonu-ile-seo-ve-donusumu-guclendirme",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/yapay-zeka-destekli-icerik-uretimi-urun-sayfasi-optimizasyonu",
+      "destination": "/:lang/blog/urun-icerik-otomasyonu-ile-seo-ve-donusumu-guclendirme",
+      "permanent": true
+    },
+    {
+      "source": "/blog/otomatik-stok-ve-siparis-yonetim-sistemleri-nasil-calisir",
+      "destination": "/blog/pazaryeri-entegrasyonu-ile-stok-yonetimi-rehberi",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/otomatik-stok-ve-siparis-yonetim-sistemleri-nasil-calisir",
+      "destination": "/:lang/blog/pazaryeri-entegrasyonu-ile-stok-yonetimi-rehberi",
+      "permanent": true
+    },
+    {
+      "source": "/blog/stok-entegrasyonu-ve-otomasyonla-eticaret-yonetimi-nasil-kurulur",
+      "destination": "/blog/pazaryeri-entegrasyonu-ile-stok-yonetimi-rehberi",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/stok-entegrasyonu-ve-otomasyonla-eticaret-yonetimi-nasil-kurulur",
+      "destination": "/:lang/blog/pazaryeri-entegrasyonu-ile-stok-yonetimi-rehberi",
+      "permanent": true
+    },
+    {
+      "source": "/:lang(en|ar)/blog/shopify-vs-ikas-turkey-2026",
+      "destination": "/:lang/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim",
       "permanent": true
     }
   ],
