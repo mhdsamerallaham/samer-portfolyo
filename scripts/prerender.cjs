@@ -43,9 +43,9 @@ const pages = {
     `
   },
   '': {
-    title: 'E-Ticaret Web Tasarım & Geliştirme Uzmanı | Samer',
-    description: 'Profesyonel e-ticaret web tasarım ve kurulum hizmetleri. Shopify & İKAS ile yüksek dönüşümlü online mağazanızı kurun. İstanbul e-ticaret uzmanı — Samer.',
-    keywords: 'e ticaret web tasarım, web tasarım, websitesi, shopify kurulumu türkiye, ikas e-ticaret sitesi, e-ticaret sitesi kurulumu, e-ticaret optimizasyon, shopify danışmanlık, samer allaham, e-ticaret büyüme uzmanı',
+    title: 'Samer | E-Ticaret Web Tasarım ve Yazılım, İstanbul',
+    description: 'İstanbul Fatih merkezli e-ticaret web tasarım, Shopify/İKAS kurulumu ve özel yazılım çözümleri. 90+ hız, +%35 dönüşüm. Ücretsiz mağaza analizi alın.',
+    keywords: 'e ticaret web tasarım, web tasarım, shopify kurulumu türkiye, ikas e-ticaret sitesi, fatih web tasarım, özel yazılım geliştirme, samer allaham',
     canonical: 'https://www.samer.life/',
     lang: 'tr',
     content: `
@@ -92,8 +92,8 @@ const pages = {
     `
   },
   'web-tasarim': {
-    title: 'Web Tasarım & Kurumsal Web Sitesi Yaptırma | Samer Allaham',
-    description: 'Profesyonel web tasarım ve modern web sitesi geliştirme hizmetleri. React & Next.js ile hızlı, SEO uyumlu, mobil odaklı kurumsal web sitesi tasarımı.',
+    title: 'Profesyonel Web Tasarım | Hızlı Kurumsal Site — Samer',
+    description: 'React ve Next.js ile 90+ hız skorlu, SEO uyumlu kurumsal web tasarım. Mobil öncelikli modern arayüzler, %100 kod mülkiyeti. Ücretsiz yol haritası alın.',
     keywords: 'web tasarım, web tasarım istanbul, profesyonel web tasarım, web sitesi yaptırma, kurumsal web tasarım, modern web tasarım, fatih web tasarım',
     canonical: 'https://www.samer.life/web-tasarim',
     lang: 'tr',
@@ -126,8 +126,8 @@ const pages = {
     `
   },
   'fatih-web-tasarim': {
-    title: 'Fatih Web Tasarım & E-Ticaret Kurulumu | Samer Allaham',
-    description: 'İstanbul Fatih bölgesinde profesyonel web tasarım, e-ticaret ve yazılım çözümleri. İşletmenizi dijitale taşıyan modern web sitesi projeleri.',
+    title: 'Fatih Web Tasarım & E-Ticaret | 5–15 Günde Yayında',
+    description: 'Fatih, Laleli ve İstanbul işletmeleri için mobil öncelikli web tasarım ve Shopify/İKAS e-ticaret kurulumu. Yüz yüze görüşme ve ücretsiz teklif alın.',
     keywords: 'fatih web tasarım, fatih web tasarım ajansı, istanbul fatih web tasarımcı, fatih e-ticaret kurulumu, fatih web sitesi yapanlar',
     canonical: 'https://www.samer.life/fatih-web-tasarim',
     lang: 'tr',
@@ -277,8 +277,8 @@ const pages = {
     content: `<h1>İletişim & Proje Teklif Formu</h1><p>E-ticaret mağazanızın dönüşüm oranlarını artırmak, stoklarınızı otomatikleştirmek ya da sıfırdan profesyonel bir mağaza kurmak istiyorsanız hemen iletişime geçin.</p>`
   },
   'hakkimda': {
-    title: 'Hakkımda — E-Ticaret & API Çözümleri Geliştiricisi | Samer Allaham',
-    description: 'Samer Allaham kimdir? E-ticaret platformları, API entegrasyonu, yapay zeka destekli içerik ve tam yığın web geliştirme konularındaki 5+ yıllık tecrübem ve yeteneklerim.',
+    title: 'Samer Allaham Kimdir? | Softinity Kurucusu & Mühendis',
+    description: 'Samer Allaham (Softinity) — İstanbul Fatih merkezli full-stack web tasarım, Shopify/İKAS e-ticaret ve yazılım mühendisi. 5+ yıl deneyim, 4.9/5 puan.',
     keywords: 'samer allaham kimdir, e-ticaret geliştirici, shopify uzmanı, ikas uzmanı, full stack developer',
     canonical: 'https://www.samer.life/hakkimda',
     lang: 'tr',
@@ -421,8 +421,8 @@ const pages = {
   // ENGLISH PAGES (Prefix /en)
   // ==========================================
   'en': {
-    title: 'E-Commerce Developer & Shopify Expert Turkey | Samer Allaham',
-    description: 'I build high-performance Shopify and İKAS e-commerce stores. Conversion Rate Optimization (CRO), automated inventory APIs, and AI-powered product listing copy. Meet your e-commerce partner, Samer Allaham.',
+    title: 'Samer | E-Commerce Web Design & Software, Istanbul',
+    description: 'Istanbul full-stack e-commerce web design, Shopify/İKAS development, and custom web software. 90+ mobile speed and +35% CR lift. Request a free audit.',
     keywords: 'e-commerce developer Istanbul, Shopify expert Turkey, hire shopify developer, ecommerce website setup, conversion rate optimization, api integration developer',
     canonical: 'https://www.samer.life/en',
     lang: 'en',
@@ -527,8 +527,8 @@ const pages = {
     content: `<h1>Get in Touch</h1><p>Request a quote or get a free audit for your current store setup.</p>`
   },
   'en/web-development': {
-    title: 'Web Development Services | React & Next.js Expert — Samer',
-    description: 'Custom React and Next.js web development services. Ultra-fast, responsive, and SEO-friendly corporate web solutions.',
+    title: 'Web Development Istanbul | React, Next.js & API — Samer',
+    description: 'Custom React, Next.js, and Node.js web development in Istanbul. 90+ Core Web Vitals, clean SEO architecture, and 100% code ownership. Request a quote.',
     keywords: 'web development, react developer, next.js expert, custom web software',
     canonical: 'https://www.samer.life/en/web-development',
     lang: 'en',
@@ -589,7 +589,7 @@ const pages = {
   'en/services/generative-engine-optimization': {
     title: 'Generative Engine Optimization (GEO) & AI Search | Samer Allaham',
     description: 'Scale brand visibility across Gemini, ChatGPT, Perplexity & SearchGPT. Neural entity audits, Schema Knowledge Graphs, and AI citation strategies.',
-    keywords: 'generative engine optimization, GEO services, AI search optimization, ChatGPT SEO, Perplexity SEO, web development, mobile app development, Samer Allaham',
+    keywords: 'generative engine optimization, GEO services, AI search optimization, ChatGPT SEO, Perplexity SEO, web development, Samer Allaham',
     canonical: 'https://www.samer.life/en/services/generative-engine-optimization',
     lang: 'en',
     content: `

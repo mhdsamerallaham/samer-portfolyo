@@ -9,11 +9,11 @@ import { getLanguageUrl } from '../utils/navigation';
 const routeSEOMap = {
   // ── TURKISH ROUTES ──────────────────────────────────
   '/': {
-    title: 'Fatih Web Tasarım & E-Ticaret | Shopify & İKAS — Samer',
+    title: 'Samer | E-Ticaret Web Tasarım ve Yazılım, İstanbul',
     description:
-      'Fatih & İstanbul profesyonel web tasarım, e-ticaret kurulumu ve mobil uygulama. Shopify & İKAS uzmanı Samer ile satışlarınızı katlayın. Ücretsiz analiz.',
+      'İstanbul Fatih merkezli e-ticaret web tasarım, Shopify/İKAS kurulumu ve özel yazılım çözümleri. 90+ hız, +%35 dönüşüm. Ücretsiz mağaza analizi alın.',
     keywords:
-      'fatih web tasarım, fatih web yazılım ajansı, fatih e-ticaret yazılımı, fatih yazılım firmaları, e ticaret web tasarım, shopify site kurulumu, ikas e-ticaret sitesi, web tasarım istanbul, profesyonel web tasarım',
+      'e ticaret web tasarım, web tasarım istanbul, fatih web tasarım, shopify site kurulumu, ikas e-ticaret sitesi, özel yazılım geliştirme, samer allaham',
   },
   '/hizmetler': {
     title: 'Web Tasarım & E-Ticaret Websitesi Hizmetleri',
@@ -23,11 +23,11 @@ const routeSEOMap = {
       'web tasarım hizmetleri, e ticaret web tasarım, websitesi kurulumu, shopify hizmetleri, ikas kurulum, e-ticaret optimizasyon',
   },
   '/web-tasarim': {
-    title: 'Web Tasarım & Kurumsal Web Sitesi Yaptırma | Samer Allaham',
+    title: 'Profesyonel Web Tasarım | Hızlı Kurumsal Site — Samer',
     description:
-      'Profesyonel web tasarım ve modern web sitesi geliştirme hizmetleri. React & Next.js ile hızlı, SEO uyumlu, mobil odaklı kurumsal web sitesi tasarımı.',
+      'React ve Next.js ile 90+ hız skorlu, SEO uyumlu kurumsal web tasarım. Mobil öncelikli modern arayüzler, %100 kod mülkiyeti. Ücretsiz yol haritası alın.',
     keywords:
-      'web tasarım, web tasarım istanbul, profesyonel web tasarım, web sitesi yaptırma, kurumsal web tasarım, modern web tasarım, fatih web tasarım',
+      'web tasarım, web tasarım istanbul, profesyonel web tasarım, web sitesi yaptırma, kurumsal web tasarım, modern web tasarım',
   },
   '/istanbul-web-tasarim': {
     title: 'İstanbul Web Tasarım Ajansı & Uzmanı | Samer Allaham',
@@ -37,18 +37,18 @@ const routeSEOMap = {
       'istanbul web tasarım, istanbul web tasarım ajansı, istanbul web sitesi yapan şirketler, profesyonel web tasarım istanbul, freelance web tasarımcı istanbul',
   },
   '/fatih-web-tasarim': {
-    title: 'Fatih Web Tasarım & Yazılım Ajansı | E-Ticaret — Samer',
+    title: 'Fatih Web Tasarım & E-Ticaret | 5–15 Günde Yayında',
     description:
-      'Fatih İstanbul web tasarım, e-ticaret yazılımı ve mobil uygulama geliştirme. Toptan & ihracat işletmeleri için dönüşüm odaklı dijital çözümler.',
+      'Fatih, Laleli ve İstanbul işletmeleri için mobil öncelikli web tasarım ve Shopify/İKAS e-ticaret kurulumu. Yüz yüze görüşme ve ücretsiz teklif alın.',
     keywords:
-      'fatih web tasarım, fatih web yazılım ajansı, fatih mobil uygulama geliştirme, fatih e-ticaret yazılımı, fatih yazılım firmaları, istanbul fatih web tasarımcı, fatih e-ticaret kurulumu',
+      'fatih web tasarım, fatih web tasarım ajansı, istanbul fatih web tasarımcı, fatih e-ticaret kurulumu, fatih web sitesi yapanlar',
   },
   '/e-ticaret-web-tasarim': {
-    title: 'E-Ticaret Web Tasarım | Online Mağaza Kurulumu — Samer',
+    title: 'E-Ticaret Web Tasarım | Shopify, İKAS & WooCommerce',
     description:
-      'E-ticaret web tasarım hizmetleri. Shopify & İKAS ile satış yapan, mobil uyumlu ve SEO dostu online mağaza websitesi tasarımı. Samer Allaham.',
+      'Özel tasarım e-ticaret sitesi, mobil öncelikli UX ve 90+ hız performansı. Shopify, İKAS ve WooCommerce ile 5–15 günde yayında. Ücretsiz teklif alın.',
     keywords:
-      'e ticaret web tasarım, e-ticaret web tasarım, online mağaza tasarımı, e-ticaret websitesi, shopify web tasarım, ikas web tasarım',
+      'e ticaret web tasarım, e-ticaret web tasarımı, e-ticaret sitesi tasarımı, özel tasarım e ticaret sitesi, e-ticaret web tasarım firması, shopify web tasarım, ikas web tasarım',
   },
   '/web-sitesi-gelistirme': {
     title: 'Web Sitesi Geliştirme | React & Next.js — Samer',
@@ -121,11 +121,11 @@ const routeSEOMap = {
       'e-ticaret blog, shopify rehber, ikas rehber, e-ticaret satış artırma, sepet terk, dönüşüm oranı',
   },
   '/hakkimda': {
-    title: 'Hakkımda | E-Ticaret & Web Tasarım Uzmanı — Samer',
+    title: 'Samer Allaham Kimdir? | Softinity Kurucusu & Mühendis',
     description:
-      'İstanbul Fatih merkezli e-ticaret sistemleri ve full-stack yazılım mühendisi Samer Allaham. Shopify, İKAS ve modern web mimarileri uzmanlığı.',
+      'Samer Allaham (Softinity) — İstanbul Fatih merkezli full-stack web tasarım, Shopify/İKAS e-ticaret ve yazılım mühendisi. 5+ yıl deneyim, 4.9/5 puan.',
     keywords:
-      'samer allaham kim, e-ticaret uzmanı türkiye, shopify geliştirici türkiye, ikas uzmanı, fatih yazılımcı',
+      'samer allaham kim, samer nedir, softinity, e-ticaret uzmanı türkiye, shopify geliştirici istanbul, fatih yazılımcı',
   },
   '/iletisim': {
     title: 'İletişim — Ücretsiz E-Ticaret Analizi',
@@ -137,11 +137,11 @@ const routeSEOMap = {
 
   // ── ENGLISH ROUTES ──────────────────────────────────
   '/en': {
-    title: 'Web Design & E-Commerce Expert | Shopify & İKAS — Samer',
+    title: 'Samer | E-Commerce Web Design & Software, Istanbul',
     description:
-      'Fatih & Istanbul web design, mobile app development, and Shopify & İKAS e-commerce setup. High-converting digital solutions by Samer Allaham.',
+      'Istanbul full-stack e-commerce web design, Shopify/İKAS development, and custom web software. 90+ mobile speed and +35% CR lift. Request a free audit.',
     keywords:
-      'shopify expert turkey, ikas ecommerce setup, ecommerce web design istanbul, shopify store setup turkey, web design expert istanbul',
+      'ecommerce web design istanbul, shopify expert turkey, ikas ecommerce setup, custom web software istanbul, samer allaham',
   },
   '/en/services': {
     title: 'E-Commerce & Web Design Services | Shopify & İKAS — Samer',
@@ -165,11 +165,11 @@ const routeSEOMap = {
       'istanbul web design, istanbul web design agency, professional web design istanbul, freelance web designer istanbul',
   },
   '/en/fatih-web-design': {
-    title: 'Fatih Istanbul Web Design Agency & Software | Samer Allaham',
+    title: 'Fatih Istanbul Web Design & E-Commerce | Samer',
     description:
-      'Web design, e-commerce software & mobile app development in Fatih, Istanbul. High-converting digital solutions for wholesalers and export brands.',
+      'Face-to-face web design and Shopify/İKAS e-commerce development in Fatih, Istanbul. Multilingual TR/EN/AR sites for wholesalers & brands. Free quote.',
     keywords:
-      'fatih istanbul web design, fatih web design agency, fatih mobile app development, fatih ecommerce software, istanbul web design fatih, ecommerce setup fatih istanbul',
+      'fatih istanbul web design, fatih web design agency, fatih ecommerce software, istanbul web design fatih, ecommerce setup fatih istanbul',
   },
   '/en/ecommerce-web-design': {
     title: 'E-Commerce Web Design | Shopify & İKAS Online Store — Samer',
@@ -214,11 +214,11 @@ const routeSEOMap = {
       'monthly ecommerce management, shopify maintenance, ikas management, ecommerce consulting monthly',
   },
   '/en/web-development': {
-    title: 'Shopify & E-Commerce Web Development | React — Samer',
+    title: 'Web Development Istanbul | React, Next.js & API — Samer',
     description:
-      'Custom e-commerce web development with React & Next.js. Fast, SEO-optimized, and conversion-focused online stores and corporate websites in Turkey.',
+      'Custom React, Next.js, and Node.js web development in Istanbul. 90+ Core Web Vitals, clean SEO architecture, and 100% code ownership. Request a quote.',
     keywords:
-      'ecommerce web development turkey, react developer turkey, next.js ecommerce, custom web development istanbul, shopify developer react',
+      'web development istanbul, react developer turkey, next.js web development, custom web development istanbul, shopify developer react',
   },
   '/en/custom-software': {
     title: 'Custom E-Commerce Software Development | Full-Stack — Samer',
@@ -272,9 +272,9 @@ const routeSEOMap = {
 
   // ── ARABIC ROUTES ──────────────────────────────────
   '/ar': {
-    title: 'تصميم مواقع ومتاجر إلكترونية | شوبيفاي وإيكاس — سامر',
+    title: 'سامر | تصميم متاجر إلكترونية ومواقع ويب، إسطنبول',
     description:
-      'تصميم مواقع ويب ومتاجر شوبيفاي وإيكاس الاحترافية وتطبيقات الهاتف في إسطنبول الفاتح. حلول لزيادة المبيعات والتحويل مع سامر اللحام.',
+      'تصميم مواقع ومتاجر شوبيفاي وإيكاس وبرمجيات ويب مخصصة في إسطنبول الفاتح. سرعة 90+ ورفع معدل التحويل بنسبة 35%. احصل على تحليل مجاني لمتجرك اليوم.',
     keywords:
       'تصميم متجر شوبيفاي تركيا, خبير إيكاس, برمجة متجر الكتروني, تصميم مواقع تجارة إلكترونية, سامر اللحام',
   },
@@ -559,7 +559,7 @@ const serviceFAQs = {
   '/fatih-web-tasarim': [
     {
       q: 'Fatih bölgesindeki işletmelere ne tür web tasarım ve yazılım çözümleri sunuyorsunuz?',
-      a: 'Fatih\'teki toptan, ihracat ve perakende işletmeleri için özel web tasarım, e-ticaret yazılımı ve mobil uygulama geliştirme hizmetleri sunuyoruz. Shopify, İKAS ve React tabanlı çözümlerle dijital dönüşümü hızlandırıyoruz.',
+      a: 'Fatih\'teki toptan, ihracat ve perakende işletmeleri için özel web tasarım, Shopify/İKAS e-ticaret yazılımı ve çok dilli (TR/EN/AR) kurumsal web çözümleri sunuyoruz.',
     },
     {
       q: 'Fatih bölgesindeki e-ticaret markalarına ne tür özel yazılım çözümleri sunuyorsunuz?',
@@ -581,7 +581,7 @@ const serviceFAQs = {
   '/istanbul-web-tasarim': [
     {
       q: 'İstanbul\'da web tasarım ve e-ticaret hizmeti alabilir miyim?',
-      a: 'Evet, İstanbul genelinde ve özellikle Fatih, Beyoğlu, Şişli gibi ilçelerde faaliyet gösteren işletmelere web tasarım, e-ticaret kurulumu ve mobil uygulama geliştirme hizmetleri sunuyoruz.',
+      a: 'Evet, İstanbul genelinde ve özellikle Fatih, Beyoğlu, Şişli gibi ilçelerde faaliyet gösteren işletmelere web tasarım, e-ticaret kurulumu ve özel web yazılımı hizmetleri sunuyoruz.',
     },
     {
       q: 'İstanbul web tasarım hizmetleri neleri kapsar?',
@@ -595,7 +595,7 @@ const serviceFAQs = {
   '/en/fatih-web-design': [
     {
       q: 'What web design and software services do you offer to businesses in Fatih, Istanbul?',
-      a: 'We offer custom web design, e-commerce software (Shopify/İKAS), and mobile app development for wholesale, export, and retail businesses in Fatih, Istanbul. Our conversion-driven solutions help local businesses grow digitally.',
+      a: 'We offer custom web design, e-commerce software (Shopify/İKAS), and multilingual corporate websites for wholesale, export, and retail businesses in Fatih, Istanbul.',
     },
     {
       q: 'What type of e-commerce solutions do you offer to brands in the Fatih district?',
@@ -666,7 +666,7 @@ const personProfessionalServiceSchema = {
   url: 'https://www.samer.life',
   image: 'https://www.samer.life/avatar.jpeg',
   jobTitle: 'Web Tasarım, E-Ticaret & Yazılım Geliştirme Uzmanı',
-  description: 'Fatih, İstanbul merkezli profesyonel web tasarım, e-ticaret yazılımı ve mobil uygulama geliştirme uzmanı. AIO Coffee, Nourla ve Taam Club gibi markaların dijital büyümesine katkı sağlamıştır.',
+  description: 'Fatih, İstanbul merkezli profesyonel web tasarım, e-ticaret yazılımı ve özel web sistemleri mühendisi (Softinity). AIO Coffee, Nourla ve Taam Club gibi markaların dijital büyümesine katkı sağlamıştır.',
   telephone: '+905394611684',
   email: 'samerallaham3@gmail.com',
   address: {
@@ -704,7 +704,6 @@ const personProfessionalServiceSchema = {
   knowsAbout: [
     'Fatih Web Tasarım',
     'Fatih Web Yazılım Ajansı',
-    'Fatih Mobil Uygulama Geliştirme',
     'Fatih E-Ticaret Yazılımı',
     { '@type': 'Specialty', name: 'Shopify', sameAs: 'https://www.wikidata.org/wiki/Q7521342' },
     { '@type': 'Specialty', name: 'E-Commerce', sameAs: 'https://www.wikidata.org/wiki/Q484847' },
@@ -909,7 +908,7 @@ function buildLocalBusinessSchema(pathname) {
       itemListElement: [
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fatih Web Tasarım', url: 'https://www.samer.life/fatih-web-tasarim' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fatih E-Ticaret Yazılımı', url: 'https://www.samer.life/eticaret-site-kurulumu' } },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fatih Mobil Uygulama Geliştirme', url: 'https://www.samer.life/ozel-yazilim-gelistirme' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fatih Özel Web Yazılımı & API', url: 'https://www.samer.life/ozel-yazilim-gelistirme' } },
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Fatih Web Yazılım Ajansı', url: 'https://www.samer.life/web-tasarim' } }
       ]
     },
