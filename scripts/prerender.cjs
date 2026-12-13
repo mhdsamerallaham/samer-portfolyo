@@ -26,6 +26,7 @@ const pages = {
     keywords: 'autoseo, seo dashboard, ai budget manager',
     canonical: 'https://www.samer.life/admin/seo',
     lang: 'tr',
+    noindex: true,
     content: `
       <h1>AutoSEO & AI Bütçe Yönetim Paneli</h1>
       <p>Google Search Console fırsatları, teknik SEO denetimi ve yapay zeka bütçe yönetim arayüzü.</p>
@@ -37,6 +38,7 @@ const pages = {
     keywords: 'autoseo, seo dashboard, ai budget manager',
     canonical: 'https://www.samer.life/seo-dashboard',
     lang: 'tr',
+    noindex: true,
     content: `
       <h1>AutoSEO & AI Bütçe Yönetim Paneli</h1>
       <p>Google Search Console fırsatları, teknik SEO denetimi ve yapay zeka bütçe yönetim arayüzü.</p>
@@ -250,14 +252,28 @@ const pages = {
     `
   },
   'aylik-yonetim': {
-    title: 'Aylık E-Ticaret Yönetimi',
-    description: 'E-ticaret sitenizin aylık yönetimi: ürün güncellemeleri, kampanya yönetimi, teknik bakım ve SEO raporlamaları.',
+    title: 'Aylık E-Ticaret Yönetimi & Teknik Bakım | Samer',
+    description: 'E-ticaret sitenizin aylık teknik yönetimi: Shopify ve İKAS bakım, kampanya ve indirim kurgusu, hız izleme, SEO raporlama ve ürün güncellemeleri.',
     keywords: 'aylık e-ticaret yönetimi, shopify bakım, ikas yönetim, e-ticaret danışmanlık aylık',
     canonical: 'https://www.samer.life/aylik-yonetim',
     lang: 'tr',
     content: `
-      <h1>Aylık E-Ticaret Yönetimi</h1>
-      <p>Sitenizin aylık yönetimini, bakımını ve raporlamasını bana devrederek işinizi büyütmeye odaklanabilirsiniz.</p>
+      <h1>Aylık E-Ticaret Yönetimi & Sürekli Teknik Destek</h1>
+      <p>Shopify, İKAS ve WooCommerce mağazanızın teknik bakımını, kampanya hazırlıklarını, hız izlemesini ve aylık SEO optimizasyonunu bana devrederek büyüme ve pazarlamaya odaklanın.</p>
+      <h2>Aylık Yönetim Kapsamı</h2>
+      <ul>
+        <li><strong>Core Web Vitals & Hız İzleme:</strong> LCP, CLS ve INP metriklerinin aylık takibi, yeni eklenen eklenti ve görsellerin optimize edilmesi.</li>
+        <li><strong>Kampanya & Banner Yönetimi:</strong> Özel gün, sezon indirimi, kupon kodu ve açılış sayfası kurgularının zamanında yayına alınması.</li>
+        <li><strong>Ürün & Katalog Güncellemeleri:</strong> Yeni ürün yükleme, varyant/stok kontrolü, SEO uyumlu başlık ve meta güncellemeleri.</li>
+        <li><strong>Aylık Search Console & Dönüşüm Raporu:</strong> Organik tıklama, sepet terk oranı ve gelir katkısının şeffaf raporlanması.</li>
+      </ul>
+      <h2>İlgili Hizmetler ve Rehberler</h2>
+      <ul>
+        <li><a href="/e-ticaret-web-tasarim">E-Ticaret Web Tasarım Hizmeti</a></li>
+        <li><a href="/eticaret-optimizasyon">E-Ticaret Hız & Dönüşüm (CRO) Optimizasyonu</a></li>
+        <li><a href="/stok-ve-depo-sistemi">Stok ve Depo Entegrasyon Otomasyonu</a></li>
+        <li><a href="/iletisim?service=aylik-yonetim">Aylık Yönetim Teklifi Alın</a></li>
+      </ul>
     `
   },
   'hizmetler': {
@@ -266,7 +282,19 @@ const pages = {
     keywords: 'e-ticaret hizmetleri, shopify kurulum, ikas hız optimizasyon, stok entegrasyonu, yapay zeka e-ticaret, web yazılım, api geliştirme',
     canonical: 'https://www.samer.life/hizmetler',
     lang: 'tr',
-    content: `<h1>E-Ticaret & Yazılım Çözümleri Hizmetlerim</h1><p>Samer Allaham olarak, e-ticaret mağazanızın satış performansını artıracak ve iş süreçlerinizi otomatikleştirecek profesyonel teknik çözümler geliştiriyorum.</p>`
+    content: `
+      <h1>E-Ticaret, Web Tasarım & Özel Yazılım Hizmetleri</h1>
+      <p>İstanbul Fatih merkezli olarak markalar ve KOBİ'ler için uçtan uca dijital sistemler inşa ediyorum: satış odaklı e-ticaret mağazaları, kurumsal web siteleri, pazaryeri/ERP stok otomasyonu ve yapay zeka destekli büyüme çözümleri.</p>
+      <h2>Temel Hizmet Alanları</h2>
+      <ul>
+        <li><a href="/e-ticaret-web-tasarim"><strong>E-Ticaret Web Tasarım:</strong></a> Shopify, İKAS ve WooCommerce üzerinde özel arayüz tasarımı, mobil öncelikli UX ve 90+ hız performansı.</li>
+        <li><a href="/eticaret-site-kurulumu"><strong>E-Ticaret Site Kurulumu:</strong></a> PayTR/iyzico ödeme, kargo, fatura ve pazaryeri bağlantılarıyla 5–15 günde anahtar teslim mağaza.</li>
+        <li><a href="/eticaret-optimizasyon"><strong>Dönüşüm & Hız Optimizasyonu (CRO):</strong></a> Core Web Vitals iyileştirme, tek sayfa ödeme ve sepet terk oranını düşüren teknik güncellemeler.</li>
+        <li><a href="/web-tasarim"><strong>Kurumsal Web Tasarım:</strong></a> React ve Next.js ile yüksek hızlı, SEO ve GEO uyumlu kurumsal vitrinler.</li>
+        <li><a href="/stok-ve-depo-sistemi"><strong>Stok & API Entegrasyonu:</strong></a> Trendyol, Hepsiburada, Amazon ve ERP sistemleri arasında anlık çift yönlü stok senkronizasyonu.</li>
+        <li><a href="/yapay-zeka-cozumleri"><strong>Yapay Zeka & GEO Çözümleri:</strong></a> AI ürün görselleri, chatbot entegrasyonu ve yapay zeka arama motoru görünürlüğü.</li>
+      </ul>
+    `
   },
   'iletisim': {
     title: 'İletişim & Ücretsiz E-Ticaret Analizi | Samer Allaham',
@@ -274,7 +302,7 @@ const pages = {
     keywords: 'e-ticaret danışmanlık iletişim, shopify teklif al, ikas entegrasyon fiyat, samer allaham iletişim',
     canonical: 'https://www.samer.life/iletisim',
     lang: 'tr',
-    content: `<h1>İletişim & Proje Teklif Formu</h1><p>E-ticaret mağazanızın dönüşüm oranlarını artırmak, stoklarınızı otomatikleştirmek ya da sıfırdan profesyonel bir mağaza kurmak istiyorsanız hemen iletişime geçin.</p>`
+    content: `<h1>İletişim & Proje Teklif Formu</h1><p>İstanbul Fatih merkezli ofisimde yüz yüze veya online görüşmeyle e-ticaret web tasarım, Shopify/İKAS kurulumu, hız optimizasyonu ve özel yazılım projelerinizi planlayalım. Formu doldurun veya WhatsApp üzerinden doğrudan ulaşın.</p>`
   },
   'hakkimda': {
     title: 'Samer Allaham Kimdir? | Softinity Kurucusu & Mühendis',
@@ -282,7 +310,7 @@ const pages = {
     keywords: 'samer allaham kimdir, e-ticaret geliştirici, shopify uzmanı, ikas uzmanı, full stack developer',
     canonical: 'https://www.samer.life/hakkimda',
     lang: 'tr',
-    content: `<h1>Samer Allaham Hakkında</h1><p>Merhaba, ben Samer Allaham. 5 yılı aşkın süredir e-ticaret ekosisteminde yazılımlar ve entegrasyonlar geliştiren bir tam yığın (full-stack) geliştiriciyim.</p>`
+    content: `<h1>Samer Allaham Hakkında — Softinity Kurucusu</h1><p>Merhaba, ben Samer Allaham. İstanbul Fatih merkezli full-stack yazılım geliştirici ve e-ticaret sistem mimarıyım. 5 yılı aşkın süredir işletmeler için Shopify, İKAS, React, Next.js, Node.js ve yapay zeka teknolojileriyle yüksek hızlı, satış odaklı dijital sistemler kuruyorum.</p>`
   },
   'basari-hikayeleri': {
     title: 'Müşteri Başarı Hikayeleri & Vaka Analizleri | Samer Allaham',
@@ -290,7 +318,17 @@ const pages = {
     keywords: 'e-ticaret başarı hikayeleri, shopify vaka analizi, dönüşüm oranı artırma örnekleri, ikas hız geliştirme',
     canonical: 'https://www.samer.life/basari-hikayeleri',
     lang: 'tr',
-    content: `<h1>Müşteri Başarı Hikayeleri</h1><p>Birlikte çalıştığımız e-ticaret markalarının elde ettiği somut ve doğrulanabilir başarı metriklerinden bazıları.</p>`
+    content: `
+      <h1>Müşteri Başarı Hikayeleri & E-Ticaret Vaka Analizleri</h1>
+      <p>Shopify, İKAS ve özel yazılım projelerinde müşterilerimizle birlikte elde ettiğimiz doğrulanabilir hız, dönüşüm oranı (CR) ve operasyonel otomasyon sonuçları.</p>
+      <h2>Öne Çıkan Vaka Analizleri</h2>
+      <ul>
+        <li><strong>AIO Coffee — Checkout & Hız Optimizasyonu:</strong> Tek sayfa ödeme kurgusu ve mobil LCP iyileştirmesi ile dönüşüm oranında +%35 artış.</li>
+        <li><strong>İstanbul Moda Butiği — İKAS Geçişi & Performans:</strong> WordPress'ten İKAS altyapısına sıfır trafik kaybıyla geçiş; PageSpeed mobil skoru 45'ten 98'e, açılış hızı 1.1 saniyeye indi.</li>
+        <li><strong>Global Perakende Markası — Çok Kanallı Stok Senkronizasyonu:</strong> Shopify, Trendyol ve ERP arasında sub-100ms API senkronizasyonu ile stok hatası kaynaklı iptal ve cezalar sıfırlandı.</li>
+      </ul>
+      <p><a href="/e-ticaret-web-tasarim">E-Ticaret Web Tasarım Hizmetini İncele</a> · <a href="/iletisim">Ücretsiz Mağaza Analizi İste</a></p>
+    `
   },
   'blog': {
     title: 'E-Ticaret Blogu, Shopify & İKAS Satış Artırma Rehberleri',
@@ -298,7 +336,19 @@ const pages = {
     keywords: 'e-ticaret blogu, shopify rehberi, ikas rehber, e-ticaret seo, sayfa hızı artırma, sepet terki önleme',
     canonical: 'https://www.samer.life/blog',
     lang: 'tr',
-    content: `<h1>E-Ticaret & Satış Artırma Blogu</h1><p>E-ticaret mağazanızda dönüşüm oranlarını (CRO) yükseltmek ve SEO sıralamalarınızı geliştirmek için rehber yazılarım.</p>`
+    content: `
+      <h1>E-Ticaret, Shopify, İKAS & Teknik SEO Blogu</h1>
+      <p>Gerçek mağaza verilerine ve mühendislik deneyimine dayanan kapsamlı rehberler: platform karşılaştırmaları, Core Web Vitals hızlandırma, yapısal veri (JSON-LD) ve dönüşüm oranı optimizasyonu.</p>
+      <h2>Öne Çıkan Pillar Rehberler</h2>
+      <ul>
+        <li><a href="/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim">Shopify mı İKAS mı? Türkiye İçin Kapsamlı 2026 Karşılaştırması</a></li>
+        <li><a href="/blog/e-ticaret-web-tasarim-rehberi-2026">E-Ticaret Web Tasarım Rehberi 2026</a></li>
+        <li><a href="/blog/ikastan-shopifya-gecis-rehberi">İKAS'tan Shopify'a Sıfır Trafik Kaybıyla Geçiş Rehberi</a></li>
+        <li><a href="/blog/e-ticaret-structured-data-schema-rehberi">E-Ticaret Structured Data (Schema.org / JSON-LD) Rehberi</a></li>
+        <li><a href="/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari">E-Ticarette 90+ Core Web Vitals Hız ve Performans İpuçları</a></li>
+        <li><a href="/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne">Sepete Ekleniyor Ama Satılmıyor: Checkout Optimizasyonu</a></li>
+      </ul>
+    `
   },
   'web-sitesi-gelistirme': {
     title: 'Web Sitesi Geliştirme İstanbul | Modern React & Next.js — Samer',
@@ -444,12 +494,103 @@ const pages = {
     `
   },
   'en/services': {
-    title: 'E-Commerce Custom Development Services | Samer Allaham',
-    description: 'Explore Shopify setup, conversion rate optimization (CRO), custom API integrations, and AI product listing copy options designed to grow your business.',
-    keywords: 'shopify services turkey, speed optimization shopify, inventory api development, headless commerce services',
+    title: 'E-Commerce & Web Development Services | Samer Allaham',
+    description: 'Shopify and İKAS store setup, conversion rate optimization (CRO), React/Next.js web development, inventory API automation, and AI solutions in Istanbul.',
+    keywords: 'shopify services turkey, speed optimization shopify, inventory api development, web development istanbul',
     canonical: 'https://www.samer.life/en/services',
     lang: 'en',
-    content: `<h1>E-Commerce Development Services</h1><p>Engineered technical solutions designed to scale your store operations and boost checkouts.</p>`
+    content: `
+      <h1>E-Commerce, Web Design & Custom Software Services</h1>
+      <p>Based in Fatih, Istanbul, I build fast, conversion-focused digital systems for brands and SMEs: custom Shopify and İKAS e-commerce stores, React/Next.js corporate websites, multichannel ERP/marketplace inventory automation, and AI integrations.</p>
+      <h2>Core Services</h2>
+      <ul>
+        <li><a href="/en/ecommerce-web-design"><strong>E-Commerce Web Design:</strong></a> Bespoke mobile-first storefronts on Shopify, İKAS, and WooCommerce engineered for 90+ Core Web Vitals.</li>
+        <li><a href="/en/ecommerce-setup"><strong>Shopify &amp; İKAS Setup:</strong></a> End-to-end store launch with Stripe, PayTR, iyzico, shipping, and technical SEO in 5–15 days.</li>
+        <li><a href="/en/ecommerce-optimization"><strong>Speed &amp; Conversion Optimization (CRO):</strong></a> Sub-1.1s LCP tuning, one-page checkout flows, and structured data.</li>
+        <li><a href="/en/web-development"><strong>Web Development (React &amp; Next.js):</strong></a> High-speed corporate websites and custom web applications with 100% code ownership.</li>
+        <li><a href="/en/inventory-stock-automation"><strong>Stock &amp; Inventory API Automation:</strong></a> Real-time webhook sync between Shopify, Trendyol, Hepsiburada, and ERP systems.</li>
+        <li><a href="/en/ai-solutions"><strong>AI &amp; GEO Optimization:</strong></a> AI product visuals, GPT chatbots, and Generative Engine Optimization.</li>
+      </ul>
+    `
+  },
+  'en/web-design': {
+    title: 'Professional Web Design Istanbul | Fast Corporate Sites — Samer',
+    description: 'Modern, mobile-first corporate web design built with React and Next.js. 90+ PageSpeed, technical SEO architecture, and 100% code ownership. Get a quote.',
+    keywords: 'web design istanbul, corporate web design, responsive web design turkey, react web designer',
+    canonical: 'https://www.samer.life/en/web-design',
+    lang: 'en',
+    content: `
+      <h1>Professional Web Design &amp; Corporate Websites</h1>
+      <p>I design and engineer modern, mobile-first websites using React and Next.js for businesses that demand sub-second speed, clean technical SEO, and measurable lead generation.</p>
+      <h2>What Is Included in Every Web Design Project</h2>
+      <ul>
+        <li><strong>Mobile-First UX &amp; Brand Identity:</strong> Custom responsive layouts crafted for phones, tablets, and desktops without bloated templates.</li>
+        <li><strong>90+ Core Web Vitals Performance:</strong> Optimized images, zero render-blocking bloat, and clean semantic HTML for Google and AI search engines.</li>
+        <li><strong>Technical SEO &amp; Structured Data:</strong> Proper heading hierarchy, JSON-LD schemas, multilingual hreflang support (TR/EN/AR), and sitemap automation.</li>
+        <li><strong>100% Code Ownership:</strong> Clean repository handoff, analytics setup, and post-launch technical support.</li>
+      </ul>
+      <p><a href="/en/ecommerce-web-design">Explore E-Commerce Web Design</a> · <a href="/en/case-studies">View Client Results</a> · <a href="/en/contact">Request a Quote</a></p>
+    `
+  },
+  'en/istanbul-web-design': {
+    title: 'Istanbul Web Design & E-Commerce Specialist | Samer Allaham',
+    description: 'Istanbul web design and Shopify/İKAS e-commerce development. Fast, SEO-ready corporate sites and online stores delivered in 5–15 days. Free consultation.',
+    keywords: 'istanbul web design, web designer istanbul, ecommerce web design istanbul, freelance web developer istanbul',
+    canonical: 'https://www.samer.life/en/istanbul-web-design',
+    lang: 'en',
+    content: `
+      <h1>Istanbul Web Design &amp; E-Commerce Development</h1>
+      <p>Working directly with brands, exporters, and local businesses across Istanbul, I deliver high-converting websites and Shopify/İKAS e-commerce stores engineered for Google visibility and fast mobile checkouts.</p>
+      <h2>Why Istanbul Businesses Work Directly With Samer</h2>
+      <ul>
+        <li><strong>Direct Senior Engineering:</strong> Work directly with the full-stack developer—no agency handoffs or bloated monthly lock-ins.</li>
+        <li><strong>Multilingual Ready (TR, EN, AR):</strong> Ideal for Istanbul tourism, textile, wholesale, and export companies targeting international buyers.</li>
+        <li><strong>Proven Speed &amp; Conversion Gains:</strong> Documented +35% checkout conversion lift and 90+ mobile PageSpeed scores.</li>
+      </ul>
+      <p><a href="/en/fatih-web-design">Fatih Web Design</a> · <a href="/en/ecommerce-web-design">E-Commerce Web Design</a> · <a href="/en/contact">Book a Consultation</a></p>
+    `
+  },
+  'en/fatih-web-design': {
+    title: 'Fatih Web Design & E-Commerce | Launch in 5–15 Days — Samer',
+    description: 'Local web design and Shopify/İKAS e-commerce development in Fatih & Laleli, Istanbul. Multilingual TR/EN/AR sites, face-to-face meetings, free quote.',
+    keywords: 'fatih web design, laleli web design, fatih ecommerce developer, web design fatih istanbul',
+    canonical: 'https://www.samer.life/en/fatih-web-design',
+    lang: 'en',
+    content: `
+      <h1>Fatih Web Design &amp; E-Commerce Development (Istanbul)</h1>
+      <p>Located in Fatih, Istanbul, I help textile wholesalers in Laleli, Merter, and Osmanbey, as well as clinics, restaurants, and e-commerce brands across Fatih, launch fast, multilingual (TR/EN/AR) websites and online stores.</p>
+      <h2>Local Services for Fatih &amp; Laleli Businesses</h2>
+      <ul>
+        <li><strong>B2B &amp; B2C E-Commerce Storefronts:</strong> Shopify, İKAS, and WooCommerce setups with PayTR, iyzico, Stripe, and international shipping.</li>
+        <li><strong>Multilingual Corporate Websites:</strong> Native Turkish, English, and RTL Arabic websites built for international clients and wholesalers.</li>
+        <li><strong>Face-to-Face Strategy Meetings:</strong> On-site or local coffee meetings in Fatih to map your catalog, payment flow, and SEO roadmap.</li>
+      </ul>
+      <p><a href="/en/istanbul-web-design">Istanbul Web Design</a> · <a href="/en/services">All Services</a> · <a href="/en/contact">Contact Samer in Fatih</a></p>
+    `
+  },
+  'en/ecommerce-web-design': {
+    title: 'E-Commerce Web Design | Shopify, İKAS & WooCommerce — Samer',
+    description: 'Custom e-commerce web design for Shopify, İKAS, and WooCommerce. Mobile-first UX, 90+ Core Web Vitals, payment & ERP sync, live in 5–15 days. Get a quote.',
+    keywords: 'ecommerce web design, shopify web design, ikas web design, custom online store design, woocommerce design',
+    canonical: 'https://www.samer.life/en/ecommerce-web-design',
+    lang: 'en',
+    content: `
+      <h1>E-Commerce Web Design | Shopify, İKAS &amp; WooCommerce</h1>
+      <p>I design and build high-converting e-commerce websites tailored to your brand, engineered for mobile speed, clean technical SEO, and frictionless checkout on Shopify, İKAS, and WooCommerce.</p>
+      <h2>Platform Expertise &amp; Deliverables</h2>
+      <ul>
+        <li><strong>Shopify &amp; Shopify Plus:</strong> Custom Liquid/Hydrogen themes, global multi-currency checkout, Stripe/iyzico integration, and CRO tuning.</li>
+        <li><strong>İKAS E-Commerce:</strong> High-speed Turkish domestic stores with marketplace sync (Trendyol, Hepsiburada) and local e-invoice workflows.</li>
+        <li><strong>Technical SEO &amp; Structured Data:</strong> Product, Offer, BreadcrumbList, and FAQ JSON-LD schemas built in from day one.</li>
+        <li><strong>5–15 Day Launch Process:</strong> Discovery, UX wireframe, custom build, payment/cargo QA, and post-launch speed monitoring.</li>
+      </ul>
+      <h2>Related Guides</h2>
+      <ul>
+        <li><a href="/en/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim">Shopify vs İKAS: Complete Comparison Guide</a></li>
+        <li><a href="/en/blog/e-ticaret-structured-data-schema-rehberi">E-Commerce Structured Data &amp; Schema Guide</a></li>
+        <li><a href="/en/case-studies">Verified E-Commerce Case Studies</a></li>
+      </ul>
+    `
   },
   'en/ecommerce-setup': {
     title: 'Shopify & İKAS E-Commerce Setup | Samer Allaham',
@@ -484,7 +625,17 @@ const pages = {
     keywords: 'inventory sync api, shopify marketplace integration, custom erp integration, multi-channel stock sync',
     canonical: 'https://www.samer.life/en/inventory-stock-automation',
     lang: 'en',
-    content: `<h1>Inventory API Sync & Automation</h1><p>Prevent overselling by linking your retail stock quantities directly to your digital channels instantly.</p>`
+    content: `
+      <h1>Multichannel Stock &amp; Inventory API Automation</h1>
+      <p>Eliminate overselling, manual spreadsheet updates, and marketplace penalties with sub-100ms real-time webhook synchronization connecting Shopify, İKAS, Trendyol, Hepsiburada, Amazon, and ERP systems (Logo, Paraşüt, Nebim).</p>
+      <h2>Key Capabilities</h2>
+      <ul>
+        <li><strong>Bidirectional Real-Time Sync:</strong> Instant stock deduction across all channels the second an order is placed.</li>
+        <li><strong>Automated E-Invoice &amp; Waybill Pipelines:</strong> Trigger shipping labels and accounting invoices automatically on order confirmation.</li>
+        <li><strong>Fault-Tolerant Queue Architecture:</strong> Automatic retry, webhook logging, and zero-duplicate order safeguards.</li>
+      </ul>
+      <p><a href="/en/custom-software">Custom Software &amp; API Development</a> · <a href="/en/contact">Request Integration Scope</a></p>
+    `
   },
   'en/monthly-management': {
     title: 'Monthly E-Commerce Management & Tech Support | Samer Allaham',
@@ -492,7 +643,17 @@ const pages = {
     keywords: 'shopify retainer developer, ecommerce maintenance support, website management service',
     canonical: 'https://www.samer.life/en/monthly-management',
     lang: 'en',
-    content: `<h1>Monthly E-Commerce retainer support</h1><p>Full technical and operational support to keep your store updated, fast, and secure daily.</p>`
+    content: `
+      <h1>Monthly E-Commerce Management &amp; Technical Retainer</h1>
+      <p>Focus on marketing and merchandising while I handle ongoing Shopify, İKAS, and WooCommerce maintenance: Core Web Vitals monitoring, campaign landing pages, catalog updates, security backups, and monthly Search Console SEO reporting.</p>
+      <h2>What Is Covered Each Month</h2>
+      <ul>
+        <li><strong>Speed &amp; Conversion Audits:</strong> Continuous LCP/CLS/INP monitoring and checkout funnel health checks.</li>
+        <li><strong>Campaign &amp; Catalog Execution:</strong> Seasonal banners, discount codes, new product drops, and metadata optimization.</li>
+        <li><strong>Priority Engineering Support:</strong> Direct Slack/WhatsApp access for rapid bug fixes and feature tweaks.</li>
+      </ul>
+      <p><a href="/en/ecommerce-optimization">Speed &amp; CRO Optimization</a> · <a href="/en/contact">Start a Monthly Retainer</a></p>
+    `
   },
   'en/case-studies': {
     title: 'E-Commerce Growth Case Studies & Impact | Samer Allaham',
@@ -500,7 +661,17 @@ const pages = {
     keywords: 'shopify case studies, conversion optimization results, ecommerce growth results',
     canonical: 'https://www.samer.life/en/case-studies',
     lang: 'en',
-    content: `<h1>Client Case Studies</h1><p>Check out how my custom code directly optimized speed, sales, and operations for retail brands.</p>`
+    content: `
+      <h1>Verified E-Commerce Case Studies &amp; Client Results</h1>
+      <p>Measurable engineering outcomes delivered for Shopify, İKAS, and custom software clients across Istanbul and international markets.</p>
+      <h2>Featured Projects</h2>
+      <ul>
+        <li><strong>AIO Coffee (+35% Conversion Rate):</strong> Redesigned mobile product pages and streamlined checkout flow to eliminate drop-offs.</li>
+        <li><strong>Istanbul Fashion Boutique (PageSpeed 45 to 98):</strong> Zero-traffic-loss migration from WordPress to İKAS with 1.1s mobile load time.</li>
+        <li><strong>Multichannel Retail Brand (0% Oversell Rate):</strong> Built Node.js/Python webhook middleware syncing Shopify, Trendyol, and warehouse ERP in real time.</li>
+      </ul>
+      <p><a href="/en/ecommerce-web-design">E-Commerce Web Design</a> · <a href="/en/contact">Request a Free Store Audit</a></p>
+    `
   },
   'en/blog': {
     title: 'E-Commerce Blog: Shopify Sales & Speed Guides',
@@ -508,7 +679,17 @@ const pages = {
     keywords: 'ecommerce blog, shopify coding tips, speed guides, cro tips',
     canonical: 'https://www.samer.life/en/blog',
     lang: 'en',
-    content: `<h1>E-Commerce Growth Blog</h1><p>Guides and coding tutorials on scaling e-commerce conversion, SEO, and developer setups.</p>`
+    content: `
+      <h1>E-Commerce Engineering, SEO &amp; Conversion Blog</h1>
+      <p>Practical engineering guides on Shopify vs İKAS architecture, Core Web Vitals optimization, JSON-LD structured data, and reducing cart abandonment.</p>
+      <h2>Featured Pillar Guides</h2>
+      <ul>
+        <li><a href="/en/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim">Shopify vs İKAS: Complete Comparison Guide</a></li>
+        <li><a href="/en/blog/e-ticaret-structured-data-schema-rehberi">E-Commerce Structured Data &amp; Schema.org Guide</a></li>
+        <li><a href="/en/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari">90+ Core Web Vitals Speed Optimization for E-Commerce</a></li>
+        <li><a href="/en/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne">Cart Abandonment &amp; Checkout Optimization Guide</a></li>
+      </ul>
+    `
   },
   'en/about': {
     title: 'About Samer Allaham | Full-Stack E-Commerce Developer',
@@ -532,7 +713,17 @@ const pages = {
     keywords: 'web development, react developer, next.js expert, custom web software',
     canonical: 'https://www.samer.life/en/web-development',
     lang: 'en',
-    content: `<h1>Web Development Services</h1><p>Engineered React and Next.js custom applications designed for maximum performance and conversion.</p>`
+    content: `
+      <h1>Web Development Istanbul | React, Next.js &amp; Custom APIs</h1>
+      <p>Full-stack web development tailored for speed, scalability, and organic search rankings. I build custom React and Next.js web applications, headless storefronts, and Node.js/Python backends with 90+ Core Web Vitals and 100% code ownership.</p>
+      <h2>Technical Stack &amp; Capabilities</h2>
+      <ul>
+        <li><strong>Frontend Engineering:</strong> React 19, Next.js (SSR/SSG), TypeScript, Tailwind CSS, and accessible mobile-first UI architecture.</li>
+        <li><strong>Backend &amp; API Integrations:</strong> Node.js, Python, PostgreSQL/Supabase, REST/GraphQL APIs, Stripe/iyzico/PayTR payments, and ERP webhooks.</li>
+        <li><strong>SEO &amp; Performance by Default:</strong> Pre-rendered semantic HTML, structured JSON-LD schemas, multilingual routing (TR/EN/AR), and sub-1.1s LCP.</li>
+      </ul>
+      <p><a href="/en/custom-software">Custom Software Development</a> · <a href="/en/ecommerce-web-design">E-Commerce Web Design</a> · <a href="/en/contact">Request a Project Estimate</a></p>
+    `
   },
   'en/custom-software': {
     title: 'Custom Software Development Istanbul | Full-Stack — Samer',
@@ -646,7 +837,87 @@ const pages = {
     keywords: 'خدمات سيو المتاجر, ربط الدفع شوبيفاي, تسريع متجر شوبيفاي, مطور تطبيقات تجارة الكترونية',
     canonical: 'https://www.samer.life/ar/services',
     lang: 'ar',
-    content: `<h1>خدمات التجارة الإلكترونية</h1><p>حلول برمجية ذكية مصممة خصيصاً لزيادة أرباح المتاجر وتسهيل الإدارة التشغيلية اليومية.</p>`
+    content: `
+      <h1>خدمات التجارة الإلكترونية وتصميم المواقع والبرمجيات</h1>
+      <p>من قلب إسطنبول (الفاتح)، أقدم حلولاً رقمية متكاملة للشركات والعلامات التجارية: تصميم متاجر شوبيفاي وإيكاس، تطوير مواقع الشركات بـ React وNext.js، أتمتة المخزون والربط مع المنصات، وحلول الذكاء الاصطناعي.</p>
+      <h2>الخدمات الرئيسية</h2>
+      <ul>
+        <li><a href="/ar/ecommerce-web-design"><strong>تصميم مواقع التجارة الإلكترونية:</strong></a> متاجر احترافية سريعة على شوبيفاي وإيكاس وووكومرس مع تحسين معدل التحويل.</li>
+        <li><a href="/ar/shopify-setup-turkey"><strong>إنشاء متجر شوبيفاي في تركيا:</strong></a> تهيئة بوابات الدفع والشحن والسيو خلال 5 إلى 15 يوماً.</li>
+        <li><a href="/ar/stock-inventory-system"><strong>ربط وأتمتة المخزون والـ ERP:</strong></a> مزامنة فورية بين المتجر والمنصات (Trendyol, Hepsiburada) وبرامج المحاسبة.</li>
+        <li><a href="/ar/web-development"><strong>تطوير المواقع والتطبيقات:</strong></a> مواقع شركات سريعة ومتوافقة مع محركات البحث والذكاء الاصطناعي.</li>
+      </ul>
+    `
+  },
+  'ar/web-design': {
+    title: 'تصميم مواقع احترافية للشركات | سريع ومتوافق مع السيو — سامر',
+    description: 'تصميم مواقع ويب حديثة وسريعة باستخدام React وNext.js مع دعم كامل للغة العربية (RTL)، سرعة +90 على جوجل، وملكية كاملة للكود. اطلب عرض سعر.',
+    keywords: 'تصميم مواقع احترافية, تصميم موقع شركة, تصميم مواقع في تركيا, مصمم مواقع ويب',
+    canonical: 'https://www.samer.life/ar/web-design',
+    lang: 'ar',
+    content: `
+      <h1>تصميم مواقع إلكترونية احترافية للشركات</h1>
+      <p>أصمم وأطور مواقع إلكترونية حديثة وسريعة بتقنيات React وNext.js مع دعم كامل للغة العربية (RTL) والتركية والإنجليزية، مهيأة لتصدر نتائج البحث في جوجل ومحركات الذكاء الاصطناعي.</p>
+      <h2>مميزات خدمة تصميم المواقع</h2>
+      <ul>
+        <li><strong>تصميم مخصص للهواتف أولاً (Mobile-First):</strong> تجربة تصفح سلسة وسريعة على جميع الشاشات.</li>
+        <li><strong>أداء Core Web Vitals فوق 90:</strong> تحميل فائق السرعة يعزز ترتيب موقعك ويزيد تواصل العملاء.</li>
+        <li><strong>تهيئة سيو تقني وبيانات منظمة (JSON-LD):</strong> بنية نظيفة مع دعم متعدد اللغات (عربي / تركي / إنجليزي).</li>
+      </ul>
+      <p><a href="/ar/ecommerce-web-design">تصميم المتاجر الإلكترونية</a> · <a href="/ar/contact">اطلب عرض سعر</a></p>
+    `
+  },
+  'ar/istanbul-web-design': {
+    title: 'تصميم مواقع في إسطنبول ومتاجر إلكترونية | سامر اللحام',
+    description: 'خدمات تصميم المواقع الإلكترونية ومتاجر شوبيفاي وإيكاس في إسطنبول للشركات العربية والتركية. سرعة فائقة، سيو احترافي، وتسليم خلال 5–15 يوماً.',
+    keywords: 'تصميم مواقع في اسطنبول, مصمم مواقع اسطنبول, تصميم متجر الكتروني اسطنبول',
+    canonical: 'https://www.samer.life/ar/istanbul-web-design',
+    lang: 'ar',
+    content: `
+      <h1>تصميم مواقع ومتاجر إلكترونية في إسطنبول</h1>
+      <p>أساعد الشركات والمصدرين وأصحاب الأعمال في إسطنبول على بناء مواقع احترافية ومتاجر شوبيفاي وإيكاس متعددة اللغات (عربي، تركي، إنجليزي) مصممة لجلب العملاء ورفع المبيعات.</p>
+      <h2>لماذا تختار العمل المباشر مع سامر في إسطنبول؟</h2>
+      <ul>
+        <li><strong>تواصل مباشر مع المبرمج:</strong> تنفيذ هندسي متقن دون وسطاء أو قوالب بطيئة.</li>
+        <li><strong>دعم التجارة المحلية والتصدير:</strong> ربط بوابات الدفع التركية والعالمية (PayTR، iyzico، Stripe) وشركات الشحن.</li>
+      </ul>
+      <p><a href="/ar/fatih-web-design">تصميم مواقع في الفاتح إسطنبول</a> · <a href="/ar/contact">تواصل معنا</a></p>
+    `
+  },
+  'ar/fatih-web-design': {
+    title: 'تصميم مواقع في الفاتح إسطنبول ومتاجر شوبيفاي | سامر اللحام',
+    description: 'تصميم مواقع ومتاجر إلكترونية في منطقة الفاتح ولالالي إسطنبول للشركات وتجار الجملة. مواقع عربية وتركية وإنجليزية، لقاء مباشر وعرض سعر مجاني.',
+    keywords: 'تصميم مواقع الفاتح اسطنبول, تصميم موقع لالالي, مبرمج مواقع الفاتح, تصميم متجر الفاتح',
+    canonical: 'https://www.samer.life/ar/fatih-web-design',
+    lang: 'ar',
+    content: `
+      <h1>تصميم مواقع ومتاجر إلكترونية في الفاتح ولالالي — إسطنبول</h1>
+      <p>مقرنا في منطقة الفاتح بإسطنبول، ونخدم شركات الجملة في لالالي وميرتر وعثمان بيه والعيادات والشركات المحلية عبر تصميم مواقع ومتاجر إلكترونية سريعة بثلاث لغات (عربي / تركي / إنجليزي).</p>
+      <h2>حلول مخصصة لشركات الفاتح ولالالي</h2>
+      <ul>
+        <li><strong>متاجر بيع بالجملة والمفرق (B2B / B2C):</strong> كتالوجات منتجات احترافية مع تسعير متعدد العملات وطلب عبر واتساب أو الدفع الإلكتروني.</li>
+        <li><strong>لقاءات عمل مباشرة في الفاتح:</strong> جلسة تخطيط مجانية لمناقشة متطلبات مشروعك وخطة السيو.</li>
+      </ul>
+      <p><a href="/ar/istanbul-web-design">تصميم مواقع إسطنبول</a> · <a href="/ar/contact">احجز جلسة استشارة مجانية</a></p>
+    `
+  },
+  'ar/ecommerce-web-design': {
+    title: 'تصميم مواقع التجارة الإلكترونية | شوبيفاي وإيكاس — سامر اللحام',
+    description: 'تصميم متاجر إلكترونية احترافية على شوبيفاي وإيكاس وووكومرس. سرعة +90، تجربة شراء سلسة على الجوال، ربط الدفع والشحن والسيو خلال 5–15 يوماً.',
+    keywords: 'تصميم مواقع التجارة الالكترونية, تصميم متجر شوبيفاي, تصميم متجر ايكاس, برمجة متجر الكتروني',
+    canonical: 'https://www.samer.life/ar/ecommerce-web-design',
+    lang: 'ar',
+    content: `
+      <h1>تصميم مواقع التجارة الإلكترونية — شوبيفاي، إيكاس وووكومرس</h1>
+      <p>أبني متاجر إلكترونية مخصصة تركز على زيادة معدل التحويل وسرعة التصفح على الجوال، مع ربط كامل لبوابات الدفع، الشحن، الفوترة الإلكترونية، وبيانات السيو المنظمة.</p>
+      <h2>ما يشمله تصميم متجرك الإلكتروني</h2>
+      <ul>
+        <li><strong>واجهة مخصصة لهوية علامتك التجارية:</strong> تصميم سريع وسهل الاستخدام يقلل السلات المتروكة.</li>
+        <li><strong>تكامل الدفع والشحن والمنصات:</strong> PayTR وiyzico وStripe وTrendyol ومزامنة المخزون.</li>
+        <li><strong>سيو تقني وSchema.org:</strong> تهيئة كاملة لظهور منتجاتك في جوجل ومحركات الذكاء الاصطناعي.</li>
+      </ul>
+      <p><a href="/ar/shopify-setup-turkey">إنشاء متجر شوبيفاي في تركيا</a> · <a href="/ar/case-studies">قصص نجاح العملاء</a> · <a href="/ar/contact">اطلب عرض سعر</a></p>
+    `
   },
   'ar/shopify-setup-turkey': {
     title: 'تصميم متجر شوبيفاي في تركيا & إيكاس | سامر اللحام',
@@ -681,7 +952,16 @@ const pages = {
     keywords: 'برنامج مزامنة المخزون, ربط المتاجر بالمنصات, برمجة ربط الـ ERP, اتصالات API مخصصة',
     canonical: 'https://www.samer.life/ar/stock-inventory-system',
     lang: 'ar',
-    content: `<h1>ربط وأتمتة مخزون المتاجر</h1><p>برمجة لوحات تحكم وحلول ربط ذكية تلغي العمل اليدوي وتحدث بيانات الكميات عبر قنوات البيع بثوانٍ لمنع الأخطاء.</p>`
+    content: `
+      <h1>ربط وأتمتة مخزون المستودعات والمتاجر عبر API</h1>
+      <p>تخلص من الأخطاء اليدوية والطلبات المزدوجة عبر نظام مزامنة فوري يربط متجرك على شوبيفاي أو إيكاس مع منصات البيع (Trendyol وHepsiburada) وبرامج المحاسبة والـ ERP (Logo وParaşüt) بزمن استجابة أقل من 100 مللي ثانية.</p>
+      <h2>أبرز المزايا التقنية</h2>
+      <ul>
+        <li><strong>تحديث فوري ثنائي الاتجاه للمخزون:</strong> خصم الكميات تلقائياً فور إتمام أي طلب عبر أي قناة بيع.</li>
+        <li><strong>إصدار الفواتير وبوالص الشحن تلقائياً:</strong> تقليل العمل اليدوي وتسريع تجهيز الطلبات.</li>
+      </ul>
+      <p><a href="/ar/custom-software">البرمجيات الخاصة وواجهات API</a> · <a href="/ar/contact">اطلب دراسة ربط لمخزونك</a></p>
+    `
   },
   'ar/monthly-ecommerce-management': {
     title: 'إدارة المتجر الإلكتروني التقنية والدعم الشهري | سامر اللحام',
@@ -689,7 +969,16 @@ const pages = {
     keywords: 'إدارة متاجر شوبيفاي, دعم فني شوبيفاي شهري, صيانة مواقع الويب',
     canonical: 'https://www.samer.life/ar/monthly-ecommerce-management',
     lang: 'ar',
-    content: `<h1>إدارة المتاجر والدعم التقني الشهري</h1><p>توفير رعاية تقنية وصيانة مستمرة لمتجرك لضمان تحديثه وحمايته وسرعته على مدار الساعة.</p>`
+    content: `
+      <h1>الإدارة التقنية والدعم الشهري للمتاجر الإلكترونية</h1>
+      <p>تفرغ للتسويق ونمو المبيعات بينما أتولى العناية التقنية المستمرة بمتجرك على شوبيفاي أو إيكاس: مراقبة السرعة وCore Web Vitals، تجهيز الحملات والعروض، تحديث المنتجات، وتقارير السيو الشهرية.</p>
+      <h2>ما تشمله الباقة الشهرية</h2>
+      <ul>
+        <li><strong>مراقبة السرعة والأمان:</strong> فحص دوري للأداء ونسخ احتياطي منتظم.</li>
+        <li><strong>إدارة الحملات والمنتجات:</strong> رفع منتجات جديدة، إعداد أكواد الخصم، وتحديث أوصاف السيو.</li>
+      </ul>
+      <p><a href="/ar/ecommerce-optimization">تسريع المتاجر وزيادة التحويل</a> · <a href="/ar/contact">تواصل للبدء</a></p>
+    `
   },
   'ar/case-studies': {
     title: 'قصص نجاح ومشاريع سابقة بالتجارة الإلكترونية | سامر اللحام',
@@ -2424,7 +2713,7 @@ const blogDetails = {
       description: 'كل ما تحتاج معرفته حول تصميم موقع إلكتروني احترافي للشركات وتقنيات React & Next.js الحديثة.',
       content: `<h1>دليل تصميم المواقع الإلكترونية</h1><p>تصميم برمجيات ويب احترافية تناسب متطلبات محركات البحث والذكاء الاصطناعي.</p>`
     },
-    'ar/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne': {
+    'sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne': {
       title: 'يضيفون السلة ولكن لا يكملون الدفع، ما السبب؟ | سامر اللحام',
       description: 'تحسين خطوات الدفع (Checkout) لتقليل نسبة السلات المتروكة وتسهيل الدفع كزائر دون تسجيل إجباري.',
       content: `<h1>يضيفون السلة ولكن لا يكملون الدفع، ما السبب؟</h1><p>علاج السلات المتروكة: 1. إظهار رسوم الشحن مبكراً، 2. الشراء كزائر سريع، 3. إظهار موثوقية بوابات الدفع.</p>`
@@ -2715,26 +3004,50 @@ async function main() {
   const builtRoutes = [];
 
   const normalizeUrl = (u) => String(u || '').replace(/\/+$/, '').toLowerCase();
-  // A URL is indexable if we render it and it canonicalizes to itself.
+  const countPlainWords = (html) =>
+    String(html || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+
+  // A URL is indexable if we render it, it canonicalizes to itself, is not explicit noindex,
+  // is not a redirected alias, and is not a thin (<120w) blog/FAQ detail page.
+  const isRouteIndexable = (key, page) => {
+    if (!page || page.noindex) return false;
+    const ownUrl = key === '' ? 'https://www.samer.life/' : `https://www.samer.life/${key}`;
+    if (normalizeUrl(page.canonical) !== normalizeUrl(ownUrl)) return false;
+    const isRedirected =
+      key === 'sss' ||
+      key.startsWith('sss/') ||
+      (key.includes('geo-yapay-zeka-optimizasyonu') && !key.includes('hizmetler/')) ||
+      (key.endsWith('/generative-engine-optimization') && !key.includes('/services/'));
+    if (isRedirected) return false;
+    const isBlogOrFaq = key.includes('blog/') || key.includes('faq/');
+    if (isBlogOrFaq && countPlainWords(page.content) < 120) return false;
+    return true;
+  };
   const isIndexableUrl = (url) => {
     const key = url.replace(/^https:\/\/www\.samer\.life\/?/, '').replace(/\/+$/, '');
-    const page = allPages[key];
-    return Boolean(page) && normalizeUrl(page.canonical) === normalizeUrl(url);
+    return isRouteIndexable(key, allPages[key]);
   };
 
   Object.entries(allPages).forEach(([route, data]) => {
     let pageHtml = template;
     const pageLang = data.lang || getLangPrefix(route);
     const pageDir = pageLang === 'ar' ? 'rtl' : 'ltr';
+    const ogLocale = pageLang === 'en' ? 'en_US' : pageLang === 'ar' ? 'ar_SA' : 'tr_TR';
 
     pageHtml = pageHtml.replace(/<html[^>]*>/i, `<html lang="${pageLang}" dir="${pageDir}">`);
-    pageHtml = pageHtml.replace(/<title>.*?<\/title>/gi, `<title>${data.title}</title>`);
-    pageHtml = pageHtml.replace(/<meta property="og:title" content="[^"]*"\s*\/?>/gi, `<meta property="og:title" content="${data.title}" />`);
-    pageHtml = pageHtml.replace(/<meta name="twitter:title" content="[^"]*"\s*\/?>/gi, `<meta name="twitter:title" content="${data.title}" />`);
+    pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${data.title}</title>`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:locale"\s+content="[^"]*"[^>]*\/?>/gi, `<meta property="og:locale" content="${ogLocale}" data-rh="true" />`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:title"[\s\S]*?\/?>/gi, `<meta property="og:title" content="${data.title}" data-rh="true" />`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:title"[\s\S]*?\/?>/gi, `<meta name="twitter:title" content="${data.title}" data-rh="true" />`);
 
     pageHtml = replaceMetaTag(pageHtml, 'description', data.description);
-    pageHtml = pageHtml.replace(/<meta property="og:description" content="[^"]*"\s*\/?>/gi, `<meta property="og:description" content="${data.description}" />`);
-    pageHtml = pageHtml.replace(/<meta name="twitter:description" content="[^"]*"\s*\/?>/gi, `<meta name="twitter:description" content="${data.description}" />`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:description"[\s\S]*?\/?>/gi, `<meta property="og:description" content="${data.description}" data-rh="true" />`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:description"[\s\S]*?\/?>/gi, `<meta name="twitter:description" content="${data.description}" data-rh="true" />`);
 
     if (data.keywords) {
       pageHtml = replaceMetaTag(pageHtml, 'keywords', data.keywords);
@@ -2745,7 +3058,7 @@ async function main() {
     } else {
       pageHtml = pageHtml.replace('</head>', `  <link rel="canonical" href="${data.canonical}" data-rh="true" />\n</head>`);
     }
-    pageHtml = pageHtml.replace(/<meta property="og:url" content="[^"]*"\s*\/?>/gi, `<meta property="og:url" content="${data.canonical}" />`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:url"[\s\S]*?\/?>/gi, `<meta property="og:url" content="${data.canonical}" data-rh="true" />`);
 
     const relativePath = route === '' ? '/' : `/${route}`;
     let cleanPath = relativePath.endsWith('/') && relativePath.length > 1 ? relativePath.slice(0, -1) : relativePath;
@@ -2765,6 +3078,10 @@ async function main() {
       '/hizmetler': { tr: '/hizmetler', en: '/en/services', ar: '/ar/services' },
       '/web-design': { tr: '/web-tasarim', en: '/en/web-design', ar: '/ar/web-design' },
       '/web-tasarim': { tr: '/web-tasarim', en: '/en/web-design', ar: '/ar/web-design' },
+      '/istanbul-web-design': { tr: '/istanbul-web-tasarim', en: '/en/istanbul-web-design', ar: '/ar/istanbul-web-design' },
+      '/istanbul-web-tasarim': { tr: '/istanbul-web-tasarim', en: '/en/istanbul-web-design', ar: '/ar/istanbul-web-design' },
+      '/fatih-web-design': { tr: '/fatih-web-tasarim', en: '/en/fatih-web-design', ar: '/ar/fatih-web-design' },
+      '/fatih-web-tasarim': { tr: '/fatih-web-tasarim', en: '/en/fatih-web-design', ar: '/ar/fatih-web-design' },
       '/ecommerce-web-design': { tr: '/e-ticaret-web-tasarim', en: '/en/ecommerce-web-design', ar: '/ar/ecommerce-web-design' },
       '/e-ticaret-web-tasarim': { tr: '/e-ticaret-web-tasarim', en: '/en/ecommerce-web-design', ar: '/ar/ecommerce-web-design' },
       '/ecommerce-setup': { tr: '/eticaret-site-kurulumu', en: '/en/ecommerce-setup', ar: '/ar/shopify-setup-turkey' },
@@ -2859,14 +3176,20 @@ async function main() {
       .filter(Boolean).length;
     const isThinDetail = isBlogOrFaqDetail && plainWords < 120;
 
-    // Sitemap: only canonical, indexable, non-thin URLs. Redirecting (/sss) and alias URLs are excluded.
-    const isRedirected = route === 'sss' || route.startsWith('sss/') || route.includes('geo-yapay-zeka-optimizasyonu') && !route.includes('hizmetler/') || route.endsWith('/generative-engine-optimization') && !route.includes('/services/');
-    const isIndexable = isSelfCanonical && !isRedirected && !isThinDetail;
+    // Sitemap: only canonical, indexable, non-thin, non-admin URLs. Redirecting (/sss) and alias URLs are excluded.
+    const isRedirected = route === 'sss' || route.startsWith('sss/') || (route.includes('geo-yapay-zeka-optimizasyonu') && !route.includes('hizmetler/')) || (route.endsWith('/generative-engine-optimization') && !route.includes('/services/'));
+    const isExplicitNoindex = Boolean(data.noindex);
+    const isIndexable = isSelfCanonical && !isRedirected && !isThinDetail && !isExplicitNoindex;
 
-    if (isThinDetail) {
+    if (isExplicitNoindex) {
+      pageHtml = replaceMetaTag(pageHtml, 'robots', 'noindex, nofollow');
+      pageHtml = replaceMetaTag(pageHtml, 'googlebot', 'noindex, nofollow');
+    } else if (isThinDetail || !isSelfCanonical) {
       pageHtml = replaceMetaTag(pageHtml, 'robots', 'noindex, follow');
+      pageHtml = replaceMetaTag(pageHtml, 'googlebot', 'noindex, follow');
     }
 
+    const STATIC_LASTMOD = '2026-12-13';
     if (isIndexable) {
       const altXml = useHreflang
         ? '\n' + [...alternates, ['x-default', xDefault[1]]]
@@ -2874,7 +3197,8 @@ async function main() {
             .join('\n')
         : '';
       sitemapUrls.push(`  <url>
-    <loc>${ownUrl}</loc>${data.lastmod ? `\n    <lastmod>${data.lastmod}</lastmod>` : ''}
+    <loc>${ownUrl}</loc>
+    <lastmod>${data.lastmod || STATIC_LASTMOD}</lastmod>
     <priority>${route === '' ? '1.0' : (route.includes('blog/') || route.includes('faq/') ? '0.6' : '0.85')}</priority>${altXml}
   </url>`);
     }
@@ -2921,14 +3245,19 @@ async function main() {
     const canonicalRegex = /<link rel="canonical" href="[^"]*"\s*(?:data-rh="true")?\s*\/?>/i;
     pageHtml = pageHtml.replace(canonicalRegex, `$&${hreflangTags}`);
 
-    const rootDivRegex = /<div id="root"><\/div>/i;
+    // Strip any pre-existing noscript blocks so re-running prerender is 100% idempotent
+    pageHtml = pageHtml.replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, '');
+
     const prerenderedRootHtml = `<div id="root">
     <div class="prerender-content" style="max-width:1200px;margin:0 auto;padding:2rem 1rem;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif">
       ${data.content}
     </div>
   </div>`;
-    if (rootDivRegex.test(pageHtml)) {
-      pageHtml = pageHtml.replace(rootDivRegex, prerenderedRootHtml);
+    const rootDivAnyRegex = /<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>|<script)/i;
+    if (rootDivAnyRegex.test(pageHtml)) {
+      pageHtml = pageHtml.replace(rootDivAnyRegex, prerenderedRootHtml + '\n');
+    } else if (/<div id="root"><\/div>/i.test(pageHtml)) {
+      pageHtml = pageHtml.replace(/<div id="root"><\/div>/i, prerenderedRootHtml);
     }
 
     // Convert any <h1> tags in noscript to <h2> to guarantee strictly 1 <h1> per page for crawlers
@@ -2956,8 +3285,25 @@ async function main() {
     }
   });
 
-  fs.copyFileSync(TEMPLATE_PATH, path.join(BUILD_DIR, '404.html'));
-  console.log('✓ Generated dist/404.html from root template');
+  // Generate a true noindex 404.html (never a copy of the Turkish homepage — prevents soft-404s)
+  let notFoundHtml = template;
+  notFoundHtml = notFoundHtml.replace(/<title>[\s\S]*?<\/title>/i, '<title>404 — Sayfa Bulunamadı | Samer</title>');
+  notFoundHtml = replaceMetaTag(notFoundHtml, 'description', 'Aradığınız sayfa kaldırılmış veya taşınmış olabilir. Ana sayfaya dönün veya hizmetlerimizi inceleyin.');
+  notFoundHtml = replaceMetaTag(notFoundHtml, 'robots', 'noindex, nofollow');
+  notFoundHtml = replaceMetaTag(notFoundHtml, 'googlebot', 'noindex, nofollow');
+  notFoundHtml = notFoundHtml.replace(/<link\s+rel="canonical"[^>]*\/?>\s*/gi, '');
+  notFoundHtml = notFoundHtml.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*\/?>\s*/gi, '');
+  notFoundHtml = notFoundHtml.replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, '');
+  const notFoundBody = `<div id="root">
+    <main style="max-width:720px;margin:4rem auto;padding:2rem 1rem;font-family:system-ui,sans-serif;color:#E9E4D8">
+      <h1>404 — Sayfa Bulunamadı</h1>
+      <p>Aradığınız sayfa kalıcı olarak kaldırılmış veya yeni adresine taşınmış olabilir.</p>
+      <p><a href="/">Ana Sayfa</a> · <a href="/hizmetler">Hizmetler</a> · <a href="/blog">Blog</a> · <a href="/faq">SSS</a> · <a href="/iletisim">İletişim</a></p>
+    </main>
+  </div>`;
+  notFoundHtml = notFoundHtml.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<\/body>|<script)/i, notFoundBody + '\n');
+  fs.writeFileSync(path.join(BUILD_DIR, '404.html'), notFoundHtml, 'utf8');
+  console.log('✓ Generated dedicated noindex dist/404.html (prevents soft-404)');
 
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"

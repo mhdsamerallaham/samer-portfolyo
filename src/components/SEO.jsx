@@ -1056,6 +1056,7 @@ export default function SEO({
   schema = null,
   article = null,
   faqItems = null,
+  noindex = false,
 }) {
   const { i18n } = useTranslation();
   const location = useLocation();
@@ -1107,7 +1108,11 @@ export default function SEO({
 
   // 2. WebSite + LocalBusiness Schema on homepage & local pages
   const isHomepage = pathname === '/' || pathname === '/en' || pathname === '/ar';
-  const isLocalPage = ['/fatih-web-tasarim', '/istanbul-web-tasarim', '/en/fatih-web-design', '/en/istanbul-web-design'].includes(pathname);
+  const isLocalPage = [
+    '/fatih-web-tasarim', '/istanbul-web-tasarim',
+    '/en/fatih-web-design', '/en/istanbul-web-design',
+    '/ar/fatih-web-design', '/ar/istanbul-web-design',
+  ].includes(pathname);
   const isCaseStudies = ['/basari-hikayeleri', '/en/case-studies', '/ar/case-studies'].includes(pathname);
   if (isHomepage) schemas.push(buildWebSiteSchema());
   if (isHomepage || isLocalPage) schemas.push(buildLocalBusinessSchema(pathname.includes('fatih') ? pathname : '/'));
@@ -1143,18 +1148,25 @@ export default function SEO({
       <meta name="author" content="Samer Allaham" />
       <meta name="keywords" content={finalKeywords} />
 
-      {/* Robots — allow all crawlers incl. AI bots */}
-      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-      <meta name="googlebot" content="index, follow" />
+      {/* Robots — respect noindex for admin/404/thin pages, otherwise allow all crawlers incl. AI bots */}
+      <meta
+        name="robots"
+        content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+      />
+      <meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
 
-      {/* Canonical Link */}
-      <link rel="canonical" href={canonicalUrl} />
+      {/* Canonical Link (omitted on noindex/404 pages) */}
+      {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
-      {/* Alternate Language Links (hreflang) — 3 languages + x-default */}
-      <link rel="alternate" hrefLang="tr" href={trUrl} />
-      <link rel="alternate" hrefLang="en" href={enUrl} />
-      <link rel="alternate" hrefLang="ar" href={arUrl} />
-      <link rel="alternate" hrefLang="x-default" href={trUrl} />
+      {/* Alternate Language Links (hreflang) — only on indexable self-canonical pages */}
+      {!noindex && (
+        <>
+          <link rel="alternate" hrefLang="tr" href={trUrl} />
+          <link rel="alternate" hrefLang="en" href={enUrl} />
+          <link rel="alternate" hrefLang="ar" href={arUrl} />
+          <link rel="alternate" hrefLang="x-default" href={trUrl} />
+        </>
+      )}
 
       {/* Content-Language for HTTP-equiv (helps Googlebot classify language) */}
       <meta http-equiv="content-language" content={lang === 'ar' ? 'ar' : lang === 'en' ? 'en' : 'tr'} />

@@ -18,15 +18,22 @@ const EXCLUDED_SLUGS = new Set([
 ]);
 
 const isNumericSuffixSlug = (slug) => /-\d{3,6}$/.test(String(slug || ""));
+const wordCount = (html) =>
+  String(html || "")
+    .replace(/<[^>]+>/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
 const hasRealTranslation = (title, content, trTitle) =>
-  Boolean(title && content && String(title).trim() !== String(trTitle || "").trim());
+  Boolean(title && content && String(title).trim() !== String(trTitle || "").trim() && wordCount(content) >= 250);
 
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
 
   const domain = "https://www.samer.life";
-  const today = new Date().toISOString().split("T")[0];
+  const STATIC_LASTMOD = "2026-12-13";
+  const today = STATIC_LASTMOD;
 
   const routeMap = {
     "": { tr: "", en: "en", ar: "ar" },
@@ -108,30 +115,32 @@ module.exports = async (req, res) => {
       const supabase = createClient(supabaseUrl, supabaseAnonKey);
       const { data: posts } = await supabase
         .from("blog_posts")
-        .select("slug, title_tr, title_en, content_en, title_ar, content_ar, updated_at, published_at");
+        .select("slug, title_tr, content_tr, title_en, content_en, title_ar, content_ar, updated_at, published_at");
       if (Array.isArray(posts)) {
         for (const p of posts) {
           if (!p.slug || isNumericSuffixSlug(p.slug) || EXCLUDED_SLUGS.has(p.slug)) continue;
+          if (!blogMap.has(p.slug) && wordCount(p.content_tr) < 300) continue;
           blogMap.set(p.slug, {
             slug: p.slug,
             enOk: hasRealTranslation(p.title_en, p.content_en, p.title_tr),
             arOk: hasRealTranslation(p.title_ar, p.content_ar, p.title_tr),
-            lastmod: String(p.updated_at || p.published_at || today).slice(0, 10),
+            lastmod: String(p.updated_at || p.published_at || STATIC_LASTMOD).slice(0, 10),
           });
         }
       }
 
       const { data: faqs } = await supabase
         .from("faq_posts")
-        .select("slug, question_tr, question_en, content_en, short_answer_en, question_ar, content_ar, short_answer_ar, updated_at, published_at");
+        .select("slug, question_tr, content_tr, short_answer_tr, question_en, content_en, short_answer_en, question_ar, content_ar, short_answer_ar, updated_at, published_at");
       if (Array.isArray(faqs)) {
         for (const f of faqs) {
           if (!f.slug || isNumericSuffixSlug(f.slug) || EXCLUDED_SLUGS.has(f.slug)) continue;
+          if (!faqMap.has(f.slug) && wordCount(`${f.short_answer_tr || ""} ${f.content_tr || ""}`) < 250) continue;
           faqMap.set(f.slug, {
             slug: f.slug,
             enOk: hasRealTranslation(f.question_en, f.content_en || f.short_answer_en, f.question_tr),
             arOk: hasRealTranslation(f.question_ar, f.content_ar || f.short_answer_ar, f.question_tr),
-            lastmod: String(f.updated_at || f.published_at || today).slice(0, 10),
+            lastmod: String(f.updated_at || f.published_at || STATIC_LASTMOD).slice(0, 10),
           });
         }
       }
@@ -155,16 +164,19 @@ module.exports = async (req, res) => {
   </url>`;
   };
 
+  // Reverse lookup index so EN and AR slugs resolve to their full tr/en/ar routeMap group
+  const reverseRouteMap = {};
+  Object.values(routeMap).forEach((m) => {
+    reverseRouteMap[m.tr] = m;
+    reverseRouteMap[m.en] = m;
+    reverseRouteMap[m.ar] = m;
+  });
+
   // 1. Static canonical routes
   staticRoutes.forEach((route) => {
     const loc = route === "" ? `${domain}/` : `${domain}/${route}`;
     const priority = route === "" ? "1.0" : "0.85";
-    let lookupKey = route;
-    if (lookupKey.startsWith("en/")) lookupKey = lookupKey.replace("en/", "");
-    else if (lookupKey.startsWith("ar/")) lookupKey = lookupKey.replace("ar/", "");
-    else if (lookupKey === "en" || lookupKey === "ar") lookupKey = "";
-
-    const m = routeMap[lookupKey];
+    const m = reverseRouteMap[route];
     const alternates = m
       ? [
           ["tr", m.tr === "" ? `${domain}/` : `${domain}/${m.tr}`],
@@ -173,7 +185,7 @@ module.exports = async (req, res) => {
           ["x-default", m.tr === "" ? `${domain}/` : `${domain}/${m.tr}`],
         ]
       : [];
-    sitemapUrls.push(buildUrlXml(loc, alternates, today, priority));
+    sitemapUrls.push(buildUrlXml(loc, alternates, STATIC_LASTMOD, priority));
   });
 
   // 2. Clean, indexable blog routes (only real translations get EN/AR entries & hreflang)

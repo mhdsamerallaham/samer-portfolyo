@@ -127,21 +127,17 @@ export function getLanguageUrl(pathname, targetLang) {
     }
   }
 
-  // General fallback
-  if (targetLang === 'tr') {
-    if (cleanPath.startsWith('/en/')) return cleanPath.replace('/en/', '/');
-    if (cleanPath.startsWith('/ar/')) return cleanPath.replace('/ar/', '/');
-    if (cleanPath === '/en' || cleanPath === '/ar') return '/';
-    return cleanPath;
-  } else {
-    // en or ar
-    let basePath = cleanPath;
-    if (basePath.startsWith('/en/')) basePath = basePath.replace('/en/', '/');
-    else if (basePath.startsWith('/ar/')) basePath = basePath.replace('/ar/', '/');
-    else if (basePath === '/en' || basePath === '/ar') basePath = '/';
-    
-    return basePath === '/' ? `/${targetLang}` : `/${targetLang}${basePath}`;
+  // General fallback — strip ALL stacked /en or /ar prefixes to prevent /ar/en/* or /en/en/* bugs
+  let basePath = cleanPath;
+  while (/^\/(en|ar)(?:\/|$)/.test(basePath)) {
+    basePath = basePath.replace(/^\/(en|ar)(?=\/|$)/, '') || '/';
   }
+  if (!basePath.startsWith('/')) basePath = `/${basePath}`;
+
+  if (targetLang === 'tr') {
+    return basePath;
+  }
+  return basePath === '/' ? `/${targetLang}` : `/${targetLang}${basePath}`;
 }
 
 /**
