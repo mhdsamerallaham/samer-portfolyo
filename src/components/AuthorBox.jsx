@@ -11,6 +11,10 @@ export default function AuthorBox() {
     <div className="p-5 sm:p-6 bg-[#0A1330] border border-[#E9E4D8]/20 flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8 text-start">
       <img
         src="/avatar.jpeg"
+        width="64"
+        height="64"
+        loading="lazy"
+        decoding="async"
         alt={
           isAr
             ? 'سامر اللحام - خبير تجارة إلكترونية وتطوير برمجيات'

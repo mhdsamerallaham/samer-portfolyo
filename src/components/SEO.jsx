@@ -649,8 +649,18 @@ const serviceSchemas = {
   },
   '/e-ticaret-web-tasarim': {
     name: 'E-Ticaret Web Tasarım Hizmeti',
-    description: 'Shopify ve İKAS ile profesyonel e-ticaret web tasarım ve online mağaza kurulumu.',
+    description: 'Shopify, İKAS ve WooCommerce ile profesyonel özel tasarım e-ticaret sitesi ve online mağaza kurulumu.',
     offers: { price: '20000', priceCurrency: 'TRY', priceSpecification: '20.000 – 60.000 TL' },
+  },
+  '/fatih-web-tasarim': {
+    name: 'Fatih Web Tasarım & E-Ticaret Hizmeti',
+    description: 'İstanbul Fatih merkezli işletmeler ve ihracatçılar için çok dilli kurumsal web tasarım ve Shopify/İKAS e-ticaret çözümleri.',
+    offers: { price: '20000', priceCurrency: 'TRY', priceSpecification: '20.000 – 60.000 TL' },
+  },
+  '/hizmetler/geo-yapay-zeka-optimizasyonu': {
+    name: 'GEO & Yapay Zeka Arama Motoru Optimizasyonu',
+    description: 'ChatGPT, Gemini ve Perplexity arama motorlarında marka görünürlüğü için Schema.org Knowledge Graph ve varlık optimizasyonu.',
+    offers: { price: '18000', priceCurrency: 'TRY', priceSpecification: '18.000 TL / $500' },
   },
 };
 
@@ -787,15 +797,17 @@ function buildServiceSchema(svc, url) {
 // ─────────────────────────────────────────────────
 // Build BlogPosting JSON-LD (blog posts)
 // ─────────────────────────────────────────────────
-function buildArticleSchema({ title, description, slug, date }) {
+function buildArticleSchema({ title, description, slug, date }, lang = 'tr') {
   const pubDate = date || '2026-07-10';
+  const prefix = lang === 'en' ? '/en' : lang === 'ar' ? '/ar' : '';
+  const articleUrl = `https://www.samer.life${prefix}/blog/${slug}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    '@id': `https://www.samer.life/blog/${slug}#article`,
+    '@id': `${articleUrl}#article`,
     headline: title,
     description: description,
-    url: `https://www.samer.life/blog/${slug}`,
+    url: articleUrl,
     datePublished: pubDate,
     dateModified: pubDate,
     author: {
@@ -806,7 +818,7 @@ function buildArticleSchema({ title, description, slug, date }) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Samer Allaham | E-Ticaret Uzmanı',
+      name: 'Samer Allaham | Softinity',
       logo: {
         '@type': 'ImageObject',
         url: 'https://www.samer.life/avatar.jpeg',
@@ -820,10 +832,10 @@ function buildArticleSchema({ title, description, slug, date }) {
       width: 1200,
       height: 630,
     },
-    inLanguage: 'tr',
+    inLanguage: lang,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://www.samer.life/blog/${slug}`,
+      '@id': articleUrl,
     },
   };
 }
@@ -999,7 +1011,10 @@ function buildBreadcrumbSchema(pathname) {
   const labelMap = {
     hizmetler: 'E-Ticaret & Web Tasarım Hizmetleri',
     'web-tasarim': 'Web Tasarım',
+    'fatih-web-tasarim': 'Fatih Web Tasarım',
+    'istanbul-web-tasarim': 'İstanbul Web Tasarım',
     'e-ticaret-web-tasarim': 'E-Ticaret Web Tasarım',
+    'geo-yapay-zeka-optimizasyonu': 'GEO & AI Optimizasyonu',
     'web-sitesi-gelistirme': 'Web Sitesi Geliştirme',
     'yapay-zeka-cozumleri': 'Yapay Zeka Çözümleri',
     'eticaret-site-kurulumu': 'E-Ticaret Sitesi Kurulumu',
@@ -1109,7 +1124,7 @@ export default function SEO({
   if (svc) schemas.push(buildServiceSchema(svc, pathname));
 
   // 6. Article schema for blog posts
-  if (article) schemas.push(buildArticleSchema(article));
+  if (article) schemas.push(buildArticleSchema(article, lang));
 
   // 7. Breadcrumb for all pages except homepage
   if (pathname !== '/' && pathname !== '/en' && pathname !== '/ar') schemas.push(buildBreadcrumbSchema(pathname));

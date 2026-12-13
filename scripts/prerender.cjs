@@ -2824,9 +2824,25 @@ async function main() {
           .join('\n')
       : '';
 
-    // Sitemap: only canonical, indexable URLs. Redirecting (/sss) and alias URLs are excluded.
-    const isRedirected = route === 'sss' || route.startsWith('sss/');
-    if (isSelfCanonical && !isRedirected) {
+    // Thin-content safeguard: flag <300-word dynamic blog/FAQ pages as noindex & exclude from sitemap
+    const isBlogOrFaqDetail = route.includes('blog/') || route.includes('faq/');
+    const plainWords = String(data.content || '')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+    const isThinDetail = isBlogOrFaqDetail && plainWords < 120;
+
+    // Sitemap: only canonical, indexable, non-thin URLs. Redirecting (/sss) and alias URLs are excluded.
+    const isRedirected = route === 'sss' || route.startsWith('sss/') || route.includes('geo-yapay-zeka-optimizasyonu') && !route.includes('hizmetler/') || route.endsWith('/generative-engine-optimization') && !route.includes('/services/');
+    const isIndexable = isSelfCanonical && !isRedirected && !isThinDetail;
+
+    if (isThinDetail) {
+      pageHtml = replaceMetaTag(pageHtml, 'robots', 'noindex, follow');
+    }
+
+    if (isIndexable) {
       const altXml = useHreflang
         ? '\n' + [...alternates, ['x-default', xDefault[1]]]
             .map(([l, url]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url}" />`)
@@ -2837,7 +2853,42 @@ async function main() {
     <priority>${route === '' ? '1.0' : (route.includes('blog/') || route.includes('faq/') ? '0.6' : '0.85')}</priority>${altXml}
   </url>`);
     }
-    builtRoutes.push({ route: relativePath, canonical: data.canonical, indexable: isSelfCanonical && !isRedirected, lastmod: data.lastmod || null });
+    builtRoutes.push({ route: relativePath, canonical: data.canonical, indexable: isIndexable, lastmod: data.lastmod || null });
+
+    // Inject route-specific crawler-visible JSON-LD (BreadcrumbList on inner pages, BlogPosting on blog posts)
+    const extraSchemas = [];
+    if (route !== '' && route !== 'en' && route !== 'ar') {
+      const segs = route.split('/').filter(Boolean);
+      const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Samer', item: 'https://www.samer.life/' }];
+      segs.forEach((seg, idx) => {
+        crumbs.push({
+          '@type': 'ListItem',
+          position: idx + 2,
+          name: seg.replace(/-/g, ' '),
+          item: `https://www.samer.life/${segs.slice(0, idx + 1).join('/')}`,
+        });
+      });
+      extraSchemas.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
+    }
+    if (route.includes('blog/')) {
+      extraSchemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: data.title,
+        description: data.description,
+        url: ownUrl,
+        datePublished: data.lastmod || '2026-07-10',
+        dateModified: data.lastmod || '2026-12-13',
+        inLanguage: pageLang,
+        author: { '@type': 'Person', '@id': 'https://www.samer.life/#person', name: 'Samer Allaham', url: 'https://www.samer.life/hakkimda' },
+        publisher: { '@type': 'Organization', '@id': 'https://www.samer.life/#organization', name: 'Samer Allaham | Softinity' },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': ownUrl },
+      });
+    }
+    if (extraSchemas.length > 0) {
+      const ldScripts = extraSchemas.map((s) => `  <script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
+      pageHtml = pageHtml.replace('</head>', `${ldScripts}\n</head>`);
+    }
 
     // Cleanly replace any static alternate hreflang tags in the template to prevent duplicates
     pageHtml = pageHtml.replace(/<link\s+rel="alternate"\s+hreflang="[^"]*"\s+href="[^"]*"\s*(?:data-rh="true")?\s*\/?>\s*/gi, '');

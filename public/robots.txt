@@ -4,11 +4,17 @@
 # PerplexityBot, Gemini), and social card crawlers.
 # ─────────────────────────────────────────────────────────────────
 
-# Default: allow everything
+# Default: allow everything except admin/preview routes
 User-agent: *
 Allow: /
-
-Sitemap: https://www.samer.life/sitemap.xml
+Disallow: /admin/
+Disallow: /seo-dashboard
+Disallow: /design-preview-a
+Disallow: /design-preview-b
+Disallow: /design-preview-c
+Disallow: /design-preview-d
+Disallow: /en/design-preview-
+Disallow: /ar/design-preview-
 
 # ── Google ────────────────────────────────────────────────────────
 User-agent: Googlebot
