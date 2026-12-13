@@ -143,14 +143,49 @@ const pages = {
     `
   },
   'e-ticaret-web-tasarim': {
-    title: 'E-Ticaret Web Tasarım | Profesyonel Online Mağaza — Samer',
-    description: 'E-ticaret web tasarım hizmetleri. Shopify & İKAS ile satış yapan, mobil uyumlu ve SEO dostu online mağaza websitesi tasarımı.',
-    keywords: 'e ticaret web tasarım, e-ticaret web tasarım, online mağaza tasarımı, e-ticaret websitesi, shopify web tasarım, ikas web tasarım',
+    title: 'E-Ticaret Web Tasarım | Shopify, İKAS & WooCommerce — Samer',
+    description: 'Özel tasarım e-ticaret sitesi ve mobil öncelikli online mağaza kurulumu. Shopify, İKAS ve WooCommerce ile 90+ hız ve yüksek dönüşüm. Ücretsiz analiz alın.',
+    keywords: 'e ticaret web tasarım, e-ticaret web tasarımı, e-ticaret sitesi tasarımı, özel tasarım e ticaret sitesi, e-ticaret web tasarım firması, shopify web tasarım, ikas web tasarım',
     canonical: 'https://www.samer.life/e-ticaret-web-tasarim',
     lang: 'tr',
     content: `
-      <h1>E-Ticaret Web Tasarım | Profesyonel Online Mağaza Kurulumu</h1>
-      <p>Shopify ve İKAS platformlarında yüksek dönüşümlü e-ticaret web tasarım ve online mağaza kurulum hizmetleri. Mobil uyumlu, hızlı ve satış odaklı websitesi tasarımları.</p>
+      <h1>E-Ticaret Web Tasarım | Shopify, İKAS &amp; WooCommerce</h1>
+      <p>Özel tasarım e-ticaret sitesi, mobil öncelikli dönüşüm arayüzü (UX), 90+ hız performansı ve teknik SEO altyapısı. İstanbul Fatih merkezli Softinity kurucusu Samer Allaham ile doğrudan mühendisle çalışarak satış getiren online mağazanızı 5–15 iş gününde yayına alın.</p>
+      <h2>Neden Hazır Şablon Yerine Özel Tasarım E-Ticaret Sitesi?</h2>
+      <p>Birçok e-ticaret sitesi ürünleri kötü olduğu için değil; yavaş açılan mobil sayfalar, karmaşık ürün detay kurgusu ve güven vermeyen ödeme adımları reklam bütçesini erittiği için satış yapamıyor. Klasik bir e-ticaret web tasarım ajansı sürecinde proje aracı hesap yöneticileri ve çakışan eklentiler arasında sıkışırken, doğrudan mühendisle çalışmak size temiz kod, 1.1 saniye altı mobil açılış hızı ve ölçülebilir dönüşüm kazandırır.</p>
+      <h2>5 Adımda E-Ticaret Web Tasarım Sürecimiz</h2>
+      <ol>
+        <li><strong>Ticari Analiz ve Altyapı Mimarisi:</strong> Ürün sayınız, varyant yapınız, hedef pazarınız (Türkiye içi veya e-ihracat) analiz edilir; Shopify, İKAS veya WooCommerce arasından en yüksek net kârı getirecek altyapı seçilir.</li>
+        <li><strong>Özel Tasarım E-Ticaret Arayüzü (Mobil Öncelikli UX):</strong> Kategori filtreleme, tek dokunuşla varyant seçimi, sticky Sepete Ekle çubuğu ve tek sayfa ödeme (one-page checkout) kurgusuyla sepet terki düşürülür.</li>
+        <li><strong>Ödeme, Kargo ve Pazaryeri/Stok Entegrasyonları:</strong> PayTR, iyzico, Stripe 3D Secure sanal POS, kargo kuralları ve Trendyol/Hepsiburada/ERP anlık webhook stok senkronizasyonu kurulur.</li>
+        <li><strong>Teknik SEO, Core Web Vitals ve Yapısal Veri:</strong> 90+ mobil PageSpeed, WebP görseller, temiz canonical/hreflang ve Product, BreadcrumbList, FAQPage JSON-LD şemaları uygulanır.</li>
+        <li><strong>Ölçümleme, Yayına Alım ve 30 Gün Birebir Destek:</strong> GA4 e-ticaret olayları ve Meta Pixel doğrulanır, %100 kod ve yönetim mülkiyeti devredilir.</li>
+      </ol>
+      <h2>Shopify, İKAS ve WooCommerce Karşılaştırması</h2>
+      <ul>
+        <li><strong>Shopify:</strong> E-ihracat, global marka, çoklu para birimi ve geniş eklenti ekosistemi (1.0s–1.4s mobil LCP).</li>
+        <li><strong>İKAS:</strong> Türkiye pazarı, sıfır işlem komisyonu, yerleşik yerli ödeme/kargo ve TR Edge CDN hızı (0.9s–1.2s mobil LCP).</li>
+        <li><strong>WooCommerce:</strong> Tam sunucu sahipliği, sınırsız URL/şema kontrolü ve özel WordPress/B2B katalog kurguları.</li>
+      </ul>
+      <h2>E-Ticaret Sitesi Tasarım Paketleri ve Fiyat Aralıkları</h2>
+      <ul>
+        <li><strong>Başlangıç Mağaza Paketi (20.000 TL – 35.000 TL | 5–7 İş Günü):</strong> Marka kimliğine uyarlanmış mobil öncelikli tasarım, iyzico/PayTR ödeme, 50 ürüne kadar katalog ve temel teknik SEO.</li>
+        <li><strong>Özel Tasarım &amp; Dönüşüm Paketi (35.000 TL – 60.000 TL | 10–15 İş Günü):</strong> Özel tasarım PDP &amp; tek sayfa ödeme UX, 90+ Core Web Vitals, TR/EN/AR çoklu dil &amp; e-ihracat, tam JSON-LD şema ve 30 gün destek.</li>
+        <li><strong>Kurumsal &amp; Özel Yazılım Paketi (60.000 TL+ | 3–6 Hafta):</strong> React/Next.js headless mağaza, Trendyol/Hepsiburada/ERP anlık stok API senkronizasyonu, AI chatbot ve özel SLA.</li>
+      </ul>
+      <h2>Canlı Referanslar ve Ölçülebilir Sonuçlar</h2>
+      <ul>
+        <li><strong>AIO Coffee (Shopify):</strong> Mobil ödeme ve hız optimizasyonu ile +%35 dönüşüm oranı artışı.</li>
+        <li><strong>Nourla (React E-Ticaret):</strong> 1.1s sayfa açılış hızı ve 98/100 performans skoru.</li>
+        <li><strong>Taam Club &amp; Çok Kanallı Stok:</strong> Shopify–Trendyol anlık stok senkronizasyonuyla %0 manuel hata.</li>
+      </ul>
+      <h2>İlgili E-Ticaret Rehberleri</h2>
+      <ul>
+        <li><a href="/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim">Shopify mı İKAS mı? Türkiye İçin En Doğru E-Ticaret Seçimi</a></li>
+        <li><a href="/blog/e-ticaret-web-tasarim-rehberi-2026">E-Ticaret Web Tasarım Rehberi 2026</a></li>
+        <li><a href="/blog/sepete-ekleniyor-ama-satilmiyor-sorunun-kaynagi-ne">Sepete Ekleniyor Ama Satılmıyor: Ödeme Sayfası Terk Çözümleri</a></li>
+        <li><a href="/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari">E-Ticaret Sitelerinde 90+ Core Web Vitals Hız Optimizasyonu</a></li>
+      </ul>
     `
   },
   'eticaret-site-kurulumu': {

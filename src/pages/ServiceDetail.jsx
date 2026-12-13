@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useLocation, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Check, Award, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, Check, Award, ArrowUpRight, ChevronRight, BookOpen } from 'lucide-react';
 import SEO from '../components/SEO';
 import FAQ from '../components/FAQ';
 import ServiceCard from '../components/ServiceCard';
 import SampleWorksGallery from '../components/SampleWorksGallery';
+import EcommerceWebDesignContent from '../components/EcommerceWebDesignContent';
+import FatihLocalSection from '../components/FatihLocalSection';
 import { getLocalizedPath } from '../utils/navigation';
 
 const routeToKeyMap = {
@@ -13,7 +15,7 @@ const routeToKeyMap = {
   '/web-tasarim': 'web-tasarim',
   '/istanbul-web-tasarim': 'istanbul-web-tasarim',
   '/fatih-web-tasarim': 'fatih-web-tasarim',
-  '/e-ticaret-web-tasarim': 'site-kurulumu',
+  '/e-ticaret-web-tasarim': 'e-ticaret-web-tasarim',
   '/eticaret-site-kurulumu': 'site-kurulumu',
   '/eticaret-optimizasyon': 'optimizasyon',
   '/urun-gorsel-ve-icerik': 'urun-gorsel',
@@ -29,7 +31,7 @@ const routeToKeyMap = {
   '/en/web-design': 'web-tasarim',
   '/en/istanbul-web-design': 'istanbul-web-tasarim',
   '/en/fatih-web-design': 'fatih-web-tasarim',
-  '/en/ecommerce-web-design': 'site-kurulumu',
+  '/en/ecommerce-web-design': 'e-ticaret-web-tasarim',
   '/en/ecommerce-setup': 'site-kurulumu',
   '/en/ecommerce-optimization': 'optimizasyon',
   '/en/product-visuals-content': 'urun-gorsel',
@@ -45,7 +47,7 @@ const routeToKeyMap = {
   '/ar/web-design': 'web-tasarim',
   '/ar/istanbul-web-design': 'istanbul-web-tasarim',
   '/ar/fatih-web-design': 'fatih-web-tasarim',
-  '/ar/ecommerce-web-design': 'site-kurulumu',
+  '/ar/ecommerce-web-design': 'e-ticaret-web-tasarim',
   '/ar/shopify-setup-turkey': 'site-kurulumu',
   '/ar/ecommerce-optimization': 'optimizasyon',
   '/ar/product-content-ai': 'urun-gorsel',
@@ -92,12 +94,25 @@ export default function ServiceDetail() {
       />
 
       <div className="max-w-[1200px] mx-auto px-6 md:px-12">
+        {/* Visible Breadcrumb Navigation (matches BreadcrumbList JSON-LD) */}
+        <nav aria-label="Breadcrumb" className="ss-mono flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#A6B2D0] mb-6">
+          <Link to={getLocalizedPath('/', lang)} className="hover:text-[#FF5B1F] transition-colors">
+            {t('nav.home')}
+          </Link>
+          <ChevronRight size={13} className={`text-[#E9E4D8]/30 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+          <Link to={getLocalizedPath('/hizmetler', lang)} className="hover:text-[#FF5B1F] transition-colors">
+            {t('nav.services')}
+          </Link>
+          <ChevronRight size={13} className={`text-[#E9E4D8]/30 ${lang === 'ar' ? 'rotate-180' : ''}`} />
+          <span className="text-[#FF5B1F] font-bold truncate max-w-[260px] sm:max-w-md">{data.title}</span>
+        </nav>
+
         {/* Back Link */}
         <Link
           to={getLocalizedPath('/hizmetler', lang)}
           className="ss-mono inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.16em] uppercase text-[#A6B2D0] hover:text-[#FF5B1F] mb-10 transition-colors"
         >
-          <ArrowLeft size={14} />
+          <ArrowLeft size={14} className={lang === 'ar' ? 'rotate-180' : ''} />
           <span>
             {lang === 'tr' ? 'HİZMETLERE DÖN' : lang === 'ar' ? 'العودة إلى الخدمات' : 'BACK TO SERVICES'}
           </span>
@@ -404,8 +419,75 @@ export default function ServiceDetail() {
           </div>
         </div>
 
+        {/* Dedicated Deep-Dive Commercial Sections */}
+        {serviceKey === 'e-ticaret-web-tasarim' && <EcommerceWebDesignContent />}
+        {serviceKey === 'fatih-web-tasarim' && <FatihLocalSection />}
+
         {/* Sample Works Interactive Gallery (for urun-gorsel) */}
         {serviceKey === 'urun-gorsel' && <SampleWorksGallery />}
+
+        {/* Contextual Pillar Blog Internal Link Strip (for all non-e-ticaret-web-tasarim service pages) */}
+        {serviceKey !== 'e-ticaret-web-tasarim' && (
+          <div className="mb-16 bg-[#0A1330] border border-[#E9E4D8]/20 p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div className="space-y-1.5">
+              <span className="ss-mono text-[10px] font-bold text-[#FF5B1F] uppercase tracking-[0.18em] inline-flex items-center gap-1.5">
+                <BookOpen size={12} />
+                {lang === 'tr' ? 'İLGİLİ PİLLAR REHBER' : lang === 'ar' ? 'دليل تفصيلي مرتبط' : 'RELATED PILLAR GUIDE'}
+              </span>
+              <h3 className="ss-display text-2xl font-black text-[#E9E4D8]">
+                {serviceKey === 'site-kurulumu'
+                  ? lang === 'tr'
+                    ? 'Shopify mı İKAS mı? Türkiye İçin En Doğru Seçim'
+                    : lang === 'ar'
+                    ? 'شوبيفاي أم إيكاس: أيهما الأنسب لمتجرك في تركيا؟'
+                    : 'Shopify vs İKAS: Which Platform Wins in Turkey?'
+                  : serviceKey === 'optimizasyon'
+                  ? lang === 'tr'
+                    ? 'E-Ticaret Sitelerinde 90+ Core Web Vitals Hız Optimizasyonu'
+                    : lang === 'ar'
+                    ? 'دليل تسريع المتاجر الإلكترونية 90+ Core Web Vitals'
+                    : '90+ Core Web Vitals Speed Guide for E-Commerce'
+                  : serviceKey === 'stok-depo'
+                  ? lang === 'tr'
+                    ? 'Pazaryeri Entegrasyonu ile Stok Yönetimi Rehberi'
+                    : lang === 'ar'
+                    ? 'دليل مزامنة المخزون مع المنصات والـ ERP'
+                    : 'Multi-Channel Marketplace & Stock Sync Guide'
+                  : serviceKey === 'geo-optimizasyon'
+                  ? lang === 'tr'
+                    ? 'GEO Nedir? Yapay Zeka Arama Motorlarında Nasıl Öne Çıkılır?'
+                    : lang === 'ar'
+                    ? 'ما هو GEO؟ دليل التصدر في محركات الذكاء الاصطناعي'
+                    : 'What is GEO? How to Rank in AI Search Engines'
+                  : lang === 'tr'
+                  ? 'E-Ticaret Web Tasarım Rehberi 2026'
+                  : lang === 'ar'
+                  ? 'دليل تصميم مواقع التجارة الإلكترونية 2026'
+                  : 'E-Commerce Web Design Guide 2026'}
+              </h3>
+            </div>
+            <Link
+              to={getLocalizedPath(
+                serviceKey === 'site-kurulumu'
+                  ? '/blog/shopify-mi-ikas-mi-turkiye-icin-en-dogru-secim'
+                  : serviceKey === 'optimizasyon'
+                  ? '/blog/eticaret-90-plus-core-web-vitals-hiz-performans-ipuclari'
+                  : serviceKey === 'stok-depo'
+                  ? '/blog/pazaryeri-entegrasyonu-ile-stok-yonetimi-rehberi'
+                  : serviceKey === 'geo-optimizasyon'
+                  ? lang === 'tr'
+                    ? '/blog/geo-nedir-yapay-zeka-arama-motorlarinda-nasil-one-cikilir'
+                    : '/blog/what-is-geo-how-to-rank-in-ai-search-engines'
+                  : '/blog/e-ticaret-web-tasarim-rehberi-2026',
+                lang
+              )}
+              className="ss-btn-ghost px-5 py-3 text-xs whitespace-nowrap"
+            >
+              <span>{lang === 'tr' ? 'Rehberi Oku' : lang === 'ar' ? 'اقرأ الدليل' : 'Read Guide'}</span>
+              <ArrowUpRight size={14} />
+            </Link>
+          </div>
+        )}
 
         {/* Dynamic Service FAQ Accordion */}
         <div className="border-t border-[#E9E4D8]/20 pt-16 mb-20 text-center">

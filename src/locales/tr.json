@@ -520,6 +520,52 @@
                         "a": "Tek seferlik temel kurulum paketimiz ₺18.000 ($500)'dan başlar. Sürekli multi-engine takip ve optimizasyon sağlayan retainer paketimiz ise aylık ₺14.000 ($400)'dır."
                     }
                 ]
+            },
+            "e-ticaret-web-tasarim": {
+                "badge": "SHOPIFY · İKAS · WOOCOMMERCE",
+                "title": "E-Ticaret Web Tasarım | Shopify, İKAS & WooCommerce",
+                "price": "20.000 TL – 60.000 TL",
+                "desc": "Özel tasarım e-ticaret sitesi, mobil öncelikli dönüşüm arayüzü (UX), 90+ hız performansı ve teknik SEO altyapısı. Doğrudan mühendisle çalışarak satış getiren online mağazanızı 5–15 iş gününde yayına alın.",
+                "features": [
+                    "Markanıza özel mobil öncelikli e-ticaret web tasarımı ve ürün sayfası (PDP) UX kurgusu",
+                    "Shopify, İKAS veya WooCommerce altyapı seçimi ve uçtan uca kurulum",
+                    "iyzico, PayTR, Stripe 3D Secure ödeme ve kargo entegrasyonları",
+                    "90+ mobil Core Web Vitals hız optimizasyonu ve WebP görsel hattı",
+                    "Product, Breadcrumb ve FAQPage JSON-LD teknik SEO & GEO yapısal veri",
+                    "30 gün birebir teknik destek ve %100 kod/yönetim mülkiyeti"
+                ],
+                "ai_desc": {
+                    "definition": "E-ticaret web tasarım; bir markanın ürün kataloğunu, ödeme akışını ve kullanıcı deneyimini mobil öncelikli ve satış odaklı biçimde kurgulayan özel arayüz ve altyapı mühendisliği sürecidir.",
+                    "for_whom": "Sıfırdan profesyonel e-ticaret sitesi açmak isteyen girişimciler, hazır şablonların yavaşlığından kurtulmak isteyen markalar ve reklam dönüşüm oranını yükseltmek isteyen işletmeler için uygundur.",
+                    "how_works": "1. Altyapı ve rakip analizi (Shopify / İKAS / WooCommerce)\n2. Mobil öncelikli özel tasarım ve tek sayfa ödeme UX kurgusu\n3. Sanal POS, kargo ve pazaryeri/ERP stok entegrasyonu\n4. Core Web Vitals 90+ hız & JSON-LD SEO testi ve yayına alım",
+                    "example": "AIO Coffee projesinde mobil ödeme adımları sadeleştirilip hız optimize edildiğinde dönüşüm oranı %35 arttı; Nourla projesinde sayfa açılış süresi 1.1 saniyeye indi ve 98/100 performans skoru alındı."
+                },
+                "faqs": [
+                    {
+                        "q": "E-ticaret web tasarım fiyatları neye göre belirlenir?",
+                        "a": "E-ticaret sitesi tasarımı fiyatları; seçilen platform (Shopify, İKAS veya WooCommerce), özel tasarım ekran sayısı, çok dilli/e-ihracat gereksinimleri ve ERP/pazaryeri stok entegrasyonu kapsamına göre 20.000 TL ile 60.000 TL+ arasında değişir."
+                    },
+                    {
+                        "q": "Özel tasarım e-ticaret sitesi ile hazır şablon arasındaki fark nedir?",
+                        "a": "Hazır şablonlar genellikle gereksiz kod ve çakışan eklentilerle ağırlaşır ve mobil dönüşümü düşürür. Özel tasarım e-ticaret sitesinde ürün sayfası, filtreleme ve sepet akışı doğrudan sizin sektörünüzün satın alma davranışına göre kodlanır."
+                    },
+                    {
+                        "q": "Shopify mı, İKAS mı, WooCommerce mi seçmeliyim?",
+                        "a": "Türkiye içi odaklı ve sıfır işlem komisyonu arayan markalar için İKAS; yurt dışına satış (e-ihracat) ve global eklenti ekosistemi hedefleyenler için Shopify; tam sunucu sahipliği ve özel WordPress kurgusu isteyenler için WooCommerce idealdir."
+                    },
+                    {
+                        "q": "E-ticaret web tasarım projesi kaç günde teslim edilir?",
+                        "a": "Başlangıç mağaza paketleri 5–7 iş gününde, özel tasarım ve dönüşüm optimizasyonlu büyüme paketleri 10–15 iş gününde, ERP ve özel yazılım entegrasyonlu kurumsal projeler ise 3–6 haftada anahtar teslim yayına alınır."
+                    },
+                    {
+                        "q": "Tasarıma teknik SEO ve Google görünürlüğü dahil mi?",
+                        "a": "Evet. Tüm e-ticaret web tasarım projeleri temiz URL mimarisi, canonical ve hreflang etiketleri, Product/Breadcrumb/FAQPage JSON-LD şemaları ve 90+ mobil hız hedefiyle teslim edilir."
+                    },
+                    {
+                        "q": "Site yayına alındıktan sonra yönetim ve destek süreci nasıl işler?",
+                        "a": "Tüm yönetici yetkileri ve kod mülkiyeti %100 size devredilir. Yayına alım sonrasında 30 gün boyunca ücretsiz birebir mühendis desteği sunulur; isterseniz aylık bakım ve CRO desteğiyle devam edebilirsiniz."
+                    }
+                ]
             }
         }
     },

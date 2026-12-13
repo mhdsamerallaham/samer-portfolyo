@@ -421,6 +421,44 @@
                         "a": "Our foundational One-Time AI Setup starts at $500 (₺18,000). For ongoing multi-engine ranking management and entity expansion, our monthly retainer is $400/month (₺14,000)."
                     }
                 ]
+            },
+            "e-ticaret-web-tasarim": {
+                "badge": "SHOPIFY · İKAS · WOOCOMMERCE",
+                "title": "E-Commerce Web Design | Shopify, İKAS & WooCommerce",
+                "price": "₺20.000 – ₺60.000",
+                "desc": "Custom conversion-focused e-commerce web design, mobile-first UX, 90+ Core Web Vitals speed, and technical SEO architecture. Work directly with a senior engineer to launch in 5–15 business days.",
+                "features": [
+                    "Custom mobile-first storefront & product detail page (PDP) UX design",
+                    "Right-fit platform architecture on Shopify, İKAS, or WooCommerce",
+                    "iyzico, PayTR, Stripe 3D Secure payment & local/global shipping setup",
+                    "90+ mobile Core Web Vitals speed optimization & WebP media pipeline",
+                    "Product, Breadcrumb & FAQPage JSON-LD technical SEO & GEO markup",
+                    "30-day direct post-launch engineering support & 100% ownership"
+                ],
+                "ai_desc": {
+                    "definition": "E-commerce web design combines bespoke storefront UI/UX with conversion engineering, payment/shipping orchestration, and technical SEO so your online store turns mobile traffic into predictable revenue.",
+                    "for_whom": "Ideal for new DTC brands, Turkish exporters selling in TR/EN/AR, and established stores migrating away from slow, bloated themes.",
+                    "how_works": "1. Commercial & platform audit (Shopify / İKAS / WooCommerce)\n2. Mobile-first custom UI & one-page checkout UX\n3. Payment, shipping & ERP/marketplace stock integration\n4. 90+ Core Web Vitals, JSON-LD SEO QA & live launch",
+                    "example": "For AIO Coffee, streamlining mobile checkout and speed lifted conversion rate by 35%; for Nourla, modern architecture achieved 1.1s load time and 98/100 PageSpeed."
+                },
+                "faqs": [
+                    {
+                        "q": "How much does custom e-commerce web design cost?",
+                        "a": "Depending on platform, custom UI scope, multi-language export setup, and ERP/marketplace integrations, projects range from ₺20,000 for launch stores to ₺35,000–₺60,000+ for custom growth and enterprise builds."
+                    },
+                    {
+                        "q": "Should I choose Shopify, İKAS, or WooCommerce?",
+                        "a": "Choose İKAS for fast Turkish domestic commerce with zero transaction fees, Shopify for global export and multi-currency scaling, or WooCommerce when you need complete self-hosted flexibility."
+                    },
+                    {
+                        "q": "How long does an e-commerce web design project take?",
+                        "a": "Launch storefronts go live in 5–7 business days; custom conversion builds take 10–15 business days; enterprise ERP/headless builds take 3–6 weeks."
+                    },
+                    {
+                        "q": "Is technical SEO and Schema markup included?",
+                        "a": "Yes. Every storefront ships with clean canonicals, hreflang, Product/Breadcrumb/FAQ JSON-LD structured data, and 90+ mobile speed engineering."
+                    }
+                ]
             }
         }
     },
