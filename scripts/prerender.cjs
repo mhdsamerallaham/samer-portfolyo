@@ -2753,7 +2753,24 @@ async function main() {
   // canonicalize to the Turkish original and are excluded from sitemap/hreflang.
   const hasTranslation = (title, content, trTitle) =>
     Boolean(title && content && String(title).trim() !== String(trTitle || '').trim());
-  const toDate = (v) => (v ? String(v).slice(0, 10) : undefined);
+  const STATIC_LASTMOD = '2026-12-13';
+  const toDate = (v, fallback = STATIC_LASTMOD) => {
+    if (!v) return fallback;
+    const raw = String(v).trim();
+    const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (isoMatch) {
+      const candidate = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      const d = new Date(`${candidate}T00:00:00Z`);
+      if (!Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === candidate) {
+        return candidate;
+      }
+    }
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime()) && parsed.getUTCFullYear() >= 2020 && parsed.getUTCFullYear() <= 2035) {
+      return parsed.toISOString().slice(0, 10);
+    }
+    return fallback;
+  };
 
   // Excluded/redirected duplicate slugs & legacy numeric-suffix slugs (-1234)
   // are 301-redirected in vercel.json and MUST NOT be prerendered or listed in sitemap.xml
@@ -2818,7 +2835,7 @@ async function main() {
             description: art.seo_description || art.summary || art.title,
             canonical: `https://www.samer.life/${routeKey}`,
             lang: locLang,
-            lastmod: art.date || '2026-12-13',
+            lastmod: toDate(art.date, STATIC_LASTMOD),
             content: `<h1>${art.title}</h1>${art.content || ''}`,
           };
         }
@@ -3139,7 +3156,7 @@ async function main() {
       if (stripped.startsWith('/en/')) stripped = stripped.replace('/en/', '/');
       else if (stripped.startsWith('/ar/')) stripped = stripped.replace('/ar/', '/');
       else if (stripped === '/en' || stripped === '/ar') stripped = '/';
-      
+
       trUrlSuffix = stripped;
       enUrlSuffix = stripped === '/' ? '/en' : `/en${stripped}`;
       arUrlSuffix = stripped === '/' ? '/ar' : `/ar${stripped}`;
@@ -3162,8 +3179,8 @@ async function main() {
 
     const hreflangTags = useHreflang
       ? '\n' + [...alternates, ['x-default', xDefault[1]]]
-          .map(([l, url]) => `  <link rel="alternate" hreflang="${l}" href="${url}" data-rh="true" />`)
-          .join('\n')
+        .map(([l, url]) => `  <link rel="alternate" hreflang="${l}" href="${url}" data-rh="true" />`)
+        .join('\n')
       : '';
 
     // Thin-content safeguard: flag <300-word dynamic blog/FAQ pages as noindex & exclude from sitemap
@@ -3189,16 +3206,16 @@ async function main() {
       pageHtml = replaceMetaTag(pageHtml, 'googlebot', 'noindex, follow');
     }
 
-    const STATIC_LASTMOD = '2026-12-13';
+    const safeLastmod = toDate(data.lastmod, STATIC_LASTMOD);
     if (isIndexable) {
       const altXml = useHreflang
         ? '\n' + [...alternates, ['x-default', xDefault[1]]]
-            .map(([l, url]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url}" />`)
-            .join('\n')
+          .map(([l, url]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${url}" />`)
+          .join('\n')
         : '';
       sitemapUrls.push(`  <url>
     <loc>${ownUrl}</loc>
-    <lastmod>${data.lastmod || STATIC_LASTMOD}</lastmod>
+    <lastmod>${safeLastmod}</lastmod>
     <priority>${route === '' ? '1.0' : (route.includes('blog/') || route.includes('faq/') ? '0.6' : '0.85')}</priority>${altXml}
   </url>`);
     }

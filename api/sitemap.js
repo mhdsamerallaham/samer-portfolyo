@@ -27,12 +27,30 @@ const wordCount = (html) =>
 const hasRealTranslation = (title, content, trTitle) =>
   Boolean(title && content && String(title).trim() !== String(trTitle || "").trim() && wordCount(content) >= 250);
 
+const STATIC_LASTMOD = "2026-12-13";
+const toW3CDate = (v, fallback = STATIC_LASTMOD) => {
+  if (!v) return fallback;
+  const raw = String(v).trim();
+  const isoMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (isoMatch) {
+    const candidate = `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+    const d = new Date(`${candidate}T00:00:00Z`);
+    if (!Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === candidate) {
+      return candidate;
+    }
+  }
+  const parsed = new Date(raw);
+  if (!Number.isNaN(parsed.getTime()) && parsed.getUTCFullYear() >= 2020 && parsed.getUTCFullYear() <= 2035) {
+    return parsed.toISOString().slice(0, 10);
+  }
+  return fallback;
+};
+
 module.exports = async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
 
   const domain = "https://www.samer.life";
-  const STATIC_LASTMOD = "2026-12-13";
   const today = STATIC_LASTMOD;
 
   const routeMap = {
@@ -124,7 +142,7 @@ module.exports = async (req, res) => {
             slug: p.slug,
             enOk: hasRealTranslation(p.title_en, p.content_en, p.title_tr),
             arOk: hasRealTranslation(p.title_ar, p.content_ar, p.title_tr),
-            lastmod: String(p.updated_at || p.published_at || STATIC_LASTMOD).slice(0, 10),
+            lastmod: toW3CDate(p.updated_at || p.published_at, STATIC_LASTMOD),
           });
         }
       }
@@ -140,7 +158,7 @@ module.exports = async (req, res) => {
             slug: f.slug,
             enOk: hasRealTranslation(f.question_en, f.content_en || f.short_answer_en, f.question_tr),
             arOk: hasRealTranslation(f.question_ar, f.content_ar || f.short_answer_ar, f.question_tr),
-            lastmod: String(f.updated_at || f.published_at || STATIC_LASTMOD).slice(0, 10),
+            lastmod: toW3CDate(f.updated_at || f.published_at, STATIC_LASTMOD),
           });
         }
       }

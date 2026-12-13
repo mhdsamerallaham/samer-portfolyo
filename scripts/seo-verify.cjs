@@ -25,6 +25,7 @@ if (!fs.existsSync(sitemapPath)) {
 
 const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
 const locs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+const lastmods = [...sitemapXml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1].trim());
 
 const normalize = (u) => String(u || '').replace(/\/+$/, '').toLowerCase();
 
@@ -52,6 +53,13 @@ const hreflangGraph = new Map();
 const wordCounts = [];
 
 const HOMEPAGE_H1 = '<h1>E-Ticaret Web Tasarım & Geliştirme Uzmanı | Samer Allaham</h1>';
+
+// 0. Validate every <lastmod> in sitemap.xml is strict W3C YYYY-MM-DD
+for (const lm of lastmods) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(lm) || Number.isNaN(Date.parse(`${lm}T00:00:00Z`))) {
+    errors.push(`INVALID_SITEMAP_LASTMOD: "${lm}"`);
+  }
+}
 
 for (const loc of locs) {
   const file = urlToFile(loc);
