@@ -63,11 +63,26 @@ module.exports = async (req, res) => {
   }
 
   try {
-    // Step 1: Fetch Existing Articles (Content Memory Check)
+    // Step 1: Fetch Existing Articles & Enforce Weekly Rate Limit (max 2 articles / 7 days)
     const { data: existingPosts } = await supabase
       .from("blog_posts")
-      .select("slug, title_tr")
+      .select("slug, title_tr, published_at")
       .order("published_at", { ascending: false });
+
+    const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const recentCount = (existingPosts || []).filter(
+      (p) => p.published_at && new Date(p.published_at).getTime() >= sevenDaysAgo
+    ).length;
+
+    if (recentCount >= 2 && process.env.NODE_ENV !== "development") {
+      return res.status(200).json({
+        success: true,
+        skipped: true,
+        reason: "weekly_rate_limit_reached",
+        recentCount,
+        message: "Weekly generation cap (2 articles / 7 days) reached to prevent thin content.",
+      });
+    }
 
     // Step 2: AutoSEO Intelligent Topic Discovery & Opportunity Prioritization
     // Priority Chain:
@@ -125,9 +140,20 @@ module.exports = async (req, res) => {
 
     console.log(`[Blog Generation Topic Selected] Reason: ${selectedReason} | Topic: "${candidateTopic.title}"`);
 
-    // Check Content Memory
-    const memoryCheck = MemoryEngine.checkMemory(candidateTopic.title, existingPosts || []);
+    // Check Content Memory & Block Cannibalization BEFORE spending LLM tokens
+    const candidateBaseSlug = slugify(candidateTopic.title);
+    const memoryCheck = MemoryEngine.checkMemory(candidateTopic.title, existingPosts || [], candidateBaseSlug);
     console.log("[Content Memory Check]", memoryCheck);
+
+    if (memoryCheck.isDuplicate) {
+      return res.status(200).json({
+        success: true,
+        skipped: true,
+        reason: "duplicate_topic_blocked",
+        memoryCheck,
+        message: memoryCheck.recommendation,
+      });
+    }
 
     // Step 3: Research Engine (Live Web & Docs Facts Extraction)
     const research = await ResearchEngine.gatherResearch(candidateTopic.title, candidateTopic.category);
@@ -145,13 +171,13 @@ module.exports = async (req, res) => {
       Expert Practitioner Context: ${JSON.stringify(expertContext)}
 
       REQUIREMENTS:
-      1. title_tr: Catchy, high CTR title in Turkish.
-      2. slug: Lowercase URL slug.
+      1. title_tr: Original, high-CTR title in Turkish (<= 60 characters).
+      2. slug: Clean, lowercase, hyphenated URL slug with NO numeric suffix.
       3. summary_tr: Engaging 2-3 sentence overview.
       4. direct_answer_tr: Concise 2-3 sentence direct answer for Google Featured Snippets & Perplexity/ChatGPT AI boxes.
-      5. content_tr: 400-600 words of expert HTML content (<h3>, <p>, <ul>, <li>, <strong>, <table>).
-      6. seo_title_tr: 50-60 character meta title.
-      7. seo_description_tr: 140-160 character meta description.
+      5. content_tr: MINIMUM 900 words (target 1000-1300 words) of deeply practical, original HTML content (<h2>, <h3>, <p>, <ul>, <li>, <strong>, <table>) grounded in real Turkish e-commerce & software engineering experience. Zero generic filler or repeated boilerplate paragraphs.
+      6. seo_title_tr: 50-60 character unique meta title.
+      7. seo_description_tr: 140-155 character action-oriented meta description.
 
       Respond ONLY in JSON:
       {
@@ -198,10 +224,36 @@ module.exports = async (req, res) => {
       });
     }
 
-    const uniqueSlug = `${trData.slug || slugify(trData.title_tr)}-${Math.floor(1000 + Math.random() * 9000)}`;
+    // Enforce minimum 900-word depth threshold & anti-cannibalization on final generated title/slug
+    const plainWordCount = String(linkedHtmlTr || "")
+      .replace(/<[^>]+>/g, " ")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+
+    if (plainWordCount < 900 && process.env.NODE_ENV !== "development") {
+      return res.status(422).json({
+        success: false,
+        reason: "below_min_word_count",
+        wordCount: plainWordCount,
+        message: `Generated article has ${plainWordCount} words; minimum required is 900 words.`,
+      });
+    }
+
+    const cleanSlug = slugify(trData.slug || trData.title_tr).replace(/-\d{3,6}$/, "");
+    const finalMemoryCheck = MemoryEngine.checkMemory(trData.title_tr, existingPosts || [], cleanSlug);
+    if (!cleanSlug || finalMemoryCheck.isDuplicate) {
+      return res.status(200).json({
+        success: true,
+        skipped: true,
+        reason: "duplicate_slug_or_title_blocked",
+        finalMemoryCheck,
+        message: finalMemoryCheck.recommendation,
+      });
+    }
 
     const newPost = {
-      slug: uniqueSlug,
+      slug: cleanSlug,
       published_at: new Date().toISOString(),
 
       title_tr: trData.title_tr,

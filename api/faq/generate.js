@@ -4,6 +4,7 @@ const createProviderManager = require("../_lib/createProviderManager");
 const QualityEngine = require("../_lib/modules/quality/QualityEngine");
 const EntityEngine = require("../_lib/modules/entities/EntityEngine");
 const ExpertInterviewEngine = require("../_lib/modules/expert/ExpertInterviewEngine");
+const MemoryEngine = require("../_lib/modules/knowledge/MemoryEngine");
 
 // ─── Supabase Client ─────────────────────────────────────────────────────────
 const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -57,7 +58,26 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { data: existingFaqs } = await supabase.from("faq_posts").select("slug, question_tr");
+    const { data: existingFaqs } = await supabase
+      .from("faq_posts")
+      .select("slug, question_tr, published_at")
+      .order("published_at", { ascending: false });
+
+    const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const recentFaqCount = (existingFaqs || []).filter(
+      (f) => f.published_at && new Date(f.published_at).getTime() >= sevenDaysAgo
+    ).length;
+
+    if (recentFaqCount >= 2 && process.env.NODE_ENV !== "development") {
+      return res.status(200).json({
+        success: true,
+        skipped: true,
+        reason: "weekly_faq_rate_limit_reached",
+        recentFaqCount,
+        message: "Weekly FAQ generation cap (2 FAQs / 7 days) reached.",
+      });
+    }
+
     const existingList = (existingFaqs || []).map((f) => f.question_tr);
 
     const categories = ["E-Ticaret", "Yazılım Geliştirme", "Web Tasarımı & UX", "E-Ticaret Yönetimi"];
@@ -131,11 +151,20 @@ module.exports = async (req, res) => {
       });
     }
 
-    const baseSlug = trData.slug || slugify(trData.question_tr);
-    const uniqueSlug = `${baseSlug}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const cleanSlug = slugify(trData.slug || trData.question_tr).replace(/-\d{3,6}$/, "");
+    const faqMemoryCheck = MemoryEngine.checkMemory(trData.question_tr, existingFaqs || [], cleanSlug);
+    if (!cleanSlug || faqMemoryCheck.isDuplicate) {
+      return res.status(200).json({
+        success: true,
+        skipped: true,
+        reason: "duplicate_faq_blocked",
+        faqMemoryCheck,
+        message: faqMemoryCheck.recommendation,
+      });
+    }
 
     const newFaq = {
-      slug: uniqueSlug,
+      slug: cleanSlug,
       category: trData.category || targetCategory,
       published_at: new Date().toISOString(),
 
