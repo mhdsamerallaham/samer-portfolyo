@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 
 const DIST_DIR = path.resolve(__dirname, '../dist');
-const SKIP_PREFIXES = ['admin/', 'seo-dashboard', 'design-preview', 'sss/'];
+const SKIP_PREFIXES = ['admin/', 'seo-dashboard', 'design-preview', 'sss'];
 
 function walkHtml(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
