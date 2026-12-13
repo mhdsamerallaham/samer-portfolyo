@@ -89,6 +89,8 @@ module.exports = async (req, res) => {
     "e-ticaret-web-tasarim-rehberi-2026",
     "profesyonel-web-tasarim-ve-websitesi-yaptirma-rehberi",
     "eticaret-seo-ve-yapay-zeka-ai-gorunurluk-rehberi",
+    "ikastan-shopifya-gecis-rehberi",
+    "e-ticaret-structured-data-schema-rehberi",
   ].map((slug) => ({ slug, enOk: true, arOk: true, lastmod: today }));
 
   const defaultFaqItems = [

@@ -2514,6 +2514,31 @@ async function main() {
     });
   }
 
+  // Always merge local blog posts from src/locales/*.json for any newly added pillar guides
+  ['tr', 'en', 'ar'].forEach((locLang) => {
+    try {
+      const locJson = JSON.parse(fs.readFileSync(path.resolve(__dirname, `../src/locales/${locLang}.json`), 'utf8'));
+      const arts = locJson?.blog_page?.articles || [];
+      arts.forEach((art) => {
+        const slug = art.slug || art.id;
+        if (!slug || EXCLUDED_SLUGS.has(slug) || isNumericSuffix(slug)) return;
+        const routeKey = locLang === 'tr' ? `blog/${slug}` : `${locLang}/blog/${slug}`;
+        if (!allPages[routeKey]) {
+          allPages[routeKey] = {
+            title: art.seo_title || art.title,
+            description: art.seo_description || art.summary || art.title,
+            canonical: `https://www.samer.life/${routeKey}`,
+            lang: locLang,
+            lastmod: art.date || '2026-12-13',
+            content: `<h1>${art.title}</h1>${art.content || ''}`,
+          };
+        }
+      });
+    } catch {
+      // ignore if locale file unavailable
+    }
+  });
+
   // Always merge local blog posts so newly created articles are never omitted (skip consolidated 301 slugs)
   blogPostsList.forEach(slug => {
     if (EXCLUDED_SLUGS.has(slug) || isNumericSuffix(slug)) return;

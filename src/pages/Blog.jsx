@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Calendar, User, ArrowRight, BookOpen } from 'lucide-react';
+import { ArrowLeft, Calendar, User, ArrowRight, BookOpen, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import AuthorBox from '../components/AuthorBox';
 import DirectAnswerBox from '../components/knowledge/DirectAnswerBox';
@@ -83,6 +84,19 @@ export default function Blog() {
         />
 
         <div className="max-w-[840px] mx-auto px-6 md:px-12">
+          {/* Visible Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="ss-mono flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-[#A6B2D0] mb-5">
+            <Link to={getLocalizedPath('/', lang)} className="hover:text-[#FF5B1F] transition-colors">
+              {t('nav.home')}
+            </Link>
+            <ChevronRight size={13} className={`text-[#E9E4D8]/30 ${isAr ? 'rotate-180' : ''}`} />
+            <Link to={getLocalizedPath('/blog', lang)} className="hover:text-[#FF5B1F] transition-colors">
+              {t('nav.blog')}
+            </Link>
+            <ChevronRight size={13} className={`text-[#E9E4D8]/30 ${isAr ? 'rotate-180' : ''}`} />
+            <span className="text-[#FF5B1F] font-bold truncate max-w-[240px] sm:max-w-md">{activeArticle.title}</span>
+          </nav>
+
           <button
             type="button"
             onClick={handleBackToBlog}
@@ -149,35 +163,84 @@ export default function Blog() {
                 ))}
             </div>
 
-            {/* 1 Targeted Service Link */}
-            <div className="p-6 bg-[#101C45] border border-[#FF5B1F]/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-6">
-              <div>
-                <span className="ss-mono text-[10px] font-bold text-[#FF5B1F] uppercase tracking-[0.18em]">
-                  {isAr ? 'خدمتنا التخصصية' : isEn ? 'Specialized Service' : 'Uzmanlık Hizmetimiz'}
-                </span>
-                <h4 className="ss-display text-2xl font-black text-[#E9E4D8] mt-1">
-                  {isAr
-                    ? 'تحسين معدل التحويل وسرعة المتاجر (CRO)'
-                    : isEn
-                    ? 'E-Commerce CRO & Speed Optimization'
-                    : 'E-Ticaret Dönüşüm ve Hız Optimizasyonu'}
-                </h4>
-                <p className="text-xs text-[#A6B2D0] mt-1">
-                  {isAr
-                    ? 'ارفع نتائج Core Web Vitals وتخلص من التراجع في سلة المشتريات.'
-                    : isEn
-                    ? 'Boost your Core Web Vitals score, eliminate checkout friction, and reduce cart loss.'
-                    : 'Core Web Vitals skorlarınızı yükseltin, satış kaybını önleyin.'}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate(getLocalizedPath('/eticaret-optimizasyon', i18n.language))}
-                className="ss-btn-primary px-5 py-3 text-xs whitespace-nowrap cursor-pointer"
-              >
-                {isAr ? 'تفاصيل الخدمة ←' : isEn ? 'Explore Service →' : 'Hizmeti İnceleyin →'}
-              </button>
-            </div>
+            {/* 1 Context-Matched Commercial Service Link (Pillar Blog -> Commercial Page) */}
+            {(() => {
+              const s = (activeArticle.slug || activeArticle.id || '').toLowerCase();
+              const target =
+                s.includes('web-tasarim') || s.includes('ikas') || s.includes('shopify-mi')
+                  ? {
+                      path: '/e-ticaret-web-tasarim',
+                      title: isAr
+                        ? 'تصميم مواقع التجارة الإلكترونية (شوبيفاي وإيكاس)'
+                        : isEn
+                        ? 'E-Commerce Web Design (Shopify, İKAS & WooCommerce)'
+                        : 'E-Ticaret Web Tasarım (Shopify, İKAS & WooCommerce)',
+                      desc: isAr
+                        ? 'تصميم متجر مخصص للهاتف وسرعة 90+ مع ربط الدفع والشحن.'
+                        : isEn
+                        ? 'Custom mobile-first storefront UX, 90+ speed, and technical SEO.'
+                        : 'Mobil öncelikli özel tasarım e-ticaret sitesi, 90+ hız ve teknik SEO kurulumu.',
+                    }
+                  : s.includes('stok') || s.includes('pazaryeri')
+                  ? {
+                      path: '/stok-ve-depo-sistemi',
+                      title: isAr
+                        ? 'أتمتة المخزون والربط مع المنصات'
+                        : isEn
+                        ? 'Multi-Channel Stock & ERP API Automation'
+                        : 'Stok ve Depo Yönetim Sistemi Otomasyonu',
+                      desc: isAr
+                        ? 'مزامنة فورية للمخزون بين شوبيفاي وترينديول وأنظمة ERP.'
+                        : isEn
+                        ? 'Real-time webhook inventory sync across Shopify, Trendyol & ERP.'
+                        : 'Trendyol, Hepsiburada, Shopify ve ERP arasında sıfır hatalı anlık stok senkronu.',
+                    }
+                  : s.includes('geo') || s.includes('structured-data') || s.includes('yapay-zeka')
+                  ? {
+                      path: '/hizmetler/geo-yapay-zeka-optimizasyonu',
+                      title: isAr
+                        ? 'تحسين محركات الذكاء الاصطناعي (GEO) والبيانات المنظمة'
+                        : isEn
+                        ? 'GEO & Structured Data Optimization'
+                        : 'GEO & Yapay Zeka Arama Motoru Optimizasyonu',
+                      desc: isAr
+                        ? 'بنية Schema.org JSON-LD للظهور في جوجل و ChatGPT و Perplexity.'
+                        : isEn
+                        ? 'Schema.org JSON-LD & entity architecture for Google Rich Results and AI search.'
+                        : 'Google Rich Results, ChatGPT ve Gemini alıntıları için Schema.org JSON-LD mimarisi.',
+                    }
+                  : {
+                      path: '/eticaret-optimizasyon',
+                      title: isAr
+                        ? 'تحسين معدل التحويل وسرعة المتاجر (CRO)'
+                        : isEn
+                        ? 'E-Commerce CRO & Speed Optimization'
+                        : 'E-Ticaret Dönüşüm ve Hız Optimizasyonu (CRO)',
+                      desc: isAr
+                        ? 'ارفع نتائج Core Web Vitals وتخلص من التراجع في سلة المشتريات.'
+                        : isEn
+                        ? 'Boost Core Web Vitals, remove checkout friction, and lift conversion rate.'
+                        : 'Core Web Vitals skorlarınızı 90+ seviyesine çıkarın, sepet terkini azaltın.',
+                    };
+              return (
+                <div className="p-6 bg-[#101C45] border border-[#FF5B1F]/60 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-6">
+                  <div>
+                    <span className="ss-mono text-[10px] font-bold text-[#FF5B1F] uppercase tracking-[0.18em]">
+                      {isAr ? 'خدمتنا التخصصية' : isEn ? 'Specialized Service' : 'İlgili Ticari Hizmet'}
+                    </span>
+                    <h4 className="ss-display text-2xl font-black text-[#E9E4D8] mt-1">{target.title}</h4>
+                    <p className="text-xs text-[#A6B2D0] mt-1">{target.desc}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => navigate(getLocalizedPath(target.path, i18n.language))}
+                    className="ss-btn-primary px-5 py-3 text-xs whitespace-nowrap cursor-pointer"
+                  >
+                    {isAr ? 'تفاصيل الخدمة ←' : isEn ? 'Explore Service →' : 'Hizmeti İnceleyin →'}
+                  </button>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Knowledge Graph Component */}
